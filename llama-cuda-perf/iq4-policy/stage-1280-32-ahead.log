@@ -1,0 +1,5 @@
+stage-1280-32-ahead ready in 4.2s, GPU 5676 MiB
+stage-1280-32-ahead copy #1: pp440 283.60 t/s, tg192 40.19 t/s, 6.32s, draft 0/0, GPU 5774 MiB
+stage-1280-32-ahead original #1: pp69 77.45 t/s, tg192 38.97 t/s, 5.81s, draft 0/0, GPU 5800 MiB
+stage-1280-32-ahead sampling #1: pp69 76.65 t/s, tg192 40.05 t/s, 5.69s, draft 0/0, GPU 5826 MiB
+stage-1280-32-ahead long16384 #1: pp16384 293.80 t/s, tg192 32.43 t/s, 61.68s, draft 0/0, GPU 5826 MiB

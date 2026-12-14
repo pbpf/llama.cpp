@@ -1,0 +1,30 @@
+tg-sched-screen-stage
+  copy hash matches both controls: True
+    prompt_per_second: A1 194.55, B 204.68, A2 199.01; vs A2 +2.85%; vs A1/A2 mean +4.02%
+    predicted_per_second: A1 29.20, B 28.20, A2 29.01; vs A2 -2.78%; vs A1/A2 mean -3.10%
+  original hash matches both controls: True
+    prompt_per_second: A1 49.51, B 58.96, A2 59.38; vs A2 -0.71%; vs A1/A2 mean +8.29%
+    predicted_per_second: A1 30.91, B 30.24, A2 28.72; vs A2 +5.30%; vs A1/A2 mean +1.43%
+  sampling hash matches both controls: True
+    prompt_per_second: A1 63.05, B 60.71, A2 58.77; vs A2 +3.31%; vs A1/A2 mean -0.33%
+    predicted_per_second: A1 32.25, B 30.36, A2 30.20; vs A2 +0.52%; vs A1/A2 mean -2.78%
+tg-sched-screen-ordered
+  copy hash matches both controls: True
+    prompt_per_second: A1 194.55, B 198.57, A2 199.01; vs A2 -0.22%; vs A1/A2 mean +0.91%
+    predicted_per_second: A1 29.20, B 29.18, A2 29.01; vs A2 +0.61%; vs A1/A2 mean +0.28%
+  original hash matches both controls: True
+    prompt_per_second: A1 49.51, B 55.87, A2 59.38; vs A2 -5.91%; vs A1/A2 mean +2.62%
+    predicted_per_second: A1 30.91, B 29.52, A2 28.72; vs A2 +2.80%; vs A1/A2 mean -0.99%
+  sampling hash matches both controls: True
+    prompt_per_second: A1 63.05, B 52.92, A2 58.77; vs A2 -9.94%; vs A1/A2 mean -13.11%
+    predicted_per_second: A1 32.25, B 31.43, A2 30.20; vs A2 +4.06%; vs A1/A2 mean +0.65%
+tg-sched-screen-both
+  copy hash matches both controls: True
+    prompt_per_second: A1 194.55, B 198.83, A2 199.01; vs A2 -0.09%; vs A1/A2 mean +1.04%
+    predicted_per_second: A1 29.20, B 29.26, A2 29.01; vs A2 +0.87%; vs A1/A2 mean +0.54%
+  original hash matches both controls: True
+    prompt_per_second: A1 49.51, B 59.70, A2 59.38; vs A2 +0.54%; vs A1/A2 mean +9.65%
+    predicted_per_second: A1 30.91, B 28.81, A2 28.72; vs A2 +0.31%; vs A1/A2 mean -3.38%
+  sampling hash matches both controls: True
+    prompt_per_second: A1 63.05, B 60.22, A2 58.77; vs A2 +2.48%; vs A1/A2 mean -1.12%
+    predicted_per_second: A1 32.25, B 31.29, A2 30.20; vs A2 +3.61%; vs A1/A2 mean +0.21%

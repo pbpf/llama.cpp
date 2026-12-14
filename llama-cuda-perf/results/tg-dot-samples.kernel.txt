@@ -1,0 +1,5 @@
+TG_DOT Q4_K gate-up samples=838380 mean=199.3 ns aggregate=10692.059 ms
+TG_DOT Q5_K down samples=2321250 mean=84.7 ns aggregate=12587.111 ms
+TG_DOT Q5_K gate-up samples=299656 mean=256.1 ns aggregate=4911.506 ms
+TG_DOT Q6_K down samples=600516 mean=79.0 ns aggregate=3036.365 ms
+TG_DOT IQ4_XS gate-up samples=318852 mean=218.3 ns aggregate=4455.226 ms

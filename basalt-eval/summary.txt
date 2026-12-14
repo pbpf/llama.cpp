@@ -1,0 +1,14 @@
+Case        llama   basalt    speed  saved_ms prior_ms TG_model    A_range(ms)   B_range(ms)
+copy        11.9336  11.9606  -0.23%  -0.0270  30.7677  -0.09% [11.767,12.244] [11.631,12.625]
+  paired CPU change (%) +2.71 +0.64 +1.38 -6.79
+original    10.7815  10.5909  +1.80%  +0.1907  29.7494  +0.65% [10.456,10.890] [10.554,10.641]
+  paired CPU change (%) +1.80 +1.80 +2.34 -0.93
+sampling    11.2794  11.3939  -1.01%  -0.1146  28.7817  -0.40% [10.927,11.666] [11.247,11.672]
+  paired CPU change (%) -3.65 -1.26 +2.96 -2.85
+long        13.1054  13.2380  -1.00%  -0.1326  32.7431  -0.40% [12.591,13.178] [12.880,13.353]
+  paired CPU change (%) +1.53 -0.69 -0.55 -5.71
+equal_mix   11.7750  11.7996  -0.21%  -0.0246  30.5105  -0.08% [11.435,11.994] [11.699,11.945]
+  paired CPU change (%) +0.59 +0.06 +1.44 -4.26
+Each pass mean (ms per decode step, CPU expert subgraph alone) [11.6986, 11.7679, 11.782, 11.7747, 11.9943, 11.8245, 11.9446, 11.4351]
+Faults during measurement (major, minor) 0 0
+TG_model is only the arithmetic effect of replacing this slice in isolation, if its entire measured time difference carries over to production. GPU overlap and contention may change that difference.

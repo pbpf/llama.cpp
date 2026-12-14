@@ -1,0 +1,4 @@
+screen-C2 ready in 4.5s, GPU 5729 MiB
+screen-C2 copy #1: pp440 81.40 t/s, tg192 36.39 t/s, 10.67s, draft 91/100, GPU 5865 MiB
+screen-C2 original #1: pp69 65.03 t/s, tg192 33.84 t/s, 6.73s, draft 74/117, GPU 5865 MiB
+screen-C2 sampling #1: pp69 66.78 t/s, tg192 34.47 t/s, 6.59s, draft 76/115, GPU 5893 MiB

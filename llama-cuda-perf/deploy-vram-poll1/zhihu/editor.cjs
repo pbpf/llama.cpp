@@ -1,0 +1,32 @@
+const {chromium}=require('/usr/lib/chatgpt/resources/cua_node/lib/node_modules/playwright-core')
+const fs=require('node:fs'),path=require('node:path')
+const rl=require('node:readline')
+const root=path.resolve('../../..')
+const file=fs.readdirSync(root).find(n=>n.startsWith('qwen4-35B-A3B in 1660ti')&&n.endsWith('.md'))
+const title=file.slice(0,-3)
+const md=fs.readFileSync(path.join(root,file),'utf-8')
+const gif=path.join(root,'qwen4-1660ti-8081.gif')
+const pause=ms=>new Promise(r=>setTimeout(r,ms))
+;(async()=>{
+ const profile=fs.mkdtempSync(path.join(process.env.XDG_RUNTIME_DIR,'zhihu-editor-'));fs.writeFileSync('profile.path',profile,{mode:0o600});const ctx=await chromium.launchPersistentContext(profile,{viewport:null,locale:'zh-CN',timezoneId:'Asia/Shanghai',headless:false,executablePath:'/usr/bin/chromium',args:['--no-proxy-server','--disable-gpu','--disable-background-networking','--disable-dev-shm-usage','--lang=zh-CN','--window-size=1280,840','--ozone-platform=wayland']})
+ const browser=ctx.browser()
+ const page=ctx.pages()[0]||await ctx.newPage()
+ page.setDefaultTimeout(6500)
+ const state=async()=>({url:page.url().split('?')[0].slice(0,95),name:(await page.title()).slice(0,60), login:await page.getByText(/扫码登录|登录或注册|验证码登录|密码登录|登录知乎|登录以继续/).count(),edit:await page.locator('[contenteditable=true],textarea[placeholder*=标题]').count(),heading:await page.getByText(/安全验证|网络异常|访问受限|请求存在异常/).count()})
+ browser.on('disconnected',()=>process.exit(0))
+ process.on('unhandledRejection',e=>console.error('Dialog error:',String(e.message||e).slice(0,160)))
+ page.on('filechooser',async c=>{globalThis.chooser=c; console.log('File chooser ready',await c.element().getAttribute('accept'))})
+ await page.goto('https://zhuanlan.zhihu.com/write',{waitUntil:'domcontentloaded',timeout:35000}).catch(e=>console.log(e.message.slice(0,135)))
+ await pause(1800)
+ if(new URL(page.url()).pathname==='/signin')await page.evaluate(()=>document.title='知乎文章上传 · Qwen4')
+ console.log('READY',await state())
+ const input=rl.createInterface({input:process.stdin,terminal:false})
+ for await(const command of input){
+  try{
+   const result=await eval('(async()=>{'+command+'})()')
+   if(result!==undefined)console.log(JSON.stringify(result).slice(0,5200))
+  }catch(e){ console.log(e.message.slice(0,600))}
+  console.log('END')
+ }
+ await browser.close()
+})().catch(err=>{console.error(err.message.slice(0,500));process.exit(1)})

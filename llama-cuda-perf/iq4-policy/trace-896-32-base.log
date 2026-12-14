@@ -1,0 +1,5 @@
+trace-896-32-base ready in 4.3s, GPU 5292 MiB
+trace-896-32-base copy #1: pp440 253.64 t/s, tg192 35.72 t/s, 7.10s, draft 0/0, GPU 5390 MiB
+trace-896-32-base original #1: pp69 75.63 t/s, tg192 35.54 t/s, 6.32s, draft 0/0, GPU 5416 MiB
+trace-896-32-base sampling #1: pp69 65.05 t/s, tg192 36.39 t/s, 6.34s, draft 0/0, GPU 5416 MiB
+trace-896-32-base long16384 #1: pp16384 286.24 t/s, tg192 34.25 t/s, 62.85s, draft 0/0, GPU 5416 MiB

@@ -1,0 +1,8 @@
+tg-q5-screen-A ready in 2.7s, GPU 5743 MiB
+tg-q5-screen-A copy #1: pp440 195.52 t/s, tg192 29.03 t/s, 8.85s, draft 0/0, GPU 5849 MiB
+tg-q5-screen-A original #1: pp69 60.83 t/s, tg192 30.30 t/s, 7.46s, draft 0/0, GPU 5871 MiB
+tg-q5-screen-A sampling #1: pp69 60.08 t/s, tg192 30.26 t/s, 7.48s, draft 0/0, GPU 5871 MiB
+tg-q5-screen-B ready in 4.3s, GPU 5743 MiB
+tg-q5-screen-B copy #1: pp440 193.95 t/s, tg192 28.45 t/s, 9.00s, draft 0/0, GPU 5849 MiB
+tg-q5-screen-B original #1: pp69 58.41 t/s, tg192 29.82 t/s, 7.61s, draft 0/0, GPU 5871 MiB
+tg-q5-screen-B sampling #1: pp69 62.65 t/s, tg192 31.07 t/s, 7.27s, draft 0/0, GPU 5871 MiB

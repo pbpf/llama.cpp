@@ -1,0 +1,24 @@
+tg-locality-screen-A1 ready in 2.7s, GPU 5743 MiB
+tg-locality-screen-A1 copy #1: pp440 196.55 t/s, tg192 28.13 t/s, 9.05s, draft 0/0, GPU 5849 MiB
+tg-locality-screen-A1 original #1: pp69 58.56 t/s, tg192 29.73 t/s, 7.62s, draft 0/0, GPU 5871 MiB
+tg-locality-screen-A1 sampling #1: pp69 57.94 t/s, tg192 30.12 t/s, 7.55s, draft 0/0, GPU 5871 MiB
+tg-locality-16-2-128 ready in 2.8s, GPU 5743 MiB
+tg-locality-16-2-128 copy #1: pp440 193.94 t/s, tg192 29.10 t/s, 8.85s, draft 0/0, GPU 5849 MiB
+tg-locality-16-2-128 original #1: pp69 62.92 t/s, tg192 30.98 t/s, 7.28s, draft 0/0, GPU 5871 MiB
+tg-locality-16-2-128 sampling #1: pp69 62.42 t/s, tg192 32.90 t/s, 6.93s, draft 0/0, GPU 5871 MiB
+tg-locality-8-3-64 ready in 2.6s, GPU 5743 MiB
+tg-locality-8-3-64 copy #1: pp440 196.47 t/s, tg192 29.51 t/s, 8.73s, draft 0/0, GPU 5849 MiB
+tg-locality-8-3-64 original #1: pp69 58.49 t/s, tg192 30.77 t/s, 7.41s, draft 0/0, GPU 5871 MiB
+tg-locality-8-3-64 sampling #1: pp69 62.96 t/s, tg192 32.18 t/s, 7.05s, draft 0/0, GPU 5871 MiB
+tg-locality-16-3-128 ready in 2.7s, GPU 5743 MiB
+tg-locality-16-3-128 copy #1: pp440 193.51 t/s, tg192 29.06 t/s, 8.86s, draft 0/0, GPU 5849 MiB
+tg-locality-16-3-128 original #1: pp69 62.10 t/s, tg192 29.91 t/s, 7.52s, draft 0/0, GPU 5871 MiB
+tg-locality-16-3-128 sampling #1: pp69 61.59 t/s, tg192 31.47 t/s, 7.21s, draft 0/0, GPU 5871 MiB
+tg-locality-8-1-128 ready in 2.6s, GPU 5743 MiB
+tg-locality-8-1-128 copy #1: pp440 205.83 t/s, tg192 29.78 t/s, 8.57s, draft 0/0, GPU 5849 MiB
+tg-locality-8-1-128 original #1: pp69 57.69 t/s, tg192 31.00 t/s, 7.38s, draft 0/0, GPU 5871 MiB
+tg-locality-8-1-128 sampling #1: pp69 62.72 t/s, tg192 32.77 t/s, 6.95s, draft 0/0, GPU 5871 MiB
+tg-locality-screen-A2 ready in 2.7s, GPU 5743 MiB
+tg-locality-screen-A2 copy #1: pp440 203.46 t/s, tg192 30.43 t/s, 8.46s, draft 0/0, GPU 5849 MiB
+tg-locality-screen-A2 original #1: pp69 61.86 t/s, tg192 30.93 t/s, 7.31s, draft 0/0, GPU 5871 MiB
+tg-locality-screen-A2 sampling #1: pp69 63.16 t/s, tg192 31.55 t/s, 7.16s, draft 0/0, GPU 5871 MiB

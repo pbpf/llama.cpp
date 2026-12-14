@@ -1,0 +1,5 @@
+nar1 ready in 4.2s, GPU 5689 MiB
+nar1 copy #1: pp440 217.74 t/s, tg192 31.77 t/s, 8.06s, draft 0/0, GPU 5787 MiB
+nar1 original #1: pp69 67.89 t/s, tg192 34.25 t/s, 6.61s, draft 0/0, GPU 5811 MiB
+nar1 sampling #1: pp69 68.42 t/s, tg192 32.83 t/s, 6.85s, draft 0/0, GPU 5811 MiB
+nar1 long16384 #1: pp16384 260.87 t/s, tg192 30.29 t/s, 69.14s, draft 0/0, GPU 5811 MiB

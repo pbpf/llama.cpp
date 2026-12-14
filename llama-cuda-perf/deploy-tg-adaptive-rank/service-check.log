@@ -1,0 +1,18 @@
+Dec 14 08:39:00 benchmark-host llama-server[280587]: [41983] 0.03.826.939 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 131072, kv_unified = 'true'
+Dec 14 08:39:01 benchmark-host llama-server[280587]: [41983] 0.04.746.535 I slot print_timing: id  0 | task 0 | prompt eval time =     290.48 ms /     7 tokens (   41.50 ms per token,    24.10 tokens per second)
+Dec 14 08:39:01 benchmark-host llama-server[280587]: [41983] 0.04.746.539 I slot print_timing: id  0 | task 0 |        eval time =     622.61 ms /    16 tokens (   41.51 ms per token,    24.09 tokens per second)
+Dec 14 08:39:01 benchmark-host llama-server[280587]: [41983] 0.04.746.540 I slot print_timing: id  0 | task 0 |       total time =     913.10 ms /    23 tokens
+Dec 14 08:39:09 benchmark-host llama-server[280587]: [41983] 0.13.136.010 I slot print_timing: id  0 | task 18 | prompt eval time =    2030.04 ms /   440 tokens (    4.61 ms per token,   216.74 tokens per second)
+Dec 14 08:39:09 benchmark-host llama-server[280587]: [41983] 0.13.136.015 I slot print_timing: id  0 | task 18 |        eval time =    6333.23 ms /   192 tokens (   33.16 ms per token,    30.16 tokens per second)
+Dec 14 08:39:09 benchmark-host llama-server[280587]: [41983] 0.13.136.017 I slot print_timing: id  0 | task 18 |       total time =    8363.27 ms /   632 tokens
+Dec 14 08:39:17 benchmark-host llama-server[280587]: [41983] 0.20.659.066 I slot print_timing: id  0 | task 213 | prompt eval time =    1098.39 ms /    69 tokens (   15.92 ms per token,    62.82 tokens per second)
+Dec 14 08:39:17 benchmark-host llama-server[280587]: [41983] 0.20.659.069 I slot print_timing: id  0 | task 213 |        eval time =    6396.58 ms /   192 tokens (   33.49 ms per token,    29.86 tokens per second)
+Dec 14 08:39:17 benchmark-host llama-server[280587]: [41983] 0.20.659.070 I slot print_timing: id  0 | task 213 |       total time =    7494.97 ms /   261 tokens
+Dec 14 08:39:24 benchmark-host llama-server[280587]: [41983] 0.28.147.691 I slot print_timing: id  0 | task 408 | prompt eval time =    1372.34 ms /    69 tokens (   19.89 ms per token,    50.28 tokens per second)
+Dec 14 08:39:24 benchmark-host llama-server[280587]: [41983] 0.28.147.695 I slot print_timing: id  0 | task 408 |        eval time =    6088.59 ms /   192 tokens (   31.88 ms per token,    31.37 tokens per second)
+Dec 14 08:39:24 benchmark-host llama-server[280587]: [41983] 0.28.147.695 I slot print_timing: id  0 | task 408 |       total time =    7460.93 ms /   261 tokens
+Dec 14 08:40:35 benchmark-host llama-server[280587]: [41983] 1.39.630.903 I slot print_timing: id  0 | task 603 | prompt eval time =   64945.76 ms / 16384 tokens (    3.96 ms per token,   252.27 tokens per second)
+Dec 14 08:40:35 benchmark-host llama-server[280587]: [41983] 1.39.630.908 I slot print_timing: id  0 | task 603 |        eval time =    6482.52 ms /   192 tokens (   33.94 ms per token,    29.46 tokens per second)
+Dec 14 08:40:35 benchmark-host llama-server[280587]: [41983] 1.39.630.909 I slot print_timing: id  0 | task 603 |       total time =   71428.29 ms / 16576 tokens
+Dec 14 08:40:35 benchmark-host llama-server[280587]: 1.40.186.477 I srv        unload: stopping model instance name=Qwen4-35B-A3B-text-think
+Dec 14 08:40:37 benchmark-host llama-server[280587]: 1.41.293.883 I srv           run: instance name=Qwen4-35B-A3B-text-think exited with status 0

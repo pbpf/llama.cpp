@@ -1,0 +1,35 @@
+llama-110 ece5fbbdbce4bb1cce8b82a288c17ce1d12cd991 4a1a8eb4258fbef465c4c1000e344f2ca1df3921 files 1
+llama-111 176bc7c57439473c29e31d3fb0a0e2b5b348b8c7 4ce25ca07c0e1791bc44cd07c25b2c83a327e66e files 11
+To github.com:pbpf/llama.cpp.git
+ * [new branch]      ece5fbbdbce4bb1cce8b82a288c17ce1d12cd991 -> archive/llama-110
+ * [new branch]      176bc7c57439473c29e31d3fb0a0e2b5b348b8c7 -> archive/llama-111
+
+fatal: early EOF
+Traceback (most recent call last):
+  File "/home/benchmark/Download/llama-cuda-perf/cleanup-iq4/archive.py", line 65, in <module>
+    for arg in sys.argv[1:]:{'prepare':prepare,'push':push,'verify':verify}[arg]()
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/benchmark/Download/llama-cuda-perf/cleanup-iq4/archive.py", line 54, in verify
+    git(v,'fetch','--no-tags','--depth=1',url,*[q['ref']+':'+q['ref']for q in meta.values()])
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/benchmark/Download/llama-cuda-perf/cleanup-iq4/archive.py", line 10, in git
+    a=sp.check_output(['git','-C',str(d),*args],env=e,timeout=200)
+  File "/usr/lib/python3.13/subprocess.py", line 472, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+               **kwargs).stdout
+               ^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 556, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 1222, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 2129, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/subprocess.py", line 1269, in _check_timeout
+    raise TimeoutExpired(
+    ...<2 lines>...
+            stderr=b''.join(stderr_seq) if stderr_seq else None)
+subprocess.TimeoutExpired: Command '['git', '-C', '/home/benchmark/Download/llama-cuda-perf/cleanup-iq4/verify.git', 'fetch', '--no-tags', '--depth=1', 'git@github.com:pbpf/llama.cpp.git', 'refs/heads/archive/llama-110:refs/heads/archive/llama-110', 'refs/heads/archive/llama-111:refs/heads/archive/llama-111']' timed out after 200 seconds

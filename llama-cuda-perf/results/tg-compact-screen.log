@@ -1,0 +1,8 @@
+tg-compact-base ready in 2.6s, GPU 5743 MiB
+tg-compact-base copy #1: pp440 204.16 t/s, tg192 27.95 t/s, 9.01s, draft 0/0, GPU 5849 MiB
+tg-compact-base original #1: pp69 57.80 t/s, tg192 28.17 t/s, 7.99s, draft 0/0, GPU 5871 MiB
+tg-compact-base sampling #1: pp69 59.86 t/s, tg192 30.36 t/s, 7.46s, draft 0/0, GPU 5871 MiB
+tg-compact-first ready in 3.3s, GPU 5743 MiB
+tg-compact-first copy #1: pp440 196.92 t/s, tg192 28.78 t/s, 8.89s, draft 0/0, GPU 5849 MiB
+tg-compact-first original #1: pp69 60.91 t/s, tg192 28.87 t/s, 7.77s, draft 0/0, GPU 5871 MiB
+tg-compact-first sampling #1: pp69 62.28 t/s, tg192 29.07 t/s, 7.70s, draft 0/0, GPU 5871 MiB

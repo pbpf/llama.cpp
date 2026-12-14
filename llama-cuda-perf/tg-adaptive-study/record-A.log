@@ -1,0 +1,5 @@
+record-A ready in 3.7s, GPU 5781 MiB
+record-A copy #1: pp440 241.17 t/s, tg192 31.67 t/s, 7.87s, draft 0/0, GPU 5887 MiB
+record-A original #1: pp69 70.85 t/s, tg192 33.34 t/s, 6.72s, draft 0/0, GPU 5909 MiB
+record-A sampling #1: pp69 75.25 t/s, tg192 34.53 t/s, 6.47s, draft 0/0, GPU 5909 MiB
+record-A long16384 #1: pp16384 264.44 t/s, tg192 23.76 t/s, 70.02s, draft 0/0, GPU 5909 MiB

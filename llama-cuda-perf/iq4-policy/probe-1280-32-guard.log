@@ -1,0 +1,5 @@
+probe-1280-32-guard ready in 4.1s, GPU 5676 MiB
+probe-1280-32-guard copy #1: pp440 269.66 t/s, tg192 38.39 t/s, 6.63s, draft 0/0, GPU 5774 MiB
+probe-1280-32-guard original #1: pp69 78.75 t/s, tg192 39.60 t/s, 5.72s, draft 0/0, GPU 5800 MiB
+probe-1280-32-guard sampling #1: pp69 78.38 t/s, tg192 38.93 t/s, 5.81s, draft 0/0, GPU 5826 MiB
+probe-1280-32-guard long16384 #1: pp16384 288.95 t/s, tg192 33.22 t/s, 62.47s, draft 0/0, GPU 5826 MiB

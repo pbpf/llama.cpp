@@ -1,0 +1,28 @@
+core-A3 31551 lookups 110521 144370 129478 14892 small batch hits/misses/CPU/upload, replay only
+A copy 0 191 42.54 36.39
+A original 0 191 45.29 34.33
+A sampling 0 191 51.21 30.67
+A long16384 0 191 37.3 39.52
+B copy 0 191 43.12 43.35
+B original 0 191 48.44 35.27
+B sampling 0 191 50.28 33.14
+B long16384 0 191 40.47 45.83
+core-B3 31551 lookups 111214 143674 126563 17111 small batch hits/misses/CPU/upload, replay only
+B copy 0 191 42.92 44.08
+B original 0 191 48.09 35.33
+B sampling 0 191 47.82 34.59
+B long16384 0 191 38.02 49.16
+core-B4 31551 lookups 111214 143674 126563 17111 small batch hits/misses/CPU/upload, replay only
+B copy 0 191 42.92 44.08
+B original 0 191 48.09 35.33
+B sampling 0 191 47.82 34.59
+B long16384 0 191 38.02 49.16
+core-A4 31551 lookups 110521 144370 129478 14892 small batch hits/misses/CPU/upload, replay only
+A copy 0 191 42.54 36.39
+A original 0 191 45.29 34.33
+A sampling 0 191 51.21 30.67
+A long16384 0 191 37.3 39.52
+B copy 0 191 43.12 43.35
+B original 0 191 48.44 35.27
+B sampling 0 191 50.28 33.14
+B long16384 0 191 40.47 45.83

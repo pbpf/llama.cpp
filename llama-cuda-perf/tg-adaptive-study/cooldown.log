@@ -1,0 +1,57 @@
+cool-B1 0 79.0 50
+cool-B1 1 58.0 50
+cool-B1 2026-12-14T07:10:51+08:00
+cool-B1 ready in 3.7s, GPU 5781 MiB
+cool-B1 copy #1: pp440 225.63 t/s, tg192 30.32 t/s, 8.28s, draft 0/0, GPU 5887 MiB
+cool-B1 original #1: pp69 68.88 t/s, tg192 32.86 t/s, 6.85s, draft 0/0, GPU 5909 MiB
+cool-B1 sampling #1: pp69 66.87 t/s, tg192 34.71 t/s, 6.55s, draft 0/0, GPU 5909 MiB
+cool-B1 long16384 #1: pp16384 263.60 t/s, tg192 27.64 t/s, 69.10s, draft 0/0, GPU 5909 MiB
+cool-B1.routes 31551 Counter({0: 7640, 1: 7640, 2: 7640, 3: 7640, -1: 991})
+run              case           PP      TG    step      p95    max >60ms same MiB     hash
+cool-B1          copy        225.63   30.32   31.65   42.34   98.1    2   15  5887   a50da878f3
+cool-B1          original     68.88   32.86   33.33   37.34   43.3    0  112  5909   fa3ca0c0e4
+cool-B1          sampling     66.87   34.71   35.40   34.65   47.7    0   49  5909   6eb02cad8e
+cool-B1          long16384   263.60   27.64   28.93   47.56   76.5    3    3  5909   a974e018db
+cool-A1 0 71.0 50
+cool-A1 1 72.0 49
+cool-A1 2 59.0 49
+cool-A1 2026-12-14T07:12:59+08:00
+cool-A1 ready in 3.8s, GPU 5781 MiB
+cool-A1 copy #1: pp440 237.57 t/s, tg192 31.79 t/s, 7.89s, draft 0/0, GPU 5887 MiB
+cool-A1 original #1: pp69 68.43 t/s, tg192 33.75 t/s, 6.70s, draft 0/0, GPU 5909 MiB
+cool-A1 sampling #1: pp69 69.78 t/s, tg192 30.10 t/s, 7.36s, draft 0/0, GPU 5909 MiB
+cool-A1 long16384 #1: pp16384 263.54 t/s, tg192 27.25 t/s, 69.22s, draft 0/0, GPU 5909 MiB
+cool-A1.routes 31551 Counter({0: 7640, 1: 7640, 2: 7640, 3: 7640, -1: 991})
+run              case           PP      TG    step      p95    max >60ms same MiB     hash
+cool-A1          copy        237.57   31.79   32.17   35.92   40.3    0  192  5887   9ccb1c7a6a
+cool-A1          original     68.43   33.75   34.41   35.95   44.3    0  192  5909   9682a6d3d5
+cool-A1          sampling     69.78   30.10   32.64   43.85  214.4    4  192  5909   b06b5af2a2
+cool-A1          long16384   263.54   27.25   27.93   45.96   55.6    0  192  5909   ba37a299a9
+cool-A2 0 75.0 50
+cool-A2 1 57.0 49
+cool-A2 2026-12-14T07:15:04+08:00
+cool-A2 ready in 3.7s, GPU 5781 MiB
+cool-A2 copy #1: pp440 239.61 t/s, tg192 28.35 t/s, 8.60s, draft 0/0, GPU 5887 MiB
+cool-A2 original #1: pp69 65.61 t/s, tg192 30.79 t/s, 7.29s, draft 0/0, GPU 5909 MiB
+cool-A2 sampling #1: pp69 66.79 t/s, tg192 31.83 t/s, 7.07s, draft 0/0, GPU 5909 MiB
+cool-A2 long16384 #1: pp16384 263.38 t/s, tg192 26.35 t/s, 69.50s, draft 0/0, GPU 5909 MiB
+cool-A2.routes 31551 Counter({0: 7640, 1: 7640, 2: 7640, 3: 7640, -1: 991})
+run              case           PP      TG    step      p95    max >60ms same MiB     hash
+cool-A2          copy        239.61   28.35   31.18   46.31  162.8    6  192  5887   9ccb1c7a6a
+cool-A2          original     65.61   30.79   32.32   44.41   79.9    1  192  5909   9682a6d3d5
+cool-A2          sampling     66.79   31.83   32.43   39.33   52.9    0  192  5909   b06b5af2a2
+cool-A2          long16384   263.38   26.35   27.85   52.33  187.0    6  192  5909   ba37a299a9
+cool-B2 0 71.0 52
+cool-B2 1 59.0 51
+cool-B2 2026-12-14T07:17:10+08:00
+cool-B2 ready in 3.7s, GPU 5781 MiB
+cool-B2 copy #1: pp440 244.93 t/s, tg192 31.75 t/s, 7.85s, draft 0/0, GPU 5887 MiB
+cool-B2 original #1: pp69 58.82 t/s, tg192 29.75 t/s, 7.63s, draft 0/0, GPU 5909 MiB
+cool-B2 sampling #1: pp69 60.11 t/s, tg192 28.41 t/s, 7.90s, draft 0/0, GPU 5909 MiB
+cool-B2 long16384 #1: pp16384 263.26 t/s, tg192 28.62 t/s, 68.95s, draft 0/0, GPU 5909 MiB
+cool-B2.routes 31551 Counter({0: 7640, 1: 7640, 2: 7640, 3: 7640, -1: 991})
+run              case           PP      TG    step      p95    max >60ms same MiB     hash
+cool-B2          copy        244.93   31.75   32.75   38.79   55.9    0   15  5887   a50da878f3
+cool-B2          original     58.82   29.75   30.19   41.72   53.5    0  112  5909   fa3ca0c0e4
+cool-B2          sampling     60.11   28.41   31.36   54.84  158.9    4   49  5909   6eb02cad8e
+cool-B2          long16384   263.26   28.62   29.92   45.04   97.0    1    3  5909   a974e018db

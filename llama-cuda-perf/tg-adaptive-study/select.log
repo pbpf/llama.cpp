@@ -1,0 +1,17 @@
+test-7_1 ready in 3.6s, GPU 5781 MiB
+test-7_1 copy #1: pp440 245.40 t/s, tg192 34.05 t/s, 7.42s, draft 0/0, GPU 5887 MiB
+test-7_1 original #1: pp69 72.71 t/s, tg192 34.14 t/s, 6.56s, draft 0/0, GPU 5909 MiB
+test-7_1 sampling #1: pp69 68.49 t/s, tg192 35.98 t/s, 6.33s, draft 0/0, GPU 5909 MiB
+test-8_1 ready in 3.6s, GPU 5781 MiB
+test-8_1 copy #1: pp440 244.74 t/s, tg192 33.03 t/s, 7.60s, draft 0/0, GPU 5887 MiB
+test-8_1 original #1: pp69 74.04 t/s, tg192 35.50 t/s, 6.33s, draft 0/0, GPU 5909 MiB
+test-8_1 sampling #1: pp69 73.18 t/s, tg192 36.31 t/s, 6.22s, draft 0/0, GPU 5909 MiB
+test-0_3 ready in 3.6s, GPU 5781 MiB
+test-0_3 copy #1: pp440 242.73 t/s, tg192 33.69 t/s, 7.50s, draft 0/0, GPU 5887 MiB
+test-0_3 original #1: pp69 70.94 t/s, tg192 34.41 t/s, 6.54s, draft 0/0, GPU 5909 MiB
+test-0_3 sampling #1: pp69 71.41 t/s, tg192 35.46 t/s, 6.37s, draft 0/0, GPU 5909 MiB
+test-8_2 ready in 3.6s, GPU 5781 MiB
+test-8_2 copy #1: pp440 243.29 t/s, tg192 34.15 t/s, 7.42s, draft 0/0, GPU 5887 MiB
+test-8_2 original #1: pp69 71.17 t/s, tg192 34.64 t/s, 6.50s, draft 0/0, GPU 5909 MiB
+test-8_2 sampling #1: pp69 71.01 t/s, tg192 36.18 t/s, 6.27s, draft 0/0, GPU 5909 MiB
+bench.sh: line 13: ost: command not found

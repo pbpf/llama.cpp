@@ -1,0 +1,5 @@
+six1-1280-32-fused ready in 4.2s, GPU 5676 MiB
+six1-1280-32-fused copy #1: pp440 282.32 t/s, tg192 38.10 t/s, 6.59s, draft 0/0, GPU 5774 MiB
+six1-1280-32-fused original #1: pp69 77.66 t/s, tg192 40.35 t/s, 5.64s, draft 0/0, GPU 5800 MiB
+six1-1280-32-fused sampling #1: pp69 73.57 t/s, tg192 40.35 t/s, 5.69s, draft 0/0, GPU 5826 MiB
+six1-1280-32-fused long16384 #1: pp16384 294.82 t/s, tg192 35.95 t/s, 60.91s, draft 0/0, GPU 5826 MiB

@@ -1,0 +1,16 @@
+tg-private-q8-A1 ready in 2.7s, GPU 5743 MiB
+tg-private-q8-A1 copy #1: pp440 200.49 t/s, tg192 30.00 t/s, 8.58s, draft 0/0, GPU 5849 MiB
+tg-private-q8-A1 original #1: pp69 61.19 t/s, tg192 29.84 t/s, 7.55s, draft 0/0, GPU 5871 MiB
+tg-private-q8-A1 sampling #1: pp69 60.78 t/s, tg192 30.06 t/s, 7.51s, draft 0/0, GPU 5871 MiB
+tg-private-q8-512 ready in 2.7s, GPU 5743 MiB
+tg-private-q8-512 copy #1: pp440 196.69 t/s, tg192 28.28 t/s, 9.01s, draft 0/0, GPU 5849 MiB
+tg-private-q8-512 original #1: pp69 60.72 t/s, tg192 29.18 t/s, 7.70s, draft 0/0, GPU 5871 MiB
+tg-private-q8-512 sampling #1: pp69 57.82 t/s, tg192 29.95 t/s, 7.59s, draft 0/0, GPU 5871 MiB
+tg-private-q8-2048 ready in 2.8s, GPU 5743 MiB
+tg-private-q8-2048 copy #1: pp440 194.43 t/s, tg192 28.58 t/s, 8.96s, draft 0/0, GPU 5849 MiB
+tg-private-q8-2048 original #1: pp69 59.22 t/s, tg192 29.67 t/s, 7.62s, draft 0/0, GPU 5871 MiB
+tg-private-q8-2048 sampling #1: pp69 58.82 t/s, tg192 30.27 t/s, 7.50s, draft 0/0, GPU 5871 MiB
+tg-private-q8-A2 ready in 2.7s, GPU 5743 MiB
+tg-private-q8-A2 copy #1: pp440 199.36 t/s, tg192 28.94 t/s, 8.82s, draft 0/0, GPU 5849 MiB
+tg-private-q8-A2 original #1: pp69 58.48 t/s, tg192 29.33 t/s, 7.71s, draft 0/0, GPU 5871 MiB
+tg-private-q8-A2 sampling #1: pp69 59.83 t/s, tg192 31.17 t/s, 7.30s, draft 0/0, GPU 5871 MiB

@@ -1,0 +1,13 @@
+copy all output hashes match: True
+  prompt_per_second: 187.91 mmap / 205.78 4k / 192.73 2m / 201.63 mmap; 2m vs 4k -6.34%, 4k vs mmap mean +5.65%
+  predicted_per_second: 25.27 mmap / 29.53 4k / 29.54 2m / 30.80 mmap; 2m vs 4k +0.01%, 4k vs mmap mean +5.36%
+original all output hashes match: True
+  prompt_per_second: 51.34 mmap / 60.84 4k / 60.47 2m / 60.65 mmap; 2m vs 4k -0.61%, 4k vs mmap mean +8.67%
+  predicted_per_second: 29.91 mmap / 30.94 4k / 30.90 2m / 30.02 mmap; 2m vs 4k -0.11%, 4k vs mmap mean +3.24%
+sampling all output hashes match: True
+  prompt_per_second: 63.04 mmap / 61.84 4k / 60.47 2m / 60.78 mmap; 2m vs 4k -2.22%, 4k vs mmap mean -0.11%
+  predicted_per_second: 31.44 mmap / 31.76 4k / 31.34 2m / 31.52 mmap; 2m vs 4k -1.34%, 4k vs mmap mean +0.89%
+A1 host pages (KiB) {'Rss': 23457584, 'Anonymous': 458716, 'AnonHugePages': 217088, 'FilePmdMapped': 0, 'Locked': 0}
+4k host pages (KiB) {'Rss': 43135536, 'Anonymous': 20136772, 'AnonHugePages': 210944, 'FilePmdMapped': 0, 'Locked': 0}
+2m host pages (KiB) {'Rss': 43131904, 'Anonymous': 20133080, 'AnonHugePages': 19507200, 'FilePmdMapped': 0, 'Locked': 0}
+A2 host pages (KiB) {'Rss': 23461896, 'Anonymous': 463192, 'AnonHugePages': 221184, 'FilePmdMapped': 0, 'Locked': 0}

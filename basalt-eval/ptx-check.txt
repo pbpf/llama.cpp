@@ -1,0 +1,5 @@
+kernels 48 with trap 47
+_ZN6basalt7kernels44_GLOBAL__N__bf00124b_11_dense_tc_cu_d9c241d115dense_tc_kernelILi12ELi3ELi1ELi2EEEvPKhS4_Pfiii // begin inline asm
+	trap;
+	// end inline asm
+	ret;

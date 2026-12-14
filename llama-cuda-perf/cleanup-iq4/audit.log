@@ -1,0 +1,9 @@
+verified rollback archive and clean upstream tree 7de1119facdc7d8184594929e9182774beaf16c4
+staged extra or different []
+stage-before-check extra or different ['lib/pkgconfig/llama.pc', 'lib/cmake/ggml/ggml-config.cmake', 'lib/cmake/llama/llama-config.cmake']
+tg-vram-stream ['lib/pkgconfig/llama.pc', 'lib/cmake/ggml/ggml-config.cmake', 'lib/cmake/llama/llama-config.cmake']
+baseline ['lib/libggml-cpu.so.1.2.0', 'lib/libggml-cuda.so.1.2.0', 'lib/libggml-base.so.1.2.0', 'lib/libllama.so.1.1.1', 'lib/pkgconfig/llama.pc', 'lib/cmake/ggml/ggml-config.cmake']
+tg-adaptive-rank ['lib/libggml-base.so.1.2.0', 'lib/libllama.so.1.1.1', 'lib/pkgconfig/llama.pc', 'lib/cmake/ggml/ggml-config.cmake', 'lib/cmake/llama/llama-config.cmake']
+tg-k-scales ['lib/libggml-base.so.1.2.0', 'lib/libllama.so.1.1.1', 'lib/pkgconfig/llama.pc', 'lib/cmake/ggml/ggml-config.cmake', 'lib/cmake/llama/llama-config.cmake']
+tg-shared ['lib/libggml-cpu.so.1.2.0', 'lib/libggml-base.so.1.2.0', 'lib/libllama.so.1.1.1', 'lib/pkgconfig/llama.pc', 'lib/cmake/ggml/ggml-config.cmake', 'lib/cmake/llama/llama-config.cmake']
+backup blob matched

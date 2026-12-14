@@ -1,0 +1,5 @@
+core-A3 ready in 4.3s, GPU 5781 MiB
+core-A3 copy #1: pp440 244.41 t/s, tg192 32.66 t/s, 7.66s, draft 0/0, GPU 5887 MiB
+core-A3 original #1: pp69 69.45 t/s, tg192 32.77 t/s, 6.84s, draft 0/0, GPU 5909 MiB
+core-A3 sampling #1: pp69 68.28 t/s, tg192 34.69 t/s, 6.54s, draft 0/0, GPU 5909 MiB
+core-A3 long16384 #1: pp16384 267.21 t/s, tg192 31.16 t/s, 67.47s, draft 0/0, GPU 5909 MiB

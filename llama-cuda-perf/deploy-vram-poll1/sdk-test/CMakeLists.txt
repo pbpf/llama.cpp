@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.20)
+project(use_llama LANGUAGES C CXX)
+find_package(llama REQUIRED CONFIG PATHS /opt/llama/lib/cmake/llama NO_DEFAULT_PATH)
+add_executable(linkcheck main.cpp)
+target_link_libraries(linkcheck PRIVATE llama)
+get_target_property(folder llama INTERFACE_INCLUDE_DIRECTORIES)
+message(STATUS "llama headers ${folder}")

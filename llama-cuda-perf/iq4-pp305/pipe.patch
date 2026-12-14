@@ -1,0 +1,267 @@
+--- a/src/llama-context.cpp
++++ b/src/llama-context.cpp
+@@ -3260,18 +3260,23 @@
+ 
+     // group consecutive experts and copy them together
+     const bool prefetch = lctx->moe_cache && ids->ne[1] >= 256;
+-    int64_t prefix = prefetch ? lctx->moe_cache->take_prefix(backend, src, dst) : 0;
+-    // Keep the MMQ padding copy when the staged prefix ends a run of selected experts.
+-    if (prefix > 0 && prefix < n_expert && st.used[prefix - 1] && !st.used[prefix]) {
+-        --prefix;
+-    }
+-    for (int64_t first = prefix; first < n_expert; ) {
++    int64_t begin = 0;
++    int64_t end = prefetch ? lctx->moe_cache->take_window(backend, src, dst, begin) : 0;
++    // Keep the MMQ padding copy when the window ends a run of selected experts.
++    if (end > begin && end < n_expert && st.used[end - 1] && !st.used[end]) {
++        --end;
++    }
++    for (int64_t first = 0; first < n_expert; ) {
++        if (first == begin && begin < end) {
++            first = end;
++            continue;
++        }
+         if (!st.used[first]) {
+             first++;
+             continue;
+         }
+         int64_t last = first;
+-        while (last + 1 < n_expert && st.used[last + 1]) {
++        while (last + 1 < n_expert && (last + 1 != begin || begin == end) && st.used[last + 1]) {
+             last++;
+         }
+ 
+@@ -3304,7 +3309,7 @@
+     if (lctx->moe_cache) {
+         lctx->moe_cache->flush_uploads(backend);
+         if (prefetch) {
+-            lctx->moe_cache->prefetch_next(backend, src);
++            lctx->moe_cache->prefetch_next(backend, src, st.used);
+         }
+     }
+ 
+--- a/src/llama-moe-cache.cpp
++++ b/src/llama-moe-cache.cpp
+@@ -159,7 +159,7 @@
+ 
+     // Track changes in decode traffic faster than the default host/device policy.
+     static float decode_decay(int64_t age) {
+-        return std::exp2(-age/16.0f);
++        return std::exp2(-age/12.0f);
+     }
+ 
+     // an unused key gets 1 because crf[key] is 0 prior to first use
+@@ -227,7 +227,11 @@
+                 return s; // unused slot
+             }
+             const int64_t age   = clock[key_layer(key)] - last_use[key];
+-            const double  score = std::ldexp((double) age, -c); // age/2^class
++            // In the adaptive host path compare the age and decayed heat in log2 space.
++            // Only inspect the oldest unselected slot of each existing class.
++            const double score = adaptive
++                ? (double) age + (n_class - 1 - c)*4.0f
++                : std::ldexp((double) age, -c);
+             if (score > res_score) {
+                 res       = s;
+                 res_score = score;
+@@ -243,14 +247,17 @@
+     // have higher short-term reuse. Keep that signal separate from CRF.
+     size_t decode_cpu_count(int32_t il) {
+         const size_t count = misses.size();
+-        if (count < 2) {
++        if (count < 3) {
+             return count;
+         }
+         GGML_ASSERT(uniq.size() <= 8);
+         const int32_t key = key_of[victim(il)];
+         GGML_ASSERT(key >= 0);
+         const float prior = crf[key]*decode_decay(clock[key_layer(key)] - last_use[key]);
+-        const float ratio = count >= 5 ? 0.825f : 2.4f*(5 - count);
++        // A transfer is exposed at low miss counts. With three or four
++        // misses admit only high-reuse candidates. Larger CPU batches
++        // can hide an upload without displacing useful work.
++        const float ratio = count >= 6 ? 0.75f : count == 5 ? 1.35f : 4.375f*(5 - count);
+ 
+         size_t best = 0;
+         float highest = 0.0f;
+@@ -262,7 +269,7 @@
+                 ++pos;
+             }
+             GGML_ASSERT(pos < uniq.size());
+-            const float factor = 1.0f + (7 - pos)/7.0f;
++            const float factor = 1.0f + 2.5f*((7 - pos)/7.0f);
+             const float score = crf[make_key(il, e)]*factor;
+             if (score > highest || (score == highest && e > misses[best])) {
+                 highest = score;
+@@ -1052,6 +1059,7 @@
+ 
+     struct layer {
+         int32_t ig = -1;                    // -1 if the layer is not cached
++        std::vector<bool> latest_gate;       // prefetch placement hint only
+         ggml_tensor * slot_map = nullptr;   // I32 [1, n_expert] in host memory
+         ggml_tensor * slot_map_cpu = nullptr; // looked up in place of slot_map by the graphs with a CPU part, if cpu_share > 0, its data is not used
+         ggml_tensor * slot_map_cpu_skip = nullptr;
+@@ -1116,6 +1124,7 @@
+     ggml_tensor * stage_view = nullptr;
+     const ggml_tensor * stage_weight = nullptr;
+     size_t stage_capacity = 0;
++    size_t stage_first = 0;
+     size_t staged_bytes = 0;
+ 
+ 
+@@ -2312,7 +2321,7 @@
+     return pimpl->copy(backend, src, dst, graph);
+ }
+ 
+-int64_t llama_moe_cache::take_prefix(ggml_backend_t backend, const ggml_tensor * w, ggml_tensor * dst) {
++int64_t llama_moe_cache::take_window(ggml_backend_t backend, const ggml_tensor * w, ggml_tensor * dst, int64_t & begin) {
+     auto & p = *pimpl;
+     if (!p.stage_weight || w != p.stage_weight || backend != p.devices[0].backend) {
+         return 0;
+@@ -2324,14 +2333,15 @@
+ 
+     // The CUDA copy orders both streams, including the next write to the staging buffer.
+     const int64_t n = p.stage_view->ne[2];
+-    ggml_tensor * target = ggml_view_3d(p.stage_ctx.get(), dst, dst->ne[0], dst->ne[1], n, dst->nb[1], dst->nb[2], 0);
++    ggml_tensor * target = ggml_view_3d(p.stage_ctx.get(), dst, dst->ne[0], dst->ne[1], n, dst->nb[1], dst->nb[2], p.stage_first*dst->nb[2]);
+     ggml_backend_view_init(target);
+     ggml_backend_tensor_copy_async(p.stage_stream.get(), backend, p.stage_view, target);
+     p.staged_bytes += ggml_nbytes(target);
+-    return n;
++    begin = p.stage_first;
++    return begin + n;
+ }
+ 
+-void llama_moe_cache::prefetch_next(ggml_backend_t backend, const ggml_tensor * w) {
++void llama_moe_cache::prefetch_next(ggml_backend_t backend, const ggml_tensor * w, const std::vector<bool> & used) {
+     auto & p = *pimpl;
+     if (!p.stage_buffer || backend != p.devices[0].backend) {
+         return;
+@@ -2340,12 +2350,29 @@
+     if (it == p.bindings.end()) {
+         return;
+     }
+-    const auto & weights = p.layers[it->second.il].experts;
+-    const size_t next = it->second.ip + 1;
+-    if (next >= weights.size()) {
+-        return;
+-    }
+-    const ggml_tensor * src = weights[next];
++    int32_t il = it->second.il;
++    auto & layer = p.layers[il];
++    const std::vector<bool> * hint = &used;
++    if (it->second.ip == 0) {
++        layer.latest_gate = used;
++    }
++    size_t next = it->second.ip + 1;
++    if (next >= layer.experts.size()) {
++        // Overlap the next gate upload with down and attention. The route from
++        // the last prompt batch only chooses a window. The actual IDs are
++        // still read and checked before using the prefetched weight.
++        if (layer.experts.size() != 3 || (size_t) il + 1 >= p.layers.size()) {
++            return;
++        }
++        ++il;
++        const auto & following = p.layers[il];
++        if (following.ig != layer.ig || following.experts.size() != 3 || following.latest_gate.size() != 256) {
++            return;
++        }
++        next = 0;
++        hint = &following.latest_gate;
++    }
++    const ggml_tensor * src = p.layers[il].experts[next];
+     if (!p.pins.has(src) || !ggml_is_contiguous(src) || src->ne[2] != 256 || src->ne[3] != 1 || !src->nb[2]) {
+         return;
+     }
+@@ -2363,10 +2390,35 @@
+         return;
+     }
+ 
++    // Hide the most host traffic behind the preceding projection. Only the
++    // placement is predictive. Copy every weight in the chosen range, so a
++    // change of routing between projections cannot leave an expert stale.
++    p.stage_first = 0;
++    if (hint->size() == (size_t) src->ne[2]) {
++        const auto & group = p.groups[layer.ig];
++        const int32_t * slots = group.dev.dev_newer ? nullptr : group.lru.slot_map[il];
++        auto host = [&](size_t e) {
++            return (*hint)[e] && (!slots || slots[e] >= group.n_slots) ? 1 : 0;
++        };
++        int score = 0, best = -1;
++        for (size_t i = 0; i < hint->size(); ++i) {
++            score += host(i);
++            if (i >= n) {
++                score -= host(i - n);
++            }
++            // The normal path will re-copy a trailing expert to provide MMQ padding.
++            const int useful = score - (i + 1 < hint->size() && !(*hint)[i + 1] ? host(i) : 0);
++            if (i + 1 >= n && useful > best) {
++                p.stage_first = i + 1 - n;
++                best = useful;
++            }
++        }
++    }
++
+     // Start after the current weights arrive. The next projection can upload while this one runs.
+     ggml_backend_event_record(p.stage_start.get(), backend);
+     ggml_backend_event_wait(p.stage_stream.get(), p.stage_start.get());
+-    ggml_backend_tensor_set_async(p.stage_stream.get(), p.stage_view, src->data, 0, size);
++    ggml_backend_tensor_set_async(p.stage_stream.get(), p.stage_view, (const uint8_t *) src->data + p.stage_first*src->nb[2], 0, size);
+     p.stage_weight = src;
+ }
+ 
+--- a/src/llama-moe-cache.h
++++ b/src/llama-moe-cache.h
+@@ -72,8 +72,8 @@
+     // ggml_backend_sched copy callback, returns false if src is not a slot map
+     bool copy(ggml_backend_t backend, const ggml_tensor * src, ggml_tensor * dst, ggml_cgraph * graph);
+ 
+-    int64_t take_prefix(ggml_backend_t backend, const ggml_tensor * w, ggml_tensor * dst);
+-    void prefetch_next(ggml_backend_t backend, const ggml_tensor * w);
++    int64_t take_window(ggml_backend_t backend, const ggml_tensor * w, ggml_tensor * dst, int64_t & begin);
++    void prefetch_next(ggml_backend_t backend, const ggml_tensor * w, const std::vector<bool> & used);
+ 
+     // for large batches: copy the experts of w that are in the cache, starting at expert e and up to expert last, to the copy dst of w
+     // returns the number of experts copied, 0 if expert e is not in the cache
+--- a/ggml/src/ggml-cpu/arch/x86/quants.c
++++ b/ggml/src/ggml-cpu/arch/x86/quants.c
+@@ -4152,8 +4152,8 @@
+ 
+ #if defined __AVX2__
+ 
+-    const __m128i values128 = _mm_loadu_si128((const __m128i*)kvalues_iq4nl);
+-    const __m128i m4b  = _mm_set1_epi8(0x0f);
++    const __m256i values = _mm256_broadcastsi128_si256(_mm_loadu_si128((const __m128i*)kvalues_iq4nl));
++    const __m256i m4b = _mm256_set1_epi8(0x0f);
+ 
+     __m256 accum = _mm256_setzero_ps();
+     for (int ibl = 0; ibl < nb; ++ibl) {
+@@ -4163,14 +4163,14 @@
+         __m256i sumi1 = _mm256_setzero_si256();
+         __m256i sumi2 = _mm256_setzero_si256();
+         for (int ib = 0; ib < QK_K/32; ib += 2) {
+-            const __m128i q4bits_1 = _mm_loadu_si128((const __m128i*)qs);  qs += 16;
+-            const __m128i q4bits_2 = _mm_loadu_si128((const __m128i*)qs);  qs += 16;
++            const __m256i q4bits_1 = _mm256_broadcastsi128_si256(_mm_loadu_si128((const __m128i*)qs));  qs += 16;
++            const __m256i q4bits_2 = _mm256_broadcastsi128_si256(_mm_loadu_si128((const __m128i*)qs));  qs += 16;
+             const __m256i q8b_1 = _mm256_loadu_si256((const __m256i *)q8); q8 += 32;
+             const __m256i q8b_2 = _mm256_loadu_si256((const __m256i *)q8); q8 += 32;
+-            const __m256i q4b_1 = MM256_SET_M128I(_mm_shuffle_epi8(values128, _mm_and_si128(_mm_srli_epi16(q4bits_1, 4), m4b)),
+-                                                  _mm_shuffle_epi8(values128, _mm_and_si128(q4bits_1, m4b)));
+-            const __m256i q4b_2 = MM256_SET_M128I(_mm_shuffle_epi8(values128, _mm_and_si128(_mm_srli_epi16(q4bits_2, 4), m4b)),
+-                                                  _mm_shuffle_epi8(values128, _mm_and_si128(q4bits_2, m4b)));
++            const __m256i codes_1 = _mm256_blend_epi32(q4bits_1, _mm256_srli_epi16(q4bits_1, 4), 0xf0);
++            const __m256i q4b_1 = _mm256_shuffle_epi8(values, _mm256_and_si256(codes_1, m4b));
++            const __m256i codes_2 = _mm256_blend_epi32(q4bits_2, _mm256_srli_epi16(q4bits_2, 4), 0xf0);
++            const __m256i q4b_2 = _mm256_shuffle_epi8(values, _mm256_and_si256(codes_2, m4b));
+             const __m256i p16_1 = mul_add_epi8(q4b_1, q8b_1);
+             const __m256i p16_2 = mul_add_epi8(q4b_2, q8b_2);
+             const int16_t ls1 = ((x[ibl].scales_l[ib/2] & 0xf) | ((sh << 4) & 0x30)) - 32;
+@@ -4186,6 +4186,7 @@
+     }
+ 
+     *s = hsum_float_8(accum);
++
+ 
+ #elif defined __AVX__
+     const __m128i values128 = _mm_loadu_si128((const __m128i*)kvalues_iq4nl);

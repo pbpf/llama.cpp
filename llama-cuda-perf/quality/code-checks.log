@@ -1,0 +1,6 @@
+backup interval-code 0.0 6 tests passed
+backup bfs-code 0.0 7 tests passed
+backup bfs-code 0.7 7 tests passed
+cuda interval-code 0.0 6 tests passed
+cuda bfs-code 0.0 7 tests passed
+cuda bfs-code 0.7 7 tests passed

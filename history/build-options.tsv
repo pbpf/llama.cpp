@@ -1,0 +1,1741 @@
+directory	name	value
+Download/llama-cuda-perf/build	BUILD_SHARED_LIBS:BOOL	ON
+Download/llama-cuda-perf/build	CMAKE_BUILD_TYPE:STRING	Release
+Download/llama-cuda-perf/build	CMAKE_CUDA_ARCHITECTURES:UNINITIALIZED	75-real
+Download/llama-cuda-perf/build	CMAKE_CUDA_COMPILER:STRING	/usr/local/cuda-13.0/bin/nvcc
+Download/llama-cuda-perf/build	CMAKE_CUDA_FLAGS:STRING	
+Download/llama-cuda-perf/build	CMAKE_CUDA_FLAGS_DEBUG:STRING	-g
+Download/llama-cuda-perf/build	CMAKE_CUDA_FLAGS_MINSIZEREL:STRING	-O1 -DNDEBUG
+Download/llama-cuda-perf/build	CMAKE_CUDA_FLAGS_RELEASE:STRING	-O3 -DNDEBUG
+Download/llama-cuda-perf/build	CMAKE_CUDA_FLAGS_RELWITHDEBINFO:STRING	-O2 -g -DNDEBUG
+Download/llama-cuda-perf/build	CMAKE_CXX_COMPILER:FILEPATH	/usr/bin/c++
+Download/llama-cuda-perf/build	CMAKE_CXX_COMPILER_AR:FILEPATH	/usr/bin/gcc-ar-14
+Download/llama-cuda-perf/build	CMAKE_CXX_COMPILER_RANLIB:FILEPATH	/usr/bin/gcc-ranlib-14
+Download/llama-cuda-perf/build	CMAKE_CXX_FLAGS:STRING	
+Download/llama-cuda-perf/build	CMAKE_CXX_FLAGS_DEBUG:STRING	-g
+Download/llama-cuda-perf/build	CMAKE_CXX_FLAGS_MINSIZEREL:STRING	-Os -DNDEBUG
+Download/llama-cuda-perf/build	CMAKE_CXX_FLAGS_RELEASE:STRING	-O3 -DNDEBUG
+Download/llama-cuda-perf/build	CMAKE_CXX_FLAGS_RELWITHDEBINFO:STRING	-O2 -g -DNDEBUG
+Download/llama-cuda-perf/build	CMAKE_C_COMPILER:FILEPATH	/usr/bin/cc
+Download/llama-cuda-perf/build	CMAKE_C_COMPILER_AR:FILEPATH	/usr/bin/gcc-ar-14
+Download/llama-cuda-perf/build	CMAKE_C_COMPILER_RANLIB:FILEPATH	/usr/bin/gcc-ranlib-14
+Download/llama-cuda-perf/build	CMAKE_C_FLAGS:STRING	
+Download/llama-cuda-perf/build	CMAKE_C_FLAGS_DEBUG:STRING	-g
+Download/llama-cuda-perf/build	CMAKE_C_FLAGS_MINSIZEREL:STRING	-Os -DNDEBUG
+Download/llama-cuda-perf/build	CMAKE_C_FLAGS_RELEASE:STRING	-O3 -DNDEBUG
+Download/llama-cuda-perf/build	CMAKE_C_FLAGS_RELWITHDEBINFO:STRING	-O2 -g -DNDEBUG
+Download/llama-cuda-perf/build	CMAKE_EXE_LINKER_FLAGS:STRING	-Wl,--disable-new-dtags
+Download/llama-cuda-perf/build	CMAKE_EXE_LINKER_FLAGS_DEBUG:STRING	
+Download/llama-cuda-perf/build	CMAKE_EXE_LINKER_FLAGS_MINSIZEREL:STRING	
+Download/llama-cuda-perf/build	CMAKE_EXE_LINKER_FLAGS_RELEASE:STRING	
+Download/llama-cuda-perf/build	CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO:STRING	
+Download/llama-cuda-perf/build	CMAKE_INSTALL_RPATH:UNINITIALIZED	$ORIGIN;$ORIGIN/../lib;/usr/local/cuda-13.0/lib64
+Download/llama-cuda-perf/build	CMAKE_SHARED_LINKER_FLAGS:STRING	-Wl,--disable-new-dtags
+Download/llama-cuda-perf/build	CMAKE_SHARED_LINKER_FLAGS_DEBUG:STRING	
+Download/llama-cuda-perf/build	CMAKE_SHARED_LINKER_FLAGS_MINSIZEREL:STRING	
+Download/llama-cuda-perf/build	CMAKE_SHARED_LINKER_FLAGS_RELEASE:STRING	
+Download/llama-cuda-perf/build	CMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO:STRING	
+Download/llama-cuda-perf/build	GGML_ACCELERATE:BOOL	ON
+Download/llama-cuda-perf/build	GGML_ALL_WARNINGS_3RD_PARTY:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_AMX_BF16:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_AMX_INT8:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_AMX_TILE:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_AVX:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_AVX2:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_AVX512:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_AVX512_BF16:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_AVX512_VBMI:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_AVX512_VNNI:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_AVX_VNNI:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_BACKEND_DIR:PATH	
+Download/llama-cuda-perf/build	GGML_BACKEND_DL:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_BIN_INSTALL_DIR:PATH	bin
+Download/llama-cuda-perf/build	GGML_BLAS:BOOL	ON
+Download/llama-cuda-perf/build	GGML_BLAS_VENDOR:STRING	OpenBLAS
+Download/llama-cuda-perf/build	GGML_BMI2:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_BUILD_EXAMPLES:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_BUILD_TESTS:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_CCACHE:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_CPU:BOOL	ON
+Download/llama-cuda-perf/build	GGML_CPU_ALL_VARIANTS:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_CPU_ARM_ARCH:STRING	
+Download/llama-cuda-perf/build	GGML_CPU_HBM:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_CPU_KLEIDIAI:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_CPU_POWERPC_CPUTYPE:STRING	
+Download/llama-cuda-perf/build	GGML_CPU_REPACK:BOOL	ON
+Download/llama-cuda-perf/build	GGML_CUDA:BOOL	ON
+Download/llama-cuda-perf/build	GGML_CUDA_CCCL_VERSION:STRING	
+Download/llama-cuda-perf/build	GGML_CUDA_COMPRESSION_MODE:STRING	size
+Download/llama-cuda-perf/build	GGML_CUDA_FA:BOOL	ON
+Download/llama-cuda-perf/build	GGML_CUDA_FA_ALL_QUANTS:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_CUDA_FA_QUANTS:STRING	q4_0-q4_0;q8_0-q8_0;f16-f16;bf16-bf16;f8_e4m3-f8_e4m3
+Download/llama-cuda-perf/build	GGML_CUDA_FORCE_CUBLAS:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_CUDA_FORCE_MMQ:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_CUDA_GRAPHS:BOOL	ON
+Download/llama-cuda-perf/build	GGML_CUDA_NCCL:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_CUDA_NO_PEER_COPY:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_CUDA_NO_VMM:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_CUDA_TU116_DP4A:BOOL	ON
+Download/llama-cuda-perf/build	GGML_CUDA_TU116_MMVQ:BOOL	ON
+Download/llama-cuda-perf/build	GGML_ET:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_ET_SYSEMU:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_F16C:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_FMA:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_GPROF:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_HEXAGON:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_HIP:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_HIP_EXPORT_METRICS:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_HIP_GRAPHS:BOOL	ON
+Download/llama-cuda-perf/build	GGML_HIP_MMQ_MFMA:BOOL	ON
+Download/llama-cuda-perf/build	GGML_HIP_NO_VMM:BOOL	ON
+Download/llama-cuda-perf/build	GGML_HIP_RCCL:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_HRX:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_INCLUDE_INSTALL_DIR:PATH	include
+Download/llama-cuda-perf/build	GGML_LASX:BOOL	ON
+Download/llama-cuda-perf/build	GGML_LIB_INSTALL_DIR:PATH	lib
+Download/llama-cuda-perf/build	GGML_LLAMAFILE:BOOL	ON
+Download/llama-cuda-perf/build	GGML_LSX:BOOL	ON
+Download/llama-cuda-perf/build	GGML_LTO:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_METAL:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_METAL_EMBED_LIBRARY:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_METAL_MACOSX_VERSION_MIN:STRING	
+Download/llama-cuda-perf/build	GGML_METAL_NDEBUG:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_METAL_SHADER_DEBUG:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_METAL_STD:STRING	
+Download/llama-cuda-perf/build	GGML_METAL_TARGET_OS:STRING	macos
+Download/llama-cuda-perf/build	GGML_MUSA:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_MUSA_GRAPHS:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_MUSA_MUDNN_COPY:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_NATIVE:BOOL	ON
+Download/llama-cuda-perf/build	GGML_OPENCL:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH:BOOL	ON
+Download/llama-cuda-perf/build	GGML_OPENCL_EMBED_KERNELS:BOOL	ON
+Download/llama-cuda-perf/build	GGML_OPENCL_PROFILING:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_OPENCL_TARGET_VERSION:STRING	300
+Download/llama-cuda-perf/build	GGML_OPENCL_USE_ADRENO_BIN_KERNELS:BOOL	ON
+Download/llama-cuda-perf/build	GGML_OPENCL_USE_ADRENO_KERNELS:BOOL	ON
+Download/llama-cuda-perf/build	GGML_OPENMP:BOOL	ON
+Download/llama-cuda-perf/build	GGML_OPENMP_FETCH:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_OPENVINO:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_RPC:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_RVV:BOOL	ON
+Download/llama-cuda-perf/build	GGML_RV_ZFH:BOOL	ON
+Download/llama-cuda-perf/build	GGML_RV_ZICBOP:BOOL	ON
+Download/llama-cuda-perf/build	GGML_RV_ZIHINTPAUSE:BOOL	ON
+Download/llama-cuda-perf/build	GGML_RV_ZVFBFWMA:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_RV_ZVFH:BOOL	ON
+Download/llama-cuda-perf/build	GGML_SANITIZE_ADDRESS:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_SANITIZE_THREAD:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_SANITIZE_UNDEFINED:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_SCHED_MAX_COPIES:STRING	4
+Download/llama-cuda-perf/build	GGML_SCHED_NO_REALLOC:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_SSE42:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_STATIC:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_SYCL:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_SYCL_DEVICE_ARCH:STRING	
+Download/llama-cuda-perf/build	GGML_SYCL_DNN:BOOL	ON
+Download/llama-cuda-perf/build	GGML_SYCL_F16:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_SYCL_GRAPH:BOOL	ON
+Download/llama-cuda-perf/build	GGML_SYCL_HOST_MEM_FALLBACK:BOOL	ON
+Download/llama-cuda-perf/build	GGML_SYCL_SUPPORT_LEVEL_ZERO_API:BOOL	ON
+Download/llama-cuda-perf/build	GGML_SYCL_SUPPORT_XMX:BOOL	ON
+Download/llama-cuda-perf/build	GGML_SYCL_TARGET:STRING	INTEL
+Download/llama-cuda-perf/build	GGML_SYCL_XMX_EMULATION:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_VIRTGPU:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_VIRTGPU_BACKEND:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_VULKAN:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_VULKAN_CHECK_RESULTS:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_VULKAN_DEBUG:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_VULKAN_MEMORY_DEBUG:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_VULKAN_RUN_TESTS:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_VULKAN_SHADERS_GEN_TOOLCHAIN:FILEPATH	
+Download/llama-cuda-perf/build	GGML_VULKAN_SHADER_DEBUG_INFO:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_VULKAN_SPIRV_INCLUDE_DIR:PATH	
+Download/llama-cuda-perf/build	GGML_VULKAN_VALIDATE:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_VXE:BOOL	ON
+Download/llama-cuda-perf/build	GGML_WEBGPU:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_WEBGPU_CPU_PROFILE:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_WEBGPU_DEBUG:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_WEBGPU_GPU_PROFILE:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_WEBGPU_JSPI:BOOL	ON
+Download/llama-cuda-perf/build	GGML_XTHEADVECTOR:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_ZDNN:BOOL	OFF
+Download/llama-cuda-perf/build	GGML_ZENDNN:BOOL	OFF
+Download/llama-cuda-perf/build	LLAMA_ALL_WARNINGS:BOOL	ON
+Download/llama-cuda-perf/build	LLAMA_ALL_WARNINGS_3RD_PARTY:BOOL	OFF
+Download/llama-cuda-perf/build	LLAMA_BIN_INSTALL_DIR:PATH	bin
+Download/llama-cuda-perf/build	LLAMA_BUILD_APP:BOOL	ON
+Download/llama-cuda-perf/build	LLAMA_BUILD_COMMON:BOOL	ON
+Download/llama-cuda-perf/build	LLAMA_BUILD_EXAMPLES:BOOL	OFF
+Download/llama-cuda-perf/build	LLAMA_BUILD_IS_DEV:BOOL	ON
+Download/llama-cuda-perf/build	LLAMA_BUILD_MTMD:BOOL	OFF
+Download/llama-cuda-perf/build	LLAMA_BUILD_SERVER:BOOL	ON
+Download/llama-cuda-perf/build	LLAMA_BUILD_TESTS:BOOL	ON
+Download/llama-cuda-perf/build	LLAMA_BUILD_TOOLS:BOOL	ON
+Download/llama-cuda-perf/build	LLAMA_BUILD_UI:BOOL	OFF
+Download/llama-cuda-perf/build	LLAMA_CONNECT:BOOL	OFF
+Download/llama-cuda-perf/build	LLAMA_FATAL_WARNINGS:BOOL	OFF
+Download/llama-cuda-perf/build	LLAMA_INCLUDE_INSTALL_DIR:PATH	include
+Download/llama-cuda-perf/build	LLAMA_LIB_INSTALL_DIR:PATH	lib
+Download/llama-cuda-perf/build	LLAMA_LLGUIDANCE:BOOL	OFF
+Download/llama-cuda-perf/build	LLAMA_OPENSSL:BOOL	ON
+Download/llama-cuda-perf/build	LLAMA_SANITIZE_ADDRESS:BOOL	OFF
+Download/llama-cuda-perf/build	LLAMA_SANITIZE_THREAD:BOOL	OFF
+Download/llama-cuda-perf/build	LLAMA_SANITIZE_UNDEFINED:BOOL	OFF
+Download/llama-cuda-perf/build	LLAMA_SUBPROCESS:BOOL	ON
+Download/llama-cuda-perf/build	LLAMA_TESTS_INSTALL:BOOL	ON
+Download/llama-cuda-perf/build	LLAMA_TOOLS_INSTALL:BOOL	ON
+Download/llama-cuda-perf/build	LLAMA_UI_GZIP:BOOL	ON
+Download/llama-cuda-perf/build	LLAMA_UI_HF_BUCKET:STRING	ggml-org/llama-ui
+Download/llama-cuda-perf/build	LLAMA_UI_HUGGING_FACE:BOOL	ON
+Download/llama-cuda-perf/build	LLAMA_USE_PREBUILT_UI:BOOL	OFF
+Download/llama-cuda-perf/build	LLAMA_USE_SYSTEM_GGML:BOOL	OFF
+Download/llama-cuda-perf/build	LLAMA_WASM_MEM64:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	BUILD_SHARED_LIBS:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	CMAKE_BUILD_TYPE:STRING	Release
+Download/llama-cuda-perf/build-tg-native	CMAKE_CXX_COMPILER:FILEPATH	/usr/bin/c++
+Download/llama-cuda-perf/build-tg-native	CMAKE_CXX_COMPILER_AR:FILEPATH	/usr/bin/gcc-ar-14
+Download/llama-cuda-perf/build-tg-native	CMAKE_CXX_COMPILER_RANLIB:FILEPATH	/usr/bin/gcc-ranlib-14
+Download/llama-cuda-perf/build-tg-native	CMAKE_CXX_FLAGS:STRING	
+Download/llama-cuda-perf/build-tg-native	CMAKE_CXX_FLAGS_DEBUG:STRING	-g
+Download/llama-cuda-perf/build-tg-native	CMAKE_CXX_FLAGS_MINSIZEREL:STRING	-Os -DNDEBUG
+Download/llama-cuda-perf/build-tg-native	CMAKE_CXX_FLAGS_RELEASE:STRING	-O3 -DNDEBUG
+Download/llama-cuda-perf/build-tg-native	CMAKE_CXX_FLAGS_RELWITHDEBINFO:STRING	-O2 -g -DNDEBUG
+Download/llama-cuda-perf/build-tg-native	CMAKE_C_COMPILER:FILEPATH	/usr/bin/cc
+Download/llama-cuda-perf/build-tg-native	CMAKE_C_COMPILER_AR:FILEPATH	/usr/bin/gcc-ar-14
+Download/llama-cuda-perf/build-tg-native	CMAKE_C_COMPILER_RANLIB:FILEPATH	/usr/bin/gcc-ranlib-14
+Download/llama-cuda-perf/build-tg-native	CMAKE_C_FLAGS:STRING	
+Download/llama-cuda-perf/build-tg-native	CMAKE_C_FLAGS_DEBUG:STRING	-g
+Download/llama-cuda-perf/build-tg-native	CMAKE_C_FLAGS_MINSIZEREL:STRING	-Os -DNDEBUG
+Download/llama-cuda-perf/build-tg-native	CMAKE_C_FLAGS_RELEASE:STRING	-O3 -DNDEBUG
+Download/llama-cuda-perf/build-tg-native	CMAKE_C_FLAGS_RELWITHDEBINFO:STRING	-O2 -g -DNDEBUG
+Download/llama-cuda-perf/build-tg-native	CMAKE_EXE_LINKER_FLAGS:STRING	
+Download/llama-cuda-perf/build-tg-native	CMAKE_EXE_LINKER_FLAGS_DEBUG:STRING	
+Download/llama-cuda-perf/build-tg-native	CMAKE_EXE_LINKER_FLAGS_MINSIZEREL:STRING	
+Download/llama-cuda-perf/build-tg-native	CMAKE_EXE_LINKER_FLAGS_RELEASE:STRING	
+Download/llama-cuda-perf/build-tg-native	CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO:STRING	
+Download/llama-cuda-perf/build-tg-native	CMAKE_INSTALL_RPATH:UNINITIALIZED	$ORIGIN;$ORIGIN/../lib;/usr/local/cuda-13.0/lib64
+Download/llama-cuda-perf/build-tg-native	CMAKE_SHARED_LINKER_FLAGS:STRING	
+Download/llama-cuda-perf/build-tg-native	CMAKE_SHARED_LINKER_FLAGS_DEBUG:STRING	
+Download/llama-cuda-perf/build-tg-native	CMAKE_SHARED_LINKER_FLAGS_MINSIZEREL:STRING	
+Download/llama-cuda-perf/build-tg-native	CMAKE_SHARED_LINKER_FLAGS_RELEASE:STRING	
+Download/llama-cuda-perf/build-tg-native	CMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO:STRING	
+Download/llama-cuda-perf/build-tg-native	GGML_ACCELERATE:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	GGML_ALL_WARNINGS_3RD_PARTY:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_AMX_BF16:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_AMX_INT8:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_AMX_TILE:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_AVX:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_AVX2:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_AVX512:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_AVX512_BF16:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_AVX512_VBMI:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_AVX512_VNNI:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_AVX_VNNI:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_BACKEND_DIR:PATH	
+Download/llama-cuda-perf/build-tg-native	GGML_BACKEND_DL:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_BIN_INSTALL_DIR:PATH	bin
+Download/llama-cuda-perf/build-tg-native	GGML_BLAS:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_BLAS_VENDOR:STRING	Generic
+Download/llama-cuda-perf/build-tg-native	GGML_BMI2:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_BUILD_EXAMPLES:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_BUILD_TESTS:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_CCACHE:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	GGML_CCACHE_FOUND:FILEPATH	/usr/bin/ccache
+Download/llama-cuda-perf/build-tg-native	GGML_CPU:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	GGML_CPU_ALL_VARIANTS:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_CPU_ARM_ARCH:STRING	
+Download/llama-cuda-perf/build-tg-native	GGML_CPU_HBM:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_CPU_KLEIDIAI:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_CPU_POWERPC_CPUTYPE:STRING	
+Download/llama-cuda-perf/build-tg-native	GGML_CPU_REPACK:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	GGML_CUDA:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_CUDA_CCCL_VERSION:STRING	
+Download/llama-cuda-perf/build-tg-native	GGML_CUDA_COMPRESSION_MODE:STRING	size
+Download/llama-cuda-perf/build-tg-native	GGML_CUDA_FA:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	GGML_CUDA_FA_ALL_QUANTS:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_CUDA_FA_QUANTS:STRING	q4_0-q4_0;q8_0-q8_0;f16-f16;bf16-bf16;f8_e4m3-f8_e4m3
+Download/llama-cuda-perf/build-tg-native	GGML_CUDA_FORCE_CUBLAS:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_CUDA_FORCE_MMQ:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_CUDA_GRAPHS:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	GGML_CUDA_NCCL:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	GGML_CUDA_NO_PEER_COPY:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_CUDA_NO_VMM:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_ET:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_ET_SYSEMU:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_F16C:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_FMA:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_GPROF:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_HEXAGON:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_HIP:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_HIP_EXPORT_METRICS:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_HIP_GRAPHS:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	GGML_HIP_MMQ_MFMA:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	GGML_HIP_NO_VMM:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	GGML_HIP_RCCL:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_HRX:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_INCLUDE_INSTALL_DIR:PATH	include
+Download/llama-cuda-perf/build-tg-native	GGML_LASX:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	GGML_LIB_INSTALL_DIR:PATH	lib
+Download/llama-cuda-perf/build-tg-native	GGML_LLAMAFILE:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	GGML_LSX:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	GGML_LTO:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_METAL:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_METAL_EMBED_LIBRARY:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_METAL_MACOSX_VERSION_MIN:STRING	
+Download/llama-cuda-perf/build-tg-native	GGML_METAL_NDEBUG:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_METAL_SHADER_DEBUG:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_METAL_STD:STRING	
+Download/llama-cuda-perf/build-tg-native	GGML_METAL_TARGET_OS:STRING	macos
+Download/llama-cuda-perf/build-tg-native	GGML_MUSA:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_MUSA_GRAPHS:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_MUSA_MUDNN_COPY:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_NATIVE:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	GGML_OPENCL:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	GGML_OPENCL_EMBED_KERNELS:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	GGML_OPENCL_PROFILING:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_OPENCL_TARGET_VERSION:STRING	300
+Download/llama-cuda-perf/build-tg-native	GGML_OPENCL_USE_ADRENO_BIN_KERNELS:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	GGML_OPENCL_USE_ADRENO_KERNELS:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	GGML_OPENMP:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_OPENMP_FETCH:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_OPENVINO:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_RPC:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_RVV:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	GGML_RV_ZFH:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	GGML_RV_ZICBOP:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	GGML_RV_ZIHINTPAUSE:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	GGML_RV_ZVFBFWMA:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_RV_ZVFH:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	GGML_SANITIZE_ADDRESS:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_SANITIZE_THREAD:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_SANITIZE_UNDEFINED:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_SCCACHE_FOUND:FILEPATH	GGML_SCCACHE_FOUND-NOTFOUND
+Download/llama-cuda-perf/build-tg-native	GGML_SCHED_MAX_COPIES:STRING	4
+Download/llama-cuda-perf/build-tg-native	GGML_SCHED_NO_REALLOC:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_SSE42:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_STATIC:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_SYCL:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_SYCL_DEVICE_ARCH:STRING	
+Download/llama-cuda-perf/build-tg-native	GGML_SYCL_DNN:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	GGML_SYCL_F16:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_SYCL_GRAPH:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	GGML_SYCL_HOST_MEM_FALLBACK:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	GGML_SYCL_SUPPORT_LEVEL_ZERO_API:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	GGML_SYCL_SUPPORT_XMX:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	GGML_SYCL_TARGET:STRING	INTEL
+Download/llama-cuda-perf/build-tg-native	GGML_SYCL_XMX_EMULATION:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_VIRTGPU:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_VIRTGPU_BACKEND:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_VULKAN:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_VULKAN_CHECK_RESULTS:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_VULKAN_DEBUG:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_VULKAN_MEMORY_DEBUG:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_VULKAN_RUN_TESTS:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_VULKAN_SHADERS_GEN_TOOLCHAIN:FILEPATH	
+Download/llama-cuda-perf/build-tg-native	GGML_VULKAN_SHADER_DEBUG_INFO:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_VULKAN_SPIRV_INCLUDE_DIR:PATH	
+Download/llama-cuda-perf/build-tg-native	GGML_VULKAN_VALIDATE:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_VXE:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	GGML_WEBGPU:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_WEBGPU_CPU_PROFILE:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_WEBGPU_DEBUG:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_WEBGPU_GPU_PROFILE:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_WEBGPU_JSPI:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	GGML_XTHEADVECTOR:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_ZDNN:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	GGML_ZENDNN:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	LLAMA_ALL_WARNINGS:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	LLAMA_ALL_WARNINGS_3RD_PARTY:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	LLAMA_BIN_INSTALL_DIR:PATH	bin
+Download/llama-cuda-perf/build-tg-native	LLAMA_BUILD_APP:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	LLAMA_BUILD_COMMON:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	LLAMA_BUILD_EXAMPLES:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	LLAMA_BUILD_IS_DEV:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	LLAMA_BUILD_MTMD:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	LLAMA_BUILD_SERVER:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	LLAMA_BUILD_TESTS:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	LLAMA_BUILD_TOOLS:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	LLAMA_BUILD_UI:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	LLAMA_CONNECT:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	LLAMA_FATAL_WARNINGS:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	LLAMA_INCLUDE_INSTALL_DIR:PATH	include
+Download/llama-cuda-perf/build-tg-native	LLAMA_LIB_INSTALL_DIR:PATH	lib
+Download/llama-cuda-perf/build-tg-native	LLAMA_LLGUIDANCE:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	LLAMA_OPENSSL:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	LLAMA_SANITIZE_ADDRESS:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	LLAMA_SANITIZE_THREAD:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	LLAMA_SANITIZE_UNDEFINED:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	LLAMA_SUBPROCESS:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	LLAMA_TESTS_INSTALL:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	LLAMA_TOOLS_INSTALL:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	LLAMA_USE_PREBUILT_UI:BOOL	ON
+Download/llama-cuda-perf/build-tg-native	LLAMA_USE_SYSTEM_GGML:BOOL	OFF
+Download/llama-cuda-perf/build-tg-native	LLAMA_WASM_MEM64:BOOL	ON
+llama.cpp/build	BUILD_SHARED_LIBS:BOOL	ON
+llama.cpp/build	CMAKE_BUILD_TYPE:STRING	Release
+llama.cpp/build	CMAKE_CUDA_ARCHITECTURES:UNINITIALIZED	75
+llama.cpp/build	CMAKE_CUDA_COMPILER:STRING	/usr/local/cuda-13.0/bin/nvcc
+llama.cpp/build	CMAKE_CUDA_FLAGS:STRING	
+llama.cpp/build	CMAKE_CUDA_FLAGS_DEBUG:STRING	-g
+llama.cpp/build	CMAKE_CUDA_FLAGS_MINSIZEREL:STRING	-O1 -DNDEBUG
+llama.cpp/build	CMAKE_CUDA_FLAGS_RELEASE:STRING	-O3 -DNDEBUG
+llama.cpp/build	CMAKE_CUDA_FLAGS_RELWITHDEBINFO:STRING	-O2 -g -DNDEBUG
+llama.cpp/build	CMAKE_CXX_COMPILER:FILEPATH	/usr/bin/c++
+llama.cpp/build	CMAKE_CXX_COMPILER_AR:FILEPATH	/usr/bin/gcc-ar-14
+llama.cpp/build	CMAKE_CXX_COMPILER_RANLIB:FILEPATH	/usr/bin/gcc-ranlib-14
+llama.cpp/build	CMAKE_CXX_FLAGS:STRING	
+llama.cpp/build	CMAKE_CXX_FLAGS_DEBUG:STRING	-g
+llama.cpp/build	CMAKE_CXX_FLAGS_MINSIZEREL:STRING	-Os -DNDEBUG
+llama.cpp/build	CMAKE_CXX_FLAGS_RELEASE:STRING	-O3 -DNDEBUG
+llama.cpp/build	CMAKE_CXX_FLAGS_RELWITHDEBINFO:STRING	-O2 -g -DNDEBUG
+llama.cpp/build	CMAKE_C_COMPILER:FILEPATH	/usr/bin/cc
+llama.cpp/build	CMAKE_C_COMPILER_AR:FILEPATH	/usr/bin/gcc-ar-14
+llama.cpp/build	CMAKE_C_COMPILER_RANLIB:FILEPATH	/usr/bin/gcc-ranlib-14
+llama.cpp/build	CMAKE_C_FLAGS:STRING	
+llama.cpp/build	CMAKE_C_FLAGS_DEBUG:STRING	-g
+llama.cpp/build	CMAKE_C_FLAGS_MINSIZEREL:STRING	-Os -DNDEBUG
+llama.cpp/build	CMAKE_C_FLAGS_RELEASE:STRING	-O3 -DNDEBUG
+llama.cpp/build	CMAKE_C_FLAGS_RELWITHDEBINFO:STRING	-O2 -g -DNDEBUG
+llama.cpp/build	CMAKE_EXE_LINKER_FLAGS:STRING	
+llama.cpp/build	CMAKE_EXE_LINKER_FLAGS_DEBUG:STRING	
+llama.cpp/build	CMAKE_EXE_LINKER_FLAGS_MINSIZEREL:STRING	
+llama.cpp/build	CMAKE_EXE_LINKER_FLAGS_RELEASE:STRING	
+llama.cpp/build	CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO:STRING	
+llama.cpp/build	CMAKE_INSTALL_RPATH:UNINITIALIZED	$ORIGIN;$ORIGIN/../lib
+llama.cpp/build	CMAKE_SHARED_LINKER_FLAGS:STRING	
+llama.cpp/build	CMAKE_SHARED_LINKER_FLAGS_DEBUG:STRING	
+llama.cpp/build	CMAKE_SHARED_LINKER_FLAGS_MINSIZEREL:STRING	
+llama.cpp/build	CMAKE_SHARED_LINKER_FLAGS_RELEASE:STRING	
+llama.cpp/build	CMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO:STRING	
+llama.cpp/build	GGML_ACCELERATE:BOOL	ON
+llama.cpp/build	GGML_ALL_WARNINGS_3RD_PARTY:BOOL	OFF
+llama.cpp/build	GGML_AMX_BF16:BOOL	OFF
+llama.cpp/build	GGML_AMX_INT8:BOOL	OFF
+llama.cpp/build	GGML_AMX_TILE:BOOL	OFF
+llama.cpp/build	GGML_AVX:BOOL	OFF
+llama.cpp/build	GGML_AVX2:BOOL	OFF
+llama.cpp/build	GGML_AVX512:BOOL	OFF
+llama.cpp/build	GGML_AVX512_BF16:BOOL	OFF
+llama.cpp/build	GGML_AVX512_VBMI:BOOL	OFF
+llama.cpp/build	GGML_AVX512_VNNI:BOOL	OFF
+llama.cpp/build	GGML_AVX_VNNI:BOOL	OFF
+llama.cpp/build	GGML_BACKEND_DIR:PATH	
+llama.cpp/build	GGML_BACKEND_DL:BOOL	OFF
+llama.cpp/build	GGML_BIN_INSTALL_DIR:PATH	bin
+llama.cpp/build	GGML_BLAS:BOOL	ON
+llama.cpp/build	GGML_BLAS_VENDOR:STRING	OpenBLAS
+llama.cpp/build	GGML_BMI2:BOOL	OFF
+llama.cpp/build	GGML_BUILD_EXAMPLES:BOOL	OFF
+llama.cpp/build	GGML_BUILD_TESTS:BOOL	OFF
+llama.cpp/build	GGML_CCACHE:BOOL	ON
+llama.cpp/build	GGML_CCACHE_FOUND:FILEPATH	/usr/bin/ccache
+llama.cpp/build	GGML_CPU:BOOL	ON
+llama.cpp/build	GGML_CPU_ALL_VARIANTS:BOOL	OFF
+llama.cpp/build	GGML_CPU_ARM_ARCH:STRING	
+llama.cpp/build	GGML_CPU_HBM:BOOL	OFF
+llama.cpp/build	GGML_CPU_KLEIDIAI:BOOL	OFF
+llama.cpp/build	GGML_CPU_POWERPC_CPUTYPE:STRING	
+llama.cpp/build	GGML_CPU_REPACK:BOOL	ON
+llama.cpp/build	GGML_CUDA:BOOL	ON
+llama.cpp/build	GGML_CUDA_CCCL_VERSION:STRING	
+llama.cpp/build	GGML_CUDA_COMPRESSION_MODE:STRING	size
+llama.cpp/build	GGML_CUDA_FA:BOOL	ON
+llama.cpp/build	GGML_CUDA_FA_ALL_QUANTS:BOOL	OFF
+llama.cpp/build	GGML_CUDA_FA_QUANTS:STRING	f16-f16,bf16-bf16,q4_0-q4_0,q8_0-q8_0,q5_1-q5_1,f8_e4m3-f8_e4m3
+llama.cpp/build	GGML_CUDA_FORCE_CUBLAS:BOOL	OFF
+llama.cpp/build	GGML_CUDA_FORCE_MMQ:BOOL	OFF
+llama.cpp/build	GGML_CUDA_GRAPHS:BOOL	ON
+llama.cpp/build	GGML_CUDA_NCCL:BOOL	ON
+llama.cpp/build	GGML_CUDA_NO_PEER_COPY:BOOL	OFF
+llama.cpp/build	GGML_CUDA_NO_VMM:BOOL	OFF
+llama.cpp/build	GGML_ET:BOOL	OFF
+llama.cpp/build	GGML_ET_SYSEMU:BOOL	OFF
+llama.cpp/build	GGML_F16C:BOOL	OFF
+llama.cpp/build	GGML_FMA:BOOL	OFF
+llama.cpp/build	GGML_GPROF:BOOL	OFF
+llama.cpp/build	GGML_HEXAGON:BOOL	OFF
+llama.cpp/build	GGML_HIP:BOOL	OFF
+llama.cpp/build	GGML_HIP_EXPORT_METRICS:BOOL	OFF
+llama.cpp/build	GGML_HIP_GRAPHS:BOOL	ON
+llama.cpp/build	GGML_HIP_MMQ_MFMA:BOOL	ON
+llama.cpp/build	GGML_HIP_NO_VMM:BOOL	ON
+llama.cpp/build	GGML_HIP_RCCL:BOOL	OFF
+llama.cpp/build	GGML_INCLUDE_INSTALL_DIR:PATH	include
+llama.cpp/build	GGML_LASX:BOOL	ON
+llama.cpp/build	GGML_LIB_INSTALL_DIR:PATH	lib
+llama.cpp/build	GGML_LLAMAFILE:BOOL	ON
+llama.cpp/build	GGML_LSX:BOOL	ON
+llama.cpp/build	GGML_LTO:BOOL	OFF
+llama.cpp/build	GGML_METAL:BOOL	OFF
+llama.cpp/build	GGML_METAL_EMBED_LIBRARY:BOOL	OFF
+llama.cpp/build	GGML_METAL_MACOSX_VERSION_MIN:STRING	
+llama.cpp/build	GGML_METAL_NDEBUG:BOOL	OFF
+llama.cpp/build	GGML_METAL_SHADER_DEBUG:BOOL	OFF
+llama.cpp/build	GGML_METAL_STD:STRING	
+llama.cpp/build	GGML_METAL_TARGET_OS:STRING	macos
+llama.cpp/build	GGML_MUSA:BOOL	OFF
+llama.cpp/build	GGML_MUSA_GRAPHS:BOOL	OFF
+llama.cpp/build	GGML_MUSA_MUDNN_COPY:BOOL	OFF
+llama.cpp/build	GGML_NATIVE:BOOL	ON
+llama.cpp/build	GGML_OPENCL:BOOL	OFF
+llama.cpp/build	GGML_OPENCL_EMBED_KERNELS:BOOL	ON
+llama.cpp/build	GGML_OPENCL_PROFILING:BOOL	OFF
+llama.cpp/build	GGML_OPENCL_TARGET_VERSION:STRING	300
+llama.cpp/build	GGML_OPENCL_USE_ADRENO_KERNELS:BOOL	ON
+llama.cpp/build	GGML_OPENMP:BOOL	ON
+llama.cpp/build	GGML_OPENMP_FETCH:BOOL	OFF
+llama.cpp/build	GGML_OPENVINO:BOOL	OFF
+llama.cpp/build	GGML_RPC:BOOL	OFF
+llama.cpp/build	GGML_RVV:BOOL	ON
+llama.cpp/build	GGML_RV_ZFH:BOOL	ON
+llama.cpp/build	GGML_RV_ZICBOP:BOOL	ON
+llama.cpp/build	GGML_RV_ZIHINTPAUSE:BOOL	ON
+llama.cpp/build	GGML_RV_ZVFBFWMA:BOOL	OFF
+llama.cpp/build	GGML_RV_ZVFH:BOOL	ON
+llama.cpp/build	GGML_SANITIZE_ADDRESS:BOOL	OFF
+llama.cpp/build	GGML_SANITIZE_THREAD:BOOL	OFF
+llama.cpp/build	GGML_SANITIZE_UNDEFINED:BOOL	OFF
+llama.cpp/build	GGML_SCCACHE_FOUND:FILEPATH	GGML_SCCACHE_FOUND-NOTFOUND
+llama.cpp/build	GGML_SCHED_MAX_COPIES:STRING	4
+llama.cpp/build	GGML_SCHED_NO_REALLOC:BOOL	OFF
+llama.cpp/build	GGML_SSE42:BOOL	OFF
+llama.cpp/build	GGML_STATIC:BOOL	OFF
+llama.cpp/build	GGML_SYCL:BOOL	OFF
+llama.cpp/build	GGML_SYCL_DEVICE_ARCH:STRING	
+llama.cpp/build	GGML_SYCL_DNN:BOOL	ON
+llama.cpp/build	GGML_SYCL_F16:BOOL	OFF
+llama.cpp/build	GGML_SYCL_GRAPH:BOOL	ON
+llama.cpp/build	GGML_SYCL_HOST_MEM_FALLBACK:BOOL	ON
+llama.cpp/build	GGML_SYCL_SUPPORT_LEVEL_ZERO_API:BOOL	ON
+llama.cpp/build	GGML_SYCL_SUPPORT_XMX:BOOL	ON
+llama.cpp/build	GGML_SYCL_TARGET:STRING	INTEL
+llama.cpp/build	GGML_VIRTGPU:BOOL	OFF
+llama.cpp/build	GGML_VIRTGPU_BACKEND:BOOL	OFF
+llama.cpp/build	GGML_VULKAN:BOOL	OFF
+llama.cpp/build	GGML_VULKAN_CHECK_RESULTS:BOOL	OFF
+llama.cpp/build	GGML_VULKAN_DEBUG:BOOL	OFF
+llama.cpp/build	GGML_VULKAN_MEMORY_DEBUG:BOOL	OFF
+llama.cpp/build	GGML_VULKAN_RUN_TESTS:BOOL	OFF
+llama.cpp/build	GGML_VULKAN_SHADERS_GEN_TOOLCHAIN:FILEPATH	
+llama.cpp/build	GGML_VULKAN_SHADER_DEBUG_INFO:BOOL	OFF
+llama.cpp/build	GGML_VULKAN_VALIDATE:BOOL	OFF
+llama.cpp/build	GGML_VXE:BOOL	ON
+llama.cpp/build	GGML_WEBGPU:BOOL	OFF
+llama.cpp/build	GGML_WEBGPU_CPU_PROFILE:BOOL	OFF
+llama.cpp/build	GGML_WEBGPU_DEBUG:BOOL	OFF
+llama.cpp/build	GGML_WEBGPU_GPU_PROFILE:BOOL	OFF
+llama.cpp/build	GGML_WEBGPU_JSPI:BOOL	ON
+llama.cpp/build	GGML_XTHEADVECTOR:BOOL	OFF
+llama.cpp/build	GGML_ZDNN:BOOL	OFF
+llama.cpp/build	GGML_ZENDNN:BOOL	OFF
+llama.cpp/build	LLAMA_ALL_WARNINGS:BOOL	ON
+llama.cpp/build	LLAMA_ALL_WARNINGS_3RD_PARTY:BOOL	OFF
+llama.cpp/build	LLAMA_BIN_INSTALL_DIR:PATH	bin
+llama.cpp/build	LLAMA_BUILD_APP:BOOL	OFF
+llama.cpp/build	LLAMA_BUILD_COMMON:BOOL	ON
+llama.cpp/build	LLAMA_BUILD_EXAMPLES:BOOL	ON
+llama.cpp/build	LLAMA_BUILD_IS_DEV:BOOL	OFF
+llama.cpp/build	LLAMA_BUILD_MTMD:BOOL	OFF
+llama.cpp/build	LLAMA_BUILD_NUMBER:UNINITIALIZED	12359
+llama.cpp/build	LLAMA_BUILD_SERVER:BOOL	ON
+llama.cpp/build	LLAMA_BUILD_TESTS:BOOL	OFF
+llama.cpp/build	LLAMA_BUILD_TOOLS:BOOL	ON
+llama.cpp/build	LLAMA_BUILD_UI:BOOL	OFF
+llama.cpp/build	LLAMA_CONNECT:BOOL	OFF
+llama.cpp/build	LLAMA_FATAL_WARNINGS:BOOL	OFF
+llama.cpp/build	LLAMA_INCLUDE_INSTALL_DIR:PATH	include
+llama.cpp/build	LLAMA_LIB_INSTALL_DIR:PATH	lib
+llama.cpp/build	LLAMA_LLGUIDANCE:BOOL	OFF
+llama.cpp/build	LLAMA_OPENSSL:BOOL	ON
+llama.cpp/build	LLAMA_SANITIZE_ADDRESS:BOOL	OFF
+llama.cpp/build	LLAMA_SANITIZE_THREAD:BOOL	OFF
+llama.cpp/build	LLAMA_SANITIZE_UNDEFINED:BOOL	OFF
+llama.cpp/build	LLAMA_SUBPROCESS:BOOL	ON
+llama.cpp/build	LLAMA_TESTS_INSTALL:BOOL	ON
+llama.cpp/build	LLAMA_TOOLS_INSTALL:BOOL	ON
+llama.cpp/build	LLAMA_UI_GZIP:BOOL	ON
+llama.cpp/build	LLAMA_UI_HF_BUCKET:STRING	ggml-org/llama-ui
+llama.cpp/build	LLAMA_USE_PREBUILT_UI:BOOL	ON
+llama.cpp/build	LLAMA_USE_SYSTEM_GGML:BOOL	OFF
+llama.cpp/build	LLAMA_WASM_MEM64:BOOL	ON
+llama.cpp/build-mmq	BUILD_SHARED_LIBS:BOOL	ON
+llama.cpp/build-mmq	CMAKE_BUILD_TYPE:STRING	Release
+llama.cpp/build-mmq	CMAKE_CUDA_ARCHITECTURES:UNINITIALIZED	75
+llama.cpp/build-mmq	CMAKE_CUDA_COMPILER:STRING	/usr/local/cuda-13.0/bin/nvcc
+llama.cpp/build-mmq	CMAKE_CUDA_FLAGS:STRING	
+llama.cpp/build-mmq	CMAKE_CUDA_FLAGS_DEBUG:STRING	-g
+llama.cpp/build-mmq	CMAKE_CUDA_FLAGS_MINSIZEREL:STRING	-O1 -DNDEBUG
+llama.cpp/build-mmq	CMAKE_CUDA_FLAGS_RELEASE:STRING	-O3 -DNDEBUG
+llama.cpp/build-mmq	CMAKE_CUDA_FLAGS_RELWITHDEBINFO:STRING	-O2 -g -DNDEBUG
+llama.cpp/build-mmq	CMAKE_CXX_COMPILER:FILEPATH	/usr/bin/c++
+llama.cpp/build-mmq	CMAKE_CXX_COMPILER_AR:FILEPATH	/usr/bin/gcc-ar-14
+llama.cpp/build-mmq	CMAKE_CXX_COMPILER_RANLIB:FILEPATH	/usr/bin/gcc-ranlib-14
+llama.cpp/build-mmq	CMAKE_CXX_FLAGS:STRING	
+llama.cpp/build-mmq	CMAKE_CXX_FLAGS_DEBUG:STRING	-g
+llama.cpp/build-mmq	CMAKE_CXX_FLAGS_MINSIZEREL:STRING	-Os -DNDEBUG
+llama.cpp/build-mmq	CMAKE_CXX_FLAGS_RELEASE:STRING	-O3 -DNDEBUG
+llama.cpp/build-mmq	CMAKE_CXX_FLAGS_RELWITHDEBINFO:STRING	-O2 -g -DNDEBUG
+llama.cpp/build-mmq	CMAKE_C_COMPILER:FILEPATH	/usr/bin/cc
+llama.cpp/build-mmq	CMAKE_C_COMPILER_AR:FILEPATH	/usr/bin/gcc-ar-14
+llama.cpp/build-mmq	CMAKE_C_COMPILER_RANLIB:FILEPATH	/usr/bin/gcc-ranlib-14
+llama.cpp/build-mmq	CMAKE_C_FLAGS:STRING	
+llama.cpp/build-mmq	CMAKE_C_FLAGS_DEBUG:STRING	-g
+llama.cpp/build-mmq	CMAKE_C_FLAGS_MINSIZEREL:STRING	-Os -DNDEBUG
+llama.cpp/build-mmq	CMAKE_C_FLAGS_RELEASE:STRING	-O3 -DNDEBUG
+llama.cpp/build-mmq	CMAKE_C_FLAGS_RELWITHDEBINFO:STRING	-O2 -g -DNDEBUG
+llama.cpp/build-mmq	CMAKE_EXE_LINKER_FLAGS:STRING	
+llama.cpp/build-mmq	CMAKE_EXE_LINKER_FLAGS_DEBUG:STRING	
+llama.cpp/build-mmq	CMAKE_EXE_LINKER_FLAGS_MINSIZEREL:STRING	
+llama.cpp/build-mmq	CMAKE_EXE_LINKER_FLAGS_RELEASE:STRING	
+llama.cpp/build-mmq	CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO:STRING	
+llama.cpp/build-mmq	CMAKE_SHARED_LINKER_FLAGS:STRING	
+llama.cpp/build-mmq	CMAKE_SHARED_LINKER_FLAGS_DEBUG:STRING	
+llama.cpp/build-mmq	CMAKE_SHARED_LINKER_FLAGS_MINSIZEREL:STRING	
+llama.cpp/build-mmq	CMAKE_SHARED_LINKER_FLAGS_RELEASE:STRING	
+llama.cpp/build-mmq	CMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO:STRING	
+llama.cpp/build-mmq	GGML_ACCELERATE:BOOL	ON
+llama.cpp/build-mmq	GGML_ALL_WARNINGS_3RD_PARTY:BOOL	OFF
+llama.cpp/build-mmq	GGML_AMX_BF16:BOOL	OFF
+llama.cpp/build-mmq	GGML_AMX_INT8:BOOL	OFF
+llama.cpp/build-mmq	GGML_AMX_TILE:BOOL	OFF
+llama.cpp/build-mmq	GGML_AVX:BOOL	OFF
+llama.cpp/build-mmq	GGML_AVX2:BOOL	OFF
+llama.cpp/build-mmq	GGML_AVX512:BOOL	OFF
+llama.cpp/build-mmq	GGML_AVX512_BF16:BOOL	OFF
+llama.cpp/build-mmq	GGML_AVX512_VBMI:BOOL	OFF
+llama.cpp/build-mmq	GGML_AVX512_VNNI:BOOL	OFF
+llama.cpp/build-mmq	GGML_AVX_VNNI:BOOL	OFF
+llama.cpp/build-mmq	GGML_BACKEND_DIR:PATH	
+llama.cpp/build-mmq	GGML_BACKEND_DL:BOOL	OFF
+llama.cpp/build-mmq	GGML_BIN_INSTALL_DIR:PATH	bin
+llama.cpp/build-mmq	GGML_BLAS:BOOL	OFF
+llama.cpp/build-mmq	GGML_BLAS_VENDOR:STRING	Generic
+llama.cpp/build-mmq	GGML_BMI2:BOOL	OFF
+llama.cpp/build-mmq	GGML_BUILD_EXAMPLES:BOOL	OFF
+llama.cpp/build-mmq	GGML_BUILD_TESTS:BOOL	OFF
+llama.cpp/build-mmq	GGML_CCACHE:BOOL	ON
+llama.cpp/build-mmq	GGML_CCACHE_FOUND:FILEPATH	/usr/bin/ccache
+llama.cpp/build-mmq	GGML_CPU:BOOL	ON
+llama.cpp/build-mmq	GGML_CPU_ALL_VARIANTS:BOOL	OFF
+llama.cpp/build-mmq	GGML_CPU_ARM_ARCH:STRING	
+llama.cpp/build-mmq	GGML_CPU_HBM:BOOL	OFF
+llama.cpp/build-mmq	GGML_CPU_KLEIDIAI:BOOL	OFF
+llama.cpp/build-mmq	GGML_CPU_POWERPC_CPUTYPE:STRING	
+llama.cpp/build-mmq	GGML_CPU_REPACK:BOOL	ON
+llama.cpp/build-mmq	GGML_CUDA:BOOL	ON
+llama.cpp/build-mmq	GGML_CUDA_CCCL_VERSION:STRING	
+llama.cpp/build-mmq	GGML_CUDA_COMPRESSION_MODE:STRING	size
+llama.cpp/build-mmq	GGML_CUDA_FA:BOOL	ON
+llama.cpp/build-mmq	GGML_CUDA_FA_ALL_QUANTS:BOOL	ON
+llama.cpp/build-mmq	GGML_CUDA_FA_QUANTS:STRING	q4_0-q4_0;q8_0-q8_0;f16-f16;bf16-bf16;f8_e4m3-f8_e4m3
+llama.cpp/build-mmq	GGML_CUDA_FORCE_CUBLAS:BOOL	OFF
+llama.cpp/build-mmq	GGML_CUDA_FORCE_MMQ:BOOL	ON
+llama.cpp/build-mmq	GGML_CUDA_GRAPHS:BOOL	ON
+llama.cpp/build-mmq	GGML_CUDA_NCCL:BOOL	ON
+llama.cpp/build-mmq	GGML_CUDA_NO_PEER_COPY:BOOL	OFF
+llama.cpp/build-mmq	GGML_CUDA_NO_VMM:BOOL	OFF
+llama.cpp/build-mmq	GGML_ET:BOOL	OFF
+llama.cpp/build-mmq	GGML_ET_SYSEMU:BOOL	OFF
+llama.cpp/build-mmq	GGML_F16C:BOOL	OFF
+llama.cpp/build-mmq	GGML_FMA:BOOL	OFF
+llama.cpp/build-mmq	GGML_GPROF:BOOL	OFF
+llama.cpp/build-mmq	GGML_HEXAGON:BOOL	OFF
+llama.cpp/build-mmq	GGML_HIP:BOOL	OFF
+llama.cpp/build-mmq	GGML_HIP_EXPORT_METRICS:BOOL	OFF
+llama.cpp/build-mmq	GGML_HIP_GRAPHS:BOOL	ON
+llama.cpp/build-mmq	GGML_HIP_MMQ_MFMA:BOOL	ON
+llama.cpp/build-mmq	GGML_HIP_NO_VMM:BOOL	ON
+llama.cpp/build-mmq	GGML_HIP_RCCL:BOOL	OFF
+llama.cpp/build-mmq	GGML_INCLUDE_INSTALL_DIR:PATH	include
+llama.cpp/build-mmq	GGML_LASX:BOOL	ON
+llama.cpp/build-mmq	GGML_LIB_INSTALL_DIR:PATH	lib
+llama.cpp/build-mmq	GGML_LLAMAFILE:BOOL	ON
+llama.cpp/build-mmq	GGML_LSX:BOOL	ON
+llama.cpp/build-mmq	GGML_LTO:BOOL	OFF
+llama.cpp/build-mmq	GGML_METAL:BOOL	OFF
+llama.cpp/build-mmq	GGML_METAL_EMBED_LIBRARY:BOOL	OFF
+llama.cpp/build-mmq	GGML_METAL_MACOSX_VERSION_MIN:STRING	
+llama.cpp/build-mmq	GGML_METAL_NDEBUG:BOOL	OFF
+llama.cpp/build-mmq	GGML_METAL_SHADER_DEBUG:BOOL	OFF
+llama.cpp/build-mmq	GGML_METAL_STD:STRING	
+llama.cpp/build-mmq	GGML_METAL_TARGET_OS:STRING	macos
+llama.cpp/build-mmq	GGML_MUSA:BOOL	OFF
+llama.cpp/build-mmq	GGML_MUSA_GRAPHS:BOOL	OFF
+llama.cpp/build-mmq	GGML_MUSA_MUDNN_COPY:BOOL	OFF
+llama.cpp/build-mmq	GGML_NATIVE:BOOL	ON
+llama.cpp/build-mmq	GGML_OPENCL:BOOL	OFF
+llama.cpp/build-mmq	GGML_OPENCL_EMBED_KERNELS:BOOL	ON
+llama.cpp/build-mmq	GGML_OPENCL_PROFILING:BOOL	OFF
+llama.cpp/build-mmq	GGML_OPENCL_TARGET_VERSION:STRING	300
+llama.cpp/build-mmq	GGML_OPENCL_USE_ADRENO_KERNELS:BOOL	ON
+llama.cpp/build-mmq	GGML_OPENMP:BOOL	ON
+llama.cpp/build-mmq	GGML_OPENMP_FETCH:BOOL	OFF
+llama.cpp/build-mmq	GGML_OPENVINO:BOOL	OFF
+llama.cpp/build-mmq	GGML_RPC:BOOL	OFF
+llama.cpp/build-mmq	GGML_RVV:BOOL	ON
+llama.cpp/build-mmq	GGML_RV_ZFH:BOOL	ON
+llama.cpp/build-mmq	GGML_RV_ZICBOP:BOOL	ON
+llama.cpp/build-mmq	GGML_RV_ZIHINTPAUSE:BOOL	ON
+llama.cpp/build-mmq	GGML_RV_ZVFBFWMA:BOOL	OFF
+llama.cpp/build-mmq	GGML_RV_ZVFH:BOOL	ON
+llama.cpp/build-mmq	GGML_SANITIZE_ADDRESS:BOOL	OFF
+llama.cpp/build-mmq	GGML_SANITIZE_THREAD:BOOL	OFF
+llama.cpp/build-mmq	GGML_SANITIZE_UNDEFINED:BOOL	OFF
+llama.cpp/build-mmq	GGML_SCCACHE_FOUND:FILEPATH	GGML_SCCACHE_FOUND-NOTFOUND
+llama.cpp/build-mmq	GGML_SCHED_MAX_COPIES:STRING	4
+llama.cpp/build-mmq	GGML_SCHED_NO_REALLOC:BOOL	OFF
+llama.cpp/build-mmq	GGML_SSE42:BOOL	OFF
+llama.cpp/build-mmq	GGML_STATIC:BOOL	OFF
+llama.cpp/build-mmq	GGML_SYCL:BOOL	OFF
+llama.cpp/build-mmq	GGML_SYCL_DEVICE_ARCH:STRING	
+llama.cpp/build-mmq	GGML_SYCL_DNN:BOOL	ON
+llama.cpp/build-mmq	GGML_SYCL_F16:BOOL	OFF
+llama.cpp/build-mmq	GGML_SYCL_GRAPH:BOOL	ON
+llama.cpp/build-mmq	GGML_SYCL_HOST_MEM_FALLBACK:BOOL	ON
+llama.cpp/build-mmq	GGML_SYCL_SUPPORT_LEVEL_ZERO_API:BOOL	ON
+llama.cpp/build-mmq	GGML_SYCL_SUPPORT_XMX:BOOL	ON
+llama.cpp/build-mmq	GGML_SYCL_TARGET:STRING	INTEL
+llama.cpp/build-mmq	GGML_VIRTGPU:BOOL	OFF
+llama.cpp/build-mmq	GGML_VIRTGPU_BACKEND:BOOL	OFF
+llama.cpp/build-mmq	GGML_VULKAN:BOOL	OFF
+llama.cpp/build-mmq	GGML_VULKAN_CHECK_RESULTS:BOOL	OFF
+llama.cpp/build-mmq	GGML_VULKAN_DEBUG:BOOL	OFF
+llama.cpp/build-mmq	GGML_VULKAN_MEMORY_DEBUG:BOOL	OFF
+llama.cpp/build-mmq	GGML_VULKAN_RUN_TESTS:BOOL	OFF
+llama.cpp/build-mmq	GGML_VULKAN_SHADERS_GEN_TOOLCHAIN:FILEPATH	
+llama.cpp/build-mmq	GGML_VULKAN_SHADER_DEBUG_INFO:BOOL	OFF
+llama.cpp/build-mmq	GGML_VULKAN_VALIDATE:BOOL	OFF
+llama.cpp/build-mmq	GGML_VXE:BOOL	ON
+llama.cpp/build-mmq	GGML_WEBGPU:BOOL	OFF
+llama.cpp/build-mmq	GGML_WEBGPU_CPU_PROFILE:BOOL	OFF
+llama.cpp/build-mmq	GGML_WEBGPU_DEBUG:BOOL	OFF
+llama.cpp/build-mmq	GGML_WEBGPU_GPU_PROFILE:BOOL	OFF
+llama.cpp/build-mmq	GGML_WEBGPU_JSPI:BOOL	ON
+llama.cpp/build-mmq	GGML_XTHEADVECTOR:BOOL	OFF
+llama.cpp/build-mmq	GGML_ZDNN:BOOL	OFF
+llama.cpp/build-mmq	GGML_ZENDNN:BOOL	OFF
+llama.cpp/build-mmq	LLAMA_ALL_WARNINGS:BOOL	ON
+llama.cpp/build-mmq	LLAMA_ALL_WARNINGS_3RD_PARTY:BOOL	OFF
+llama.cpp/build-mmq	LLAMA_BIN_INSTALL_DIR:PATH	bin
+llama.cpp/build-mmq	LLAMA_BUILD_APP:BOOL	ON
+llama.cpp/build-mmq	LLAMA_BUILD_COMMON:BOOL	ON
+llama.cpp/build-mmq	LLAMA_BUILD_EXAMPLES:BOOL	ON
+llama.cpp/build-mmq	LLAMA_BUILD_IS_DEV:BOOL	ON
+llama.cpp/build-mmq	LLAMA_BUILD_MTMD:BOOL	OFF
+llama.cpp/build-mmq	LLAMA_BUILD_SERVER:BOOL	ON
+llama.cpp/build-mmq	LLAMA_BUILD_TESTS:BOOL	ON
+llama.cpp/build-mmq	LLAMA_BUILD_TOOLS:BOOL	ON
+llama.cpp/build-mmq	LLAMA_BUILD_UI:BOOL	OFF
+llama.cpp/build-mmq	LLAMA_CONNECT:BOOL	OFF
+llama.cpp/build-mmq	LLAMA_CURL:UNINITIALIZED	OFF
+llama.cpp/build-mmq	LLAMA_FATAL_WARNINGS:BOOL	OFF
+llama.cpp/build-mmq	LLAMA_INCLUDE_INSTALL_DIR:PATH	include
+llama.cpp/build-mmq	LLAMA_LIB_INSTALL_DIR:PATH	lib
+llama.cpp/build-mmq	LLAMA_LLGUIDANCE:BOOL	OFF
+llama.cpp/build-mmq	LLAMA_OPENSSL:BOOL	ON
+llama.cpp/build-mmq	LLAMA_SANITIZE_ADDRESS:BOOL	OFF
+llama.cpp/build-mmq	LLAMA_SANITIZE_THREAD:BOOL	OFF
+llama.cpp/build-mmq	LLAMA_SANITIZE_UNDEFINED:BOOL	OFF
+llama.cpp/build-mmq	LLAMA_SUBPROCESS:BOOL	ON
+llama.cpp/build-mmq	LLAMA_TESTS_INSTALL:BOOL	ON
+llama.cpp/build-mmq	LLAMA_TOOLS_INSTALL:BOOL	ON
+llama.cpp/build-mmq	LLAMA_UI_GZIP:BOOL	ON
+llama.cpp/build-mmq	LLAMA_UI_HF_BUCKET:STRING	ggml-org/llama-ui
+llama.cpp/build-mmq	LLAMA_USE_PREBUILT_UI:BOOL	ON
+llama.cpp/build-mmq	LLAMA_USE_SYSTEM_GGML:BOOL	OFF
+llama.cpp/build-mmq	LLAMA_WASM_MEM64:BOOL	ON
+llama-v1.1.1-opt/build-native	BUILD_SHARED_LIBS:BOOL	ON
+llama-v1.1.1-opt/build-native	CMAKE_BUILD_TYPE:STRING	Release
+llama-v1.1.1-opt/build-native	CMAKE_CUDA_ARCHITECTURES:UNINITIALIZED	75
+llama-v1.1.1-opt/build-native	CMAKE_CXX_COMPILER:FILEPATH	/usr/bin/c++
+llama-v1.1.1-opt/build-native	CMAKE_CXX_COMPILER_AR:FILEPATH	/usr/bin/gcc-ar-14
+llama-v1.1.1-opt/build-native	CMAKE_CXX_COMPILER_RANLIB:FILEPATH	/usr/bin/gcc-ranlib-14
+llama-v1.1.1-opt/build-native	CMAKE_CXX_FLAGS:STRING	
+llama-v1.1.1-opt/build-native	CMAKE_CXX_FLAGS_DEBUG:STRING	-g
+llama-v1.1.1-opt/build-native	CMAKE_CXX_FLAGS_MINSIZEREL:STRING	-Os -DNDEBUG
+llama-v1.1.1-opt/build-native	CMAKE_CXX_FLAGS_RELEASE:STRING	-O3 -DNDEBUG
+llama-v1.1.1-opt/build-native	CMAKE_CXX_FLAGS_RELWITHDEBINFO:STRING	-O2 -g -DNDEBUG
+llama-v1.1.1-opt/build-native	CMAKE_C_COMPILER:FILEPATH	/usr/bin/cc
+llama-v1.1.1-opt/build-native	CMAKE_C_COMPILER_AR:FILEPATH	/usr/bin/gcc-ar-14
+llama-v1.1.1-opt/build-native	CMAKE_C_COMPILER_RANLIB:FILEPATH	/usr/bin/gcc-ranlib-14
+llama-v1.1.1-opt/build-native	CMAKE_C_FLAGS:STRING	
+llama-v1.1.1-opt/build-native	CMAKE_C_FLAGS_DEBUG:STRING	-g
+llama-v1.1.1-opt/build-native	CMAKE_C_FLAGS_MINSIZEREL:STRING	-Os -DNDEBUG
+llama-v1.1.1-opt/build-native	CMAKE_C_FLAGS_RELEASE:STRING	-O3 -DNDEBUG
+llama-v1.1.1-opt/build-native	CMAKE_C_FLAGS_RELWITHDEBINFO:STRING	-O2 -g -DNDEBUG
+llama-v1.1.1-opt/build-native	CMAKE_EXE_LINKER_FLAGS:STRING	
+llama-v1.1.1-opt/build-native	CMAKE_EXE_LINKER_FLAGS_DEBUG:STRING	
+llama-v1.1.1-opt/build-native	CMAKE_EXE_LINKER_FLAGS_MINSIZEREL:STRING	
+llama-v1.1.1-opt/build-native	CMAKE_EXE_LINKER_FLAGS_RELEASE:STRING	
+llama-v1.1.1-opt/build-native	CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO:STRING	
+llama-v1.1.1-opt/build-native	CMAKE_SHARED_LINKER_FLAGS:STRING	
+llama-v1.1.1-opt/build-native	CMAKE_SHARED_LINKER_FLAGS_DEBUG:STRING	
+llama-v1.1.1-opt/build-native	CMAKE_SHARED_LINKER_FLAGS_MINSIZEREL:STRING	
+llama-v1.1.1-opt/build-native	CMAKE_SHARED_LINKER_FLAGS_RELEASE:STRING	
+llama-v1.1.1-opt/build-native	CMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO:STRING	
+llama-v1.1.1-opt/build-native	GGML_ACCELERATE:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_ALL_WARNINGS_3RD_PARTY:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_AMX_BF16:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_AMX_INT8:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_AMX_TILE:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_AVX:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_AVX2:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_AVX512:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_AVX512_BF16:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_AVX512_VBMI:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_AVX512_VNNI:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_AVX_VNNI:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_BACKEND_DIR:PATH	
+llama-v1.1.1-opt/build-native	GGML_BACKEND_DL:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_BLAS:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_BLAS_VENDOR:STRING	OpenBLAS
+llama-v1.1.1-opt/build-native	GGML_BMI2:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_BUILD_EXAMPLES:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_BUILD_TESTS:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_CCACHE:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_CCACHE_FOUND:FILEPATH	/usr/bin/ccache
+llama-v1.1.1-opt/build-native	GGML_CPU:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_CPU_ALL_VARIANTS:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_CPU_ARM_ARCH:STRING	
+llama-v1.1.1-opt/build-native	GGML_CPU_HBM:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_CPU_KLEIDIAI:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_CPU_POWERPC_CPUTYPE:STRING	
+llama-v1.1.1-opt/build-native	GGML_CPU_REPACK:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_CUDA:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_CUDA_CCCL_VERSION:STRING	
+llama-v1.1.1-opt/build-native	GGML_CUDA_COMPRESSION_MODE:STRING	size
+llama-v1.1.1-opt/build-native	GGML_CUDA_FA:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_CUDA_FA_ALL_QUANTS:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_CUDA_FA_QUANTS:STRING	q4_0-q4_0;q8_0-q8_0;f16-f16;bf16-bf16;f8_e4m3-f8_e4m3
+llama-v1.1.1-opt/build-native	GGML_CUDA_FORCE_CUBLAS:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_CUDA_FORCE_MMQ:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_CUDA_GRAPHS:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_CUDA_NCCL:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_CUDA_NO_PEER_COPY:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_CUDA_NO_VMM:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_ET:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_ET_SYSEMU:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_F16C:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_FMA:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_GPROF:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_HEXAGON:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_HIP:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_HIP_EXPORT_METRICS:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_HIP_GRAPHS:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_HIP_MMQ_MFMA:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_HIP_NO_VMM:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_HIP_RCCL:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_HRX:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_LASX:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_LLAMAFILE:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_LSX:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_LTO:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_METAL:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_METAL_EMBED_LIBRARY:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_METAL_MACOSX_VERSION_MIN:STRING	
+llama-v1.1.1-opt/build-native	GGML_METAL_NDEBUG:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_METAL_SHADER_DEBUG:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_METAL_STD:STRING	
+llama-v1.1.1-opt/build-native	GGML_METAL_TARGET_OS:STRING	macos
+llama-v1.1.1-opt/build-native	GGML_MUSA:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_MUSA_GRAPHS:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_MUSA_MUDNN_COPY:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_NATIVE:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_OPENCL:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_OPENCL_EMBED_KERNELS:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_OPENCL_PROFILING:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_OPENCL_TARGET_VERSION:STRING	300
+llama-v1.1.1-opt/build-native	GGML_OPENCL_USE_ADRENO_BIN_KERNELS:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_OPENCL_USE_ADRENO_KERNELS:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_OPENMP:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_OPENMP_FETCH:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_OPENVINO:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_RPC:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_RVV:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_RV_ZFH:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_RV_ZICBOP:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_RV_ZIHINTPAUSE:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_RV_ZVFBFWMA:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_RV_ZVFH:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_SANITIZE_ADDRESS:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_SANITIZE_THREAD:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_SANITIZE_UNDEFINED:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_SCCACHE_FOUND:FILEPATH	GGML_SCCACHE_FOUND-NOTFOUND
+llama-v1.1.1-opt/build-native	GGML_SCHED_MAX_COPIES:STRING	4
+llama-v1.1.1-opt/build-native	GGML_SCHED_NO_REALLOC:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_SSE42:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_STATIC:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_SYCL:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_SYCL_DEVICE_ARCH:STRING	
+llama-v1.1.1-opt/build-native	GGML_SYCL_DNN:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_SYCL_F16:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_SYCL_GRAPH:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_SYCL_HOST_MEM_FALLBACK:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_SYCL_SUPPORT_LEVEL_ZERO_API:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_SYCL_SUPPORT_XMX:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_SYCL_TARGET:STRING	INTEL
+llama-v1.1.1-opt/build-native	GGML_VIRTGPU:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_VIRTGPU_BACKEND:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_VULKAN:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_VULKAN_CHECK_RESULTS:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_VULKAN_DEBUG:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_VULKAN_MEMORY_DEBUG:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_VULKAN_RUN_TESTS:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_VULKAN_SHADERS_GEN_TOOLCHAIN:FILEPATH	
+llama-v1.1.1-opt/build-native	GGML_VULKAN_SHADER_DEBUG_INFO:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_VULKAN_SPIRV_INCLUDE_DIR:PATH	
+llama-v1.1.1-opt/build-native	GGML_VULKAN_VALIDATE:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_VXE:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_WEBGPU:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_WEBGPU_CPU_PROFILE:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_WEBGPU_DEBUG:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_WEBGPU_GPU_PROFILE:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_WEBGPU_JSPI:BOOL	ON
+llama-v1.1.1-opt/build-native	GGML_XTHEADVECTOR:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_ZDNN:BOOL	OFF
+llama-v1.1.1-opt/build-native	GGML_ZENDNN:BOOL	OFF
+llama-v1.1.1-opt/build-native	LLAMA_ALL_WARNINGS:BOOL	ON
+llama-v1.1.1-opt/build-native	LLAMA_ALL_WARNINGS_3RD_PARTY:BOOL	OFF
+llama-v1.1.1-opt/build-native	LLAMA_BUILD_APP:BOOL	ON
+llama-v1.1.1-opt/build-native	LLAMA_BUILD_COMMON:BOOL	ON
+llama-v1.1.1-opt/build-native	LLAMA_BUILD_EXAMPLES:BOOL	OFF
+llama-v1.1.1-opt/build-native	LLAMA_BUILD_IS_DEV:BOOL	ON
+llama-v1.1.1-opt/build-native	LLAMA_BUILD_SERVER:BOOL	ON
+llama-v1.1.1-opt/build-native	LLAMA_BUILD_TESTS:BOOL	OFF
+llama-v1.1.1-opt/build-native	LLAMA_BUILD_TOOLS:BOOL	ON
+llama-v1.1.1-opt/build-native	LLAMA_BUILD_UI:BOOL	OFF
+llama-v1.1.1-opt/build-native	LLAMA_CONNECT:BOOL	OFF
+llama-v1.1.1-opt/build-native	LLAMA_FATAL_WARNINGS:BOOL	OFF
+llama-v1.1.1-opt/build-native	LLAMA_LLGUIDANCE:BOOL	OFF
+llama-v1.1.1-opt/build-native	LLAMA_OPENSSL:BOOL	ON
+llama-v1.1.1-opt/build-native	LLAMA_SANITIZE_ADDRESS:BOOL	OFF
+llama-v1.1.1-opt/build-native	LLAMA_SANITIZE_THREAD:BOOL	OFF
+llama-v1.1.1-opt/build-native	LLAMA_SANITIZE_UNDEFINED:BOOL	OFF
+llama-v1.1.1-opt/build-native	LLAMA_SUBPROCESS:BOOL	ON
+llama-v1.1.1-opt/build-native	LLAMA_TESTS_INSTALL:BOOL	ON
+llama-v1.1.1-opt/build-native	LLAMA_TOOLS_INSTALL:BOOL	ON
+llama-v1.1.1-opt/build-native	LLAMA_USE_PREBUILT_UI:BOOL	ON
+llama-v1.1.1-opt/build-native	LLAMA_USE_SYSTEM_GGML:BOOL	OFF
+llama-v1.1.1-opt/build-native	LLAMA_WASM_MEM64:BOOL	ON
+llama-v1.1.1-opt/build-native2	BUILD_SHARED_LIBS:BOOL	ON
+llama-v1.1.1-opt/build-native2	CMAKE_BUILD_TYPE:STRING	Release
+llama-v1.1.1-opt/build-native2	CMAKE_CUDA_ARCHITECTURES:UNINITIALIZED	75
+llama-v1.1.1-opt/build-native2	CMAKE_CUDA_COMPILER:STRING	/usr/local/cuda-13.0/bin/nvcc
+llama-v1.1.1-opt/build-native2	CMAKE_CUDA_FLAGS:STRING	
+llama-v1.1.1-opt/build-native2	CMAKE_CUDA_FLAGS_DEBUG:STRING	-g
+llama-v1.1.1-opt/build-native2	CMAKE_CUDA_FLAGS_MINSIZEREL:STRING	-O1 -DNDEBUG
+llama-v1.1.1-opt/build-native2	CMAKE_CUDA_FLAGS_RELEASE:STRING	-O3 -DNDEBUG
+llama-v1.1.1-opt/build-native2	CMAKE_CUDA_FLAGS_RELWITHDEBINFO:STRING	-O2 -g -DNDEBUG
+llama-v1.1.1-opt/build-native2	CMAKE_CXX_COMPILER:FILEPATH	/usr/bin/c++
+llama-v1.1.1-opt/build-native2	CMAKE_CXX_COMPILER_AR:FILEPATH	/usr/bin/gcc-ar-14
+llama-v1.1.1-opt/build-native2	CMAKE_CXX_COMPILER_RANLIB:FILEPATH	/usr/bin/gcc-ranlib-14
+llama-v1.1.1-opt/build-native2	CMAKE_CXX_FLAGS:STRING	
+llama-v1.1.1-opt/build-native2	CMAKE_CXX_FLAGS_DEBUG:STRING	-g
+llama-v1.1.1-opt/build-native2	CMAKE_CXX_FLAGS_MINSIZEREL:STRING	-Os -DNDEBUG
+llama-v1.1.1-opt/build-native2	CMAKE_CXX_FLAGS_RELEASE:STRING	-O3 -DNDEBUG
+llama-v1.1.1-opt/build-native2	CMAKE_CXX_FLAGS_RELWITHDEBINFO:STRING	-O2 -g -DNDEBUG
+llama-v1.1.1-opt/build-native2	CMAKE_C_COMPILER:FILEPATH	/usr/bin/cc
+llama-v1.1.1-opt/build-native2	CMAKE_C_COMPILER_AR:FILEPATH	/usr/bin/gcc-ar-14
+llama-v1.1.1-opt/build-native2	CMAKE_C_COMPILER_RANLIB:FILEPATH	/usr/bin/gcc-ranlib-14
+llama-v1.1.1-opt/build-native2	CMAKE_C_FLAGS:STRING	
+llama-v1.1.1-opt/build-native2	CMAKE_C_FLAGS_DEBUG:STRING	-g
+llama-v1.1.1-opt/build-native2	CMAKE_C_FLAGS_MINSIZEREL:STRING	-Os -DNDEBUG
+llama-v1.1.1-opt/build-native2	CMAKE_C_FLAGS_RELEASE:STRING	-O3 -DNDEBUG
+llama-v1.1.1-opt/build-native2	CMAKE_C_FLAGS_RELWITHDEBINFO:STRING	-O2 -g -DNDEBUG
+llama-v1.1.1-opt/build-native2	CMAKE_EXE_LINKER_FLAGS:STRING	
+llama-v1.1.1-opt/build-native2	CMAKE_EXE_LINKER_FLAGS_DEBUG:STRING	
+llama-v1.1.1-opt/build-native2	CMAKE_EXE_LINKER_FLAGS_MINSIZEREL:STRING	
+llama-v1.1.1-opt/build-native2	CMAKE_EXE_LINKER_FLAGS_RELEASE:STRING	
+llama-v1.1.1-opt/build-native2	CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO:STRING	
+llama-v1.1.1-opt/build-native2	CMAKE_SHARED_LINKER_FLAGS:STRING	
+llama-v1.1.1-opt/build-native2	CMAKE_SHARED_LINKER_FLAGS_DEBUG:STRING	
+llama-v1.1.1-opt/build-native2	CMAKE_SHARED_LINKER_FLAGS_MINSIZEREL:STRING	
+llama-v1.1.1-opt/build-native2	CMAKE_SHARED_LINKER_FLAGS_RELEASE:STRING	
+llama-v1.1.1-opt/build-native2	CMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO:STRING	
+llama-v1.1.1-opt/build-native2	GGML_ACCELERATE:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_ALL_WARNINGS_3RD_PARTY:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_AMX_BF16:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_AMX_INT8:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_AMX_TILE:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_AVX:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_AVX2:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_AVX512:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_AVX512_BF16:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_AVX512_VBMI:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_AVX512_VNNI:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_AVX_VNNI:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_BACKEND_DIR:PATH	
+llama-v1.1.1-opt/build-native2	GGML_BACKEND_DL:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_BIN_INSTALL_DIR:PATH	bin
+llama-v1.1.1-opt/build-native2	GGML_BLAS:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_BLAS_VENDOR:STRING	OpenBLAS
+llama-v1.1.1-opt/build-native2	GGML_BMI2:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_BUILD_EXAMPLES:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_BUILD_TESTS:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_CCACHE:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_CCACHE_FOUND:FILEPATH	/usr/bin/ccache
+llama-v1.1.1-opt/build-native2	GGML_CPU:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_CPU_ALL_VARIANTS:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_CPU_ARM_ARCH:STRING	
+llama-v1.1.1-opt/build-native2	GGML_CPU_HBM:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_CPU_KLEIDIAI:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_CPU_POWERPC_CPUTYPE:STRING	
+llama-v1.1.1-opt/build-native2	GGML_CPU_REPACK:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_CUDA:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_CUDA_CCCL_VERSION:STRING	
+llama-v1.1.1-opt/build-native2	GGML_CUDA_COMPRESSION_MODE:STRING	size
+llama-v1.1.1-opt/build-native2	GGML_CUDA_FA:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_CUDA_FA_ALL_QUANTS:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_CUDA_FA_QUANTS:STRING	q4_0-q4_0;q8_0-q8_0;f16-f16;bf16-bf16;f8_e4m3-f8_e4m3
+llama-v1.1.1-opt/build-native2	GGML_CUDA_FORCE_CUBLAS:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_CUDA_FORCE_MMQ:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_CUDA_GRAPHS:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_CUDA_NCCL:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_CUDA_NO_PEER_COPY:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_CUDA_NO_VMM:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_ET:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_ET_SYSEMU:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_F16C:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_FMA:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_GPROF:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_HEXAGON:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_HIP:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_HIP_EXPORT_METRICS:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_HIP_GRAPHS:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_HIP_MMQ_MFMA:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_HIP_NO_VMM:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_HIP_RCCL:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_HRX:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_INCLUDE_INSTALL_DIR:PATH	include
+llama-v1.1.1-opt/build-native2	GGML_LASX:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_LIB_INSTALL_DIR:PATH	lib
+llama-v1.1.1-opt/build-native2	GGML_LLAMAFILE:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_LSX:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_LTO:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_METAL:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_METAL_EMBED_LIBRARY:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_METAL_MACOSX_VERSION_MIN:STRING	
+llama-v1.1.1-opt/build-native2	GGML_METAL_NDEBUG:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_METAL_SHADER_DEBUG:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_METAL_STD:STRING	
+llama-v1.1.1-opt/build-native2	GGML_METAL_TARGET_OS:STRING	macos
+llama-v1.1.1-opt/build-native2	GGML_MUSA:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_MUSA_GRAPHS:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_MUSA_MUDNN_COPY:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_NATIVE:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_OPENCL:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_OPENCL_EMBED_KERNELS:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_OPENCL_PROFILING:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_OPENCL_TARGET_VERSION:STRING	300
+llama-v1.1.1-opt/build-native2	GGML_OPENCL_USE_ADRENO_BIN_KERNELS:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_OPENCL_USE_ADRENO_KERNELS:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_OPENMP:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_OPENMP_FETCH:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_OPENVINO:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_RPC:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_RVV:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_RV_ZFH:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_RV_ZICBOP:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_RV_ZIHINTPAUSE:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_RV_ZVFBFWMA:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_RV_ZVFH:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_SANITIZE_ADDRESS:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_SANITIZE_THREAD:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_SANITIZE_UNDEFINED:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_SCCACHE_FOUND:FILEPATH	GGML_SCCACHE_FOUND-NOTFOUND
+llama-v1.1.1-opt/build-native2	GGML_SCHED_MAX_COPIES:STRING	4
+llama-v1.1.1-opt/build-native2	GGML_SCHED_NO_REALLOC:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_SSE42:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_STATIC:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_SYCL:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_SYCL_DEVICE_ARCH:STRING	
+llama-v1.1.1-opt/build-native2	GGML_SYCL_DNN:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_SYCL_F16:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_SYCL_GRAPH:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_SYCL_HOST_MEM_FALLBACK:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_SYCL_SUPPORT_LEVEL_ZERO_API:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_SYCL_SUPPORT_XMX:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_SYCL_TARGET:STRING	INTEL
+llama-v1.1.1-opt/build-native2	GGML_VIRTGPU:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_VIRTGPU_BACKEND:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_VULKAN:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_VULKAN_CHECK_RESULTS:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_VULKAN_DEBUG:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_VULKAN_MEMORY_DEBUG:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_VULKAN_RUN_TESTS:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_VULKAN_SHADERS_GEN_TOOLCHAIN:FILEPATH	
+llama-v1.1.1-opt/build-native2	GGML_VULKAN_SHADER_DEBUG_INFO:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_VULKAN_SPIRV_INCLUDE_DIR:PATH	
+llama-v1.1.1-opt/build-native2	GGML_VULKAN_VALIDATE:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_VXE:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_WEBGPU:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_WEBGPU_CPU_PROFILE:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_WEBGPU_DEBUG:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_WEBGPU_GPU_PROFILE:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_WEBGPU_JSPI:BOOL	ON
+llama-v1.1.1-opt/build-native2	GGML_XTHEADVECTOR:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_ZDNN:BOOL	OFF
+llama-v1.1.1-opt/build-native2	GGML_ZENDNN:BOOL	OFF
+llama-v1.1.1-opt/build-native2	LLAMA_ALL_WARNINGS:BOOL	ON
+llama-v1.1.1-opt/build-native2	LLAMA_ALL_WARNINGS_3RD_PARTY:BOOL	OFF
+llama-v1.1.1-opt/build-native2	LLAMA_BIN_INSTALL_DIR:PATH	bin
+llama-v1.1.1-opt/build-native2	LLAMA_BUILD_APP:BOOL	ON
+llama-v1.1.1-opt/build-native2	LLAMA_BUILD_COMMON:BOOL	ON
+llama-v1.1.1-opt/build-native2	LLAMA_BUILD_EXAMPLES:BOOL	OFF
+llama-v1.1.1-opt/build-native2	LLAMA_BUILD_IS_DEV:BOOL	ON
+llama-v1.1.1-opt/build-native2	LLAMA_BUILD_MTMD:BOOL	OFF
+llama-v1.1.1-opt/build-native2	LLAMA_BUILD_SERVER:BOOL	ON
+llama-v1.1.1-opt/build-native2	LLAMA_BUILD_TESTS:BOOL	OFF
+llama-v1.1.1-opt/build-native2	LLAMA_BUILD_TOOLS:BOOL	ON
+llama-v1.1.1-opt/build-native2	LLAMA_BUILD_UI:BOOL	OFF
+llama-v1.1.1-opt/build-native2	LLAMA_CONNECT:BOOL	OFF
+llama-v1.1.1-opt/build-native2	LLAMA_FATAL_WARNINGS:BOOL	OFF
+llama-v1.1.1-opt/build-native2	LLAMA_INCLUDE_INSTALL_DIR:PATH	include
+llama-v1.1.1-opt/build-native2	LLAMA_LIB_INSTALL_DIR:PATH	lib
+llama-v1.1.1-opt/build-native2	LLAMA_LLGUIDANCE:BOOL	OFF
+llama-v1.1.1-opt/build-native2	LLAMA_OPENSSL:BOOL	ON
+llama-v1.1.1-opt/build-native2	LLAMA_SANITIZE_ADDRESS:BOOL	OFF
+llama-v1.1.1-opt/build-native2	LLAMA_SANITIZE_THREAD:BOOL	OFF
+llama-v1.1.1-opt/build-native2	LLAMA_SANITIZE_UNDEFINED:BOOL	OFF
+llama-v1.1.1-opt/build-native2	LLAMA_SUBPROCESS:BOOL	ON
+llama-v1.1.1-opt/build-native2	LLAMA_TESTS_INSTALL:BOOL	ON
+llama-v1.1.1-opt/build-native2	LLAMA_TOOLS_INSTALL:BOOL	ON
+llama-v1.1.1-opt/build-native2	LLAMA_UI_GZIP:BOOL	ON
+llama-v1.1.1-opt/build-native2	LLAMA_UI_HF_BUCKET:STRING	ggml-org/llama-ui
+llama-v1.1.1-opt/build-native2	LLAMA_UI_HUGGING_FACE:BOOL	OFF
+llama-v1.1.1-opt/build-native2	LLAMA_USE_PREBUILT_UI:BOOL	ON
+llama-v1.1.1-opt/build-native2	LLAMA_USE_SYSTEM_GGML:BOOL	OFF
+llama-v1.1.1-opt/build-native2	LLAMA_WASM_MEM64:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	BUILD_SHARED_LIBS:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	CMAKE_BUILD_TYPE:STRING	Release
+llama-v1.1.1-opt/build-fastmath	CMAKE_CXX_COMPILER:FILEPATH	/usr/bin/c++
+llama-v1.1.1-opt/build-fastmath	CMAKE_CXX_COMPILER_AR:FILEPATH	/usr/bin/gcc-ar-14
+llama-v1.1.1-opt/build-fastmath	CMAKE_CXX_COMPILER_RANLIB:FILEPATH	/usr/bin/gcc-ranlib-14
+llama-v1.1.1-opt/build-fastmath	CMAKE_CXX_FLAGS:STRING	
+llama-v1.1.1-opt/build-fastmath	CMAKE_CXX_FLAGS_DEBUG:STRING	-g
+llama-v1.1.1-opt/build-fastmath	CMAKE_CXX_FLAGS_MINSIZEREL:STRING	-Os -DNDEBUG
+llama-v1.1.1-opt/build-fastmath	CMAKE_CXX_FLAGS_RELEASE:STRING	-O3 -DNDEBUG -ffast-math -funroll-loops
+llama-v1.1.1-opt/build-fastmath	CMAKE_CXX_FLAGS_RELWITHDEBINFO:STRING	-O2 -g -DNDEBUG
+llama-v1.1.1-opt/build-fastmath	CMAKE_C_COMPILER:FILEPATH	/usr/bin/cc
+llama-v1.1.1-opt/build-fastmath	CMAKE_C_COMPILER_AR:FILEPATH	/usr/bin/gcc-ar-14
+llama-v1.1.1-opt/build-fastmath	CMAKE_C_COMPILER_RANLIB:FILEPATH	/usr/bin/gcc-ranlib-14
+llama-v1.1.1-opt/build-fastmath	CMAKE_C_FLAGS:STRING	
+llama-v1.1.1-opt/build-fastmath	CMAKE_C_FLAGS_DEBUG:STRING	-g
+llama-v1.1.1-opt/build-fastmath	CMAKE_C_FLAGS_MINSIZEREL:STRING	-Os -DNDEBUG
+llama-v1.1.1-opt/build-fastmath	CMAKE_C_FLAGS_RELEASE:STRING	-O3 -DNDEBUG -ffast-math -funroll-loops
+llama-v1.1.1-opt/build-fastmath	CMAKE_C_FLAGS_RELWITHDEBINFO:STRING	-O2 -g -DNDEBUG
+llama-v1.1.1-opt/build-fastmath	CMAKE_EXE_LINKER_FLAGS:STRING	
+llama-v1.1.1-opt/build-fastmath	CMAKE_EXE_LINKER_FLAGS_DEBUG:STRING	
+llama-v1.1.1-opt/build-fastmath	CMAKE_EXE_LINKER_FLAGS_MINSIZEREL:STRING	
+llama-v1.1.1-opt/build-fastmath	CMAKE_EXE_LINKER_FLAGS_RELEASE:STRING	
+llama-v1.1.1-opt/build-fastmath	CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO:STRING	
+llama-v1.1.1-opt/build-fastmath	CMAKE_SHARED_LINKER_FLAGS:STRING	
+llama-v1.1.1-opt/build-fastmath	CMAKE_SHARED_LINKER_FLAGS_DEBUG:STRING	
+llama-v1.1.1-opt/build-fastmath	CMAKE_SHARED_LINKER_FLAGS_MINSIZEREL:STRING	
+llama-v1.1.1-opt/build-fastmath	CMAKE_SHARED_LINKER_FLAGS_RELEASE:STRING	
+llama-v1.1.1-opt/build-fastmath	CMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO:STRING	
+llama-v1.1.1-opt/build-fastmath	GGML_ACCELERATE:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_ALL_WARNINGS_3RD_PARTY:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_AMX_BF16:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_AMX_INT8:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_AMX_TILE:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_AVX:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_AVX2:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_AVX512:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_AVX512_BF16:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_AVX512_VBMI:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_AVX512_VNNI:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_AVX_VNNI:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_BACKEND_DIR:PATH	
+llama-v1.1.1-opt/build-fastmath	GGML_BACKEND_DL:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_BIN_INSTALL_DIR:PATH	bin
+llama-v1.1.1-opt/build-fastmath	GGML_BLAS:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_BLAS_VENDOR:STRING	OpenBLAS
+llama-v1.1.1-opt/build-fastmath	GGML_BMI2:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_BUILD_EXAMPLES:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_BUILD_TESTS:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_CCACHE:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_CCACHE_FOUND:FILEPATH	/usr/bin/ccache
+llama-v1.1.1-opt/build-fastmath	GGML_CPU:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_CPU_ALL_VARIANTS:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_CPU_ARM_ARCH:STRING	
+llama-v1.1.1-opt/build-fastmath	GGML_CPU_HBM:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_CPU_KLEIDIAI:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_CPU_POWERPC_CPUTYPE:STRING	
+llama-v1.1.1-opt/build-fastmath	GGML_CPU_REPACK:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_CUDA:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_CUDA_CCCL_VERSION:STRING	
+llama-v1.1.1-opt/build-fastmath	GGML_CUDA_COMPRESSION_MODE:STRING	size
+llama-v1.1.1-opt/build-fastmath	GGML_CUDA_FA:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_CUDA_FA_ALL_QUANTS:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_CUDA_FA_QUANTS:STRING	q4_0-q4_0;q8_0-q8_0;f16-f16;bf16-bf16;f8_e4m3-f8_e4m3
+llama-v1.1.1-opt/build-fastmath	GGML_CUDA_FORCE_CUBLAS:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_CUDA_FORCE_MMQ:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_CUDA_GRAPHS:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_CUDA_NCCL:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_CUDA_NO_PEER_COPY:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_CUDA_NO_VMM:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_ET:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_ET_SYSEMU:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_F16C:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_FMA:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_GPROF:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_HEXAGON:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_HIP:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_HIP_EXPORT_METRICS:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_HIP_GRAPHS:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_HIP_MMQ_MFMA:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_HIP_NO_VMM:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_HIP_RCCL:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_HRX:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_INCLUDE_INSTALL_DIR:PATH	include
+llama-v1.1.1-opt/build-fastmath	GGML_LASX:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_LIB_INSTALL_DIR:PATH	lib
+llama-v1.1.1-opt/build-fastmath	GGML_LLAMAFILE:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_LSX:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_LTO:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_METAL:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_METAL_EMBED_LIBRARY:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_METAL_MACOSX_VERSION_MIN:STRING	
+llama-v1.1.1-opt/build-fastmath	GGML_METAL_NDEBUG:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_METAL_SHADER_DEBUG:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_METAL_STD:STRING	
+llama-v1.1.1-opt/build-fastmath	GGML_METAL_TARGET_OS:STRING	macos
+llama-v1.1.1-opt/build-fastmath	GGML_MUSA:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_MUSA_GRAPHS:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_MUSA_MUDNN_COPY:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_NATIVE:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_OPENCL:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_OPENCL_EMBED_KERNELS:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_OPENCL_PROFILING:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_OPENCL_TARGET_VERSION:STRING	300
+llama-v1.1.1-opt/build-fastmath	GGML_OPENCL_USE_ADRENO_BIN_KERNELS:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_OPENCL_USE_ADRENO_KERNELS:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_OPENMP:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_OPENMP_FETCH:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_OPENVINO:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_RPC:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_RVV:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_RV_ZFH:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_RV_ZICBOP:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_RV_ZIHINTPAUSE:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_RV_ZVFBFWMA:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_RV_ZVFH:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_SANITIZE_ADDRESS:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_SANITIZE_THREAD:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_SANITIZE_UNDEFINED:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_SCCACHE_FOUND:FILEPATH	GGML_SCCACHE_FOUND-NOTFOUND
+llama-v1.1.1-opt/build-fastmath	GGML_SCHED_MAX_COPIES:STRING	4
+llama-v1.1.1-opt/build-fastmath	GGML_SCHED_NO_REALLOC:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_SSE42:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_STATIC:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_SYCL:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_SYCL_DEVICE_ARCH:STRING	
+llama-v1.1.1-opt/build-fastmath	GGML_SYCL_DNN:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_SYCL_F16:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_SYCL_GRAPH:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_SYCL_HOST_MEM_FALLBACK:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_SYCL_SUPPORT_LEVEL_ZERO_API:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_SYCL_SUPPORT_XMX:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_SYCL_TARGET:STRING	INTEL
+llama-v1.1.1-opt/build-fastmath	GGML_VIRTGPU:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_VIRTGPU_BACKEND:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_VULKAN:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_VULKAN_CHECK_RESULTS:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_VULKAN_DEBUG:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_VULKAN_MEMORY_DEBUG:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_VULKAN_RUN_TESTS:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_VULKAN_SHADERS_GEN_TOOLCHAIN:FILEPATH	
+llama-v1.1.1-opt/build-fastmath	GGML_VULKAN_SHADER_DEBUG_INFO:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_VULKAN_SPIRV_INCLUDE_DIR:PATH	
+llama-v1.1.1-opt/build-fastmath	GGML_VULKAN_VALIDATE:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_VXE:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_WEBGPU:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_WEBGPU_CPU_PROFILE:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_WEBGPU_DEBUG:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_WEBGPU_GPU_PROFILE:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_WEBGPU_JSPI:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	GGML_XTHEADVECTOR:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_ZDNN:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	GGML_ZENDNN:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	LLAMA_ALL_WARNINGS:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	LLAMA_ALL_WARNINGS_3RD_PARTY:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	LLAMA_BIN_INSTALL_DIR:PATH	bin
+llama-v1.1.1-opt/build-fastmath	LLAMA_BUILD_APP:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	LLAMA_BUILD_COMMON:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	LLAMA_BUILD_EXAMPLES:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	LLAMA_BUILD_IS_DEV:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	LLAMA_BUILD_MTMD:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	LLAMA_BUILD_SERVER:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	LLAMA_BUILD_TESTS:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	LLAMA_BUILD_TOOLS:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	LLAMA_BUILD_UI:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	LLAMA_CONNECT:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	LLAMA_FATAL_WARNINGS:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	LLAMA_INCLUDE_INSTALL_DIR:PATH	include
+llama-v1.1.1-opt/build-fastmath	LLAMA_LIB_INSTALL_DIR:PATH	lib
+llama-v1.1.1-opt/build-fastmath	LLAMA_LLGUIDANCE:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	LLAMA_OPENSSL:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	LLAMA_SANITIZE_ADDRESS:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	LLAMA_SANITIZE_THREAD:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	LLAMA_SANITIZE_UNDEFINED:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	LLAMA_SUBPROCESS:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	LLAMA_TESTS_INSTALL:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	LLAMA_TOOLS_INSTALL:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	LLAMA_USE_PREBUILT_UI:BOOL	ON
+llama-v1.1.1-opt/build-fastmath	LLAMA_USE_SYSTEM_GGML:BOOL	OFF
+llama-v1.1.1-opt/build-fastmath	LLAMA_WASM_MEM64:BOOL	ON
+llama-v1.1.1-opt/build-noblas	BUILD_SHARED_LIBS:BOOL	ON
+llama-v1.1.1-opt/build-noblas	CMAKE_BUILD_TYPE:STRING	Release
+llama-v1.1.1-opt/build-noblas	CMAKE_CXX_COMPILER:FILEPATH	/usr/bin/c++
+llama-v1.1.1-opt/build-noblas	CMAKE_CXX_COMPILER_AR:FILEPATH	/usr/bin/gcc-ar-14
+llama-v1.1.1-opt/build-noblas	CMAKE_CXX_COMPILER_RANLIB:FILEPATH	/usr/bin/gcc-ranlib-14
+llama-v1.1.1-opt/build-noblas	CMAKE_CXX_FLAGS:STRING	
+llama-v1.1.1-opt/build-noblas	CMAKE_CXX_FLAGS_DEBUG:STRING	-g
+llama-v1.1.1-opt/build-noblas	CMAKE_CXX_FLAGS_MINSIZEREL:STRING	-Os -DNDEBUG
+llama-v1.1.1-opt/build-noblas	CMAKE_CXX_FLAGS_RELEASE:STRING	-O3 -DNDEBUG
+llama-v1.1.1-opt/build-noblas	CMAKE_CXX_FLAGS_RELWITHDEBINFO:STRING	-O2 -g -DNDEBUG
+llama-v1.1.1-opt/build-noblas	CMAKE_C_COMPILER:FILEPATH	/usr/bin/cc
+llama-v1.1.1-opt/build-noblas	CMAKE_C_COMPILER_AR:FILEPATH	/usr/bin/gcc-ar-14
+llama-v1.1.1-opt/build-noblas	CMAKE_C_COMPILER_RANLIB:FILEPATH	/usr/bin/gcc-ranlib-14
+llama-v1.1.1-opt/build-noblas	CMAKE_C_FLAGS:STRING	
+llama-v1.1.1-opt/build-noblas	CMAKE_C_FLAGS_DEBUG:STRING	-g
+llama-v1.1.1-opt/build-noblas	CMAKE_C_FLAGS_MINSIZEREL:STRING	-Os -DNDEBUG
+llama-v1.1.1-opt/build-noblas	CMAKE_C_FLAGS_RELEASE:STRING	-O3 -DNDEBUG
+llama-v1.1.1-opt/build-noblas	CMAKE_C_FLAGS_RELWITHDEBINFO:STRING	-O2 -g -DNDEBUG
+llama-v1.1.1-opt/build-noblas	CMAKE_EXE_LINKER_FLAGS:STRING	
+llama-v1.1.1-opt/build-noblas	CMAKE_EXE_LINKER_FLAGS_DEBUG:STRING	
+llama-v1.1.1-opt/build-noblas	CMAKE_EXE_LINKER_FLAGS_MINSIZEREL:STRING	
+llama-v1.1.1-opt/build-noblas	CMAKE_EXE_LINKER_FLAGS_RELEASE:STRING	
+llama-v1.1.1-opt/build-noblas	CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO:STRING	
+llama-v1.1.1-opt/build-noblas	CMAKE_SHARED_LINKER_FLAGS:STRING	
+llama-v1.1.1-opt/build-noblas	CMAKE_SHARED_LINKER_FLAGS_DEBUG:STRING	
+llama-v1.1.1-opt/build-noblas	CMAKE_SHARED_LINKER_FLAGS_MINSIZEREL:STRING	
+llama-v1.1.1-opt/build-noblas	CMAKE_SHARED_LINKER_FLAGS_RELEASE:STRING	
+llama-v1.1.1-opt/build-noblas	CMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO:STRING	
+llama-v1.1.1-opt/build-noblas	GGML_ACCELERATE:BOOL	ON
+llama-v1.1.1-opt/build-noblas	GGML_ALL_WARNINGS_3RD_PARTY:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_AMX_BF16:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_AMX_INT8:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_AMX_TILE:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_AVX:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_AVX2:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_AVX512:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_AVX512_BF16:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_AVX512_VBMI:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_AVX512_VNNI:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_AVX_VNNI:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_BACKEND_DIR:PATH	
+llama-v1.1.1-opt/build-noblas	GGML_BACKEND_DL:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_BIN_INSTALL_DIR:PATH	bin
+llama-v1.1.1-opt/build-noblas	GGML_BLAS:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_BLAS_VENDOR:STRING	Generic
+llama-v1.1.1-opt/build-noblas	GGML_BMI2:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_BUILD_EXAMPLES:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_BUILD_TESTS:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_CCACHE:BOOL	ON
+llama-v1.1.1-opt/build-noblas	GGML_CCACHE_FOUND:FILEPATH	/usr/bin/ccache
+llama-v1.1.1-opt/build-noblas	GGML_CPU:BOOL	ON
+llama-v1.1.1-opt/build-noblas	GGML_CPU_ALL_VARIANTS:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_CPU_ARM_ARCH:STRING	
+llama-v1.1.1-opt/build-noblas	GGML_CPU_HBM:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_CPU_KLEIDIAI:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_CPU_POWERPC_CPUTYPE:STRING	
+llama-v1.1.1-opt/build-noblas	GGML_CPU_REPACK:BOOL	ON
+llama-v1.1.1-opt/build-noblas	GGML_CUDA:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_CUDA_CCCL_VERSION:STRING	
+llama-v1.1.1-opt/build-noblas	GGML_CUDA_COMPRESSION_MODE:STRING	size
+llama-v1.1.1-opt/build-noblas	GGML_CUDA_FA:BOOL	ON
+llama-v1.1.1-opt/build-noblas	GGML_CUDA_FA_ALL_QUANTS:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_CUDA_FA_QUANTS:STRING	q4_0-q4_0;q8_0-q8_0;f16-f16;bf16-bf16;f8_e4m3-f8_e4m3
+llama-v1.1.1-opt/build-noblas	GGML_CUDA_FORCE_CUBLAS:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_CUDA_FORCE_MMQ:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_CUDA_GRAPHS:BOOL	ON
+llama-v1.1.1-opt/build-noblas	GGML_CUDA_NCCL:BOOL	ON
+llama-v1.1.1-opt/build-noblas	GGML_CUDA_NO_PEER_COPY:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_CUDA_NO_VMM:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_ET:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_ET_SYSEMU:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_F16C:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_FMA:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_GPROF:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_HEXAGON:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_HIP:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_HIP_EXPORT_METRICS:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_HIP_GRAPHS:BOOL	ON
+llama-v1.1.1-opt/build-noblas	GGML_HIP_MMQ_MFMA:BOOL	ON
+llama-v1.1.1-opt/build-noblas	GGML_HIP_NO_VMM:BOOL	ON
+llama-v1.1.1-opt/build-noblas	GGML_HIP_RCCL:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_HRX:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_INCLUDE_INSTALL_DIR:PATH	include
+llama-v1.1.1-opt/build-noblas	GGML_LASX:BOOL	ON
+llama-v1.1.1-opt/build-noblas	GGML_LIB_INSTALL_DIR:PATH	lib
+llama-v1.1.1-opt/build-noblas	GGML_LLAMAFILE:BOOL	ON
+llama-v1.1.1-opt/build-noblas	GGML_LSX:BOOL	ON
+llama-v1.1.1-opt/build-noblas	GGML_LTO:BOOL	ON
+llama-v1.1.1-opt/build-noblas	GGML_METAL:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_METAL_EMBED_LIBRARY:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_METAL_MACOSX_VERSION_MIN:STRING	
+llama-v1.1.1-opt/build-noblas	GGML_METAL_NDEBUG:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_METAL_SHADER_DEBUG:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_METAL_STD:STRING	
+llama-v1.1.1-opt/build-noblas	GGML_METAL_TARGET_OS:STRING	macos
+llama-v1.1.1-opt/build-noblas	GGML_MUSA:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_MUSA_GRAPHS:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_MUSA_MUDNN_COPY:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_NATIVE:BOOL	ON
+llama-v1.1.1-opt/build-noblas	GGML_OPENCL:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH:BOOL	ON
+llama-v1.1.1-opt/build-noblas	GGML_OPENCL_EMBED_KERNELS:BOOL	ON
+llama-v1.1.1-opt/build-noblas	GGML_OPENCL_PROFILING:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_OPENCL_TARGET_VERSION:STRING	300
+llama-v1.1.1-opt/build-noblas	GGML_OPENCL_USE_ADRENO_BIN_KERNELS:BOOL	ON
+llama-v1.1.1-opt/build-noblas	GGML_OPENCL_USE_ADRENO_KERNELS:BOOL	ON
+llama-v1.1.1-opt/build-noblas	GGML_OPENMP:BOOL	ON
+llama-v1.1.1-opt/build-noblas	GGML_OPENMP_FETCH:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_OPENVINO:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_RPC:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_RVV:BOOL	ON
+llama-v1.1.1-opt/build-noblas	GGML_RV_ZFH:BOOL	ON
+llama-v1.1.1-opt/build-noblas	GGML_RV_ZICBOP:BOOL	ON
+llama-v1.1.1-opt/build-noblas	GGML_RV_ZIHINTPAUSE:BOOL	ON
+llama-v1.1.1-opt/build-noblas	GGML_RV_ZVFBFWMA:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_RV_ZVFH:BOOL	ON
+llama-v1.1.1-opt/build-noblas	GGML_SANITIZE_ADDRESS:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_SANITIZE_THREAD:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_SANITIZE_UNDEFINED:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_SCCACHE_FOUND:FILEPATH	GGML_SCCACHE_FOUND-NOTFOUND
+llama-v1.1.1-opt/build-noblas	GGML_SCHED_MAX_COPIES:STRING	4
+llama-v1.1.1-opt/build-noblas	GGML_SCHED_NO_REALLOC:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_SSE42:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_STATIC:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_SYCL:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_SYCL_DEVICE_ARCH:STRING	
+llama-v1.1.1-opt/build-noblas	GGML_SYCL_DNN:BOOL	ON
+llama-v1.1.1-opt/build-noblas	GGML_SYCL_F16:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_SYCL_GRAPH:BOOL	ON
+llama-v1.1.1-opt/build-noblas	GGML_SYCL_HOST_MEM_FALLBACK:BOOL	ON
+llama-v1.1.1-opt/build-noblas	GGML_SYCL_SUPPORT_LEVEL_ZERO_API:BOOL	ON
+llama-v1.1.1-opt/build-noblas	GGML_SYCL_SUPPORT_XMX:BOOL	ON
+llama-v1.1.1-opt/build-noblas	GGML_SYCL_TARGET:STRING	INTEL
+llama-v1.1.1-opt/build-noblas	GGML_VIRTGPU:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_VIRTGPU_BACKEND:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_VULKAN:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_VULKAN_CHECK_RESULTS:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_VULKAN_DEBUG:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_VULKAN_MEMORY_DEBUG:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_VULKAN_RUN_TESTS:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_VULKAN_SHADERS_GEN_TOOLCHAIN:FILEPATH	
+llama-v1.1.1-opt/build-noblas	GGML_VULKAN_SHADER_DEBUG_INFO:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_VULKAN_SPIRV_INCLUDE_DIR:PATH	
+llama-v1.1.1-opt/build-noblas	GGML_VULKAN_VALIDATE:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_VXE:BOOL	ON
+llama-v1.1.1-opt/build-noblas	GGML_WEBGPU:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_WEBGPU_CPU_PROFILE:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_WEBGPU_DEBUG:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_WEBGPU_GPU_PROFILE:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_WEBGPU_JSPI:BOOL	ON
+llama-v1.1.1-opt/build-noblas	GGML_XTHEADVECTOR:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_ZDNN:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	GGML_ZENDNN:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	LLAMA_ALL_WARNINGS:BOOL	ON
+llama-v1.1.1-opt/build-noblas	LLAMA_ALL_WARNINGS_3RD_PARTY:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	LLAMA_BIN_INSTALL_DIR:PATH	bin
+llama-v1.1.1-opt/build-noblas	LLAMA_BUILD_APP:BOOL	ON
+llama-v1.1.1-opt/build-noblas	LLAMA_BUILD_COMMON:BOOL	ON
+llama-v1.1.1-opt/build-noblas	LLAMA_BUILD_EXAMPLES:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	LLAMA_BUILD_IS_DEV:BOOL	ON
+llama-v1.1.1-opt/build-noblas	LLAMA_BUILD_MTMD:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	LLAMA_BUILD_SERVER:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	LLAMA_BUILD_TESTS:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	LLAMA_BUILD_TOOLS:BOOL	ON
+llama-v1.1.1-opt/build-noblas	LLAMA_BUILD_UI:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	LLAMA_CONNECT:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	LLAMA_FATAL_WARNINGS:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	LLAMA_INCLUDE_INSTALL_DIR:PATH	include
+llama-v1.1.1-opt/build-noblas	LLAMA_LIB_INSTALL_DIR:PATH	lib
+llama-v1.1.1-opt/build-noblas	LLAMA_LLGUIDANCE:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	LLAMA_OPENSSL:BOOL	ON
+llama-v1.1.1-opt/build-noblas	LLAMA_SANITIZE_ADDRESS:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	LLAMA_SANITIZE_THREAD:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	LLAMA_SANITIZE_UNDEFINED:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	LLAMA_SUBPROCESS:BOOL	ON
+llama-v1.1.1-opt/build-noblas	LLAMA_TESTS_INSTALL:BOOL	ON
+llama-v1.1.1-opt/build-noblas	LLAMA_TOOLS_INSTALL:BOOL	ON
+llama-v1.1.1-opt/build-noblas	LLAMA_USE_PREBUILT_UI:BOOL	ON
+llama-v1.1.1-opt/build-noblas	LLAMA_USE_SYSTEM_GGML:BOOL	OFF
+llama-v1.1.1-opt/build-noblas	LLAMA_WASM_MEM64:BOOL	ON
+llama-v1.1.1-opt/build-final	BUILD_SHARED_LIBS:BOOL	ON
+llama-v1.1.1-opt/build-final	CMAKE_BUILD_TYPE:STRING	Release
+llama-v1.1.1-opt/build-final	CMAKE_CUDA_ARCHITECTURES:UNINITIALIZED	75
+llama-v1.1.1-opt/build-final	CMAKE_CUDA_COMPILER:STRING	/usr/local/cuda-13.0/bin/nvcc
+llama-v1.1.1-opt/build-final	CMAKE_CUDA_FLAGS:STRING	
+llama-v1.1.1-opt/build-final	CMAKE_CUDA_FLAGS_DEBUG:STRING	-g
+llama-v1.1.1-opt/build-final	CMAKE_CUDA_FLAGS_MINSIZEREL:STRING	-O1 -DNDEBUG
+llama-v1.1.1-opt/build-final	CMAKE_CUDA_FLAGS_RELEASE:STRING	-O3 -DNDEBUG
+llama-v1.1.1-opt/build-final	CMAKE_CUDA_FLAGS_RELWITHDEBINFO:STRING	-O2 -g -DNDEBUG
+llama-v1.1.1-opt/build-final	CMAKE_CXX_COMPILER:FILEPATH	/usr/bin/c++
+llama-v1.1.1-opt/build-final	CMAKE_CXX_COMPILER_AR:FILEPATH	/usr/bin/gcc-ar-14
+llama-v1.1.1-opt/build-final	CMAKE_CXX_COMPILER_RANLIB:FILEPATH	/usr/bin/gcc-ranlib-14
+llama-v1.1.1-opt/build-final	CMAKE_CXX_FLAGS:STRING	
+llama-v1.1.1-opt/build-final	CMAKE_CXX_FLAGS_DEBUG:STRING	-g
+llama-v1.1.1-opt/build-final	CMAKE_CXX_FLAGS_MINSIZEREL:STRING	-Os -DNDEBUG
+llama-v1.1.1-opt/build-final	CMAKE_CXX_FLAGS_RELEASE:STRING	-O3 -DNDEBUG
+llama-v1.1.1-opt/build-final	CMAKE_CXX_FLAGS_RELWITHDEBINFO:STRING	-O2 -g -DNDEBUG
+llama-v1.1.1-opt/build-final	CMAKE_C_COMPILER:FILEPATH	/usr/bin/cc
+llama-v1.1.1-opt/build-final	CMAKE_C_COMPILER_AR:FILEPATH	/usr/bin/gcc-ar-14
+llama-v1.1.1-opt/build-final	CMAKE_C_COMPILER_RANLIB:FILEPATH	/usr/bin/gcc-ranlib-14
+llama-v1.1.1-opt/build-final	CMAKE_C_FLAGS:STRING	
+llama-v1.1.1-opt/build-final	CMAKE_C_FLAGS_DEBUG:STRING	-g
+llama-v1.1.1-opt/build-final	CMAKE_C_FLAGS_MINSIZEREL:STRING	-Os -DNDEBUG
+llama-v1.1.1-opt/build-final	CMAKE_C_FLAGS_RELEASE:STRING	-O3 -DNDEBUG
+llama-v1.1.1-opt/build-final	CMAKE_C_FLAGS_RELWITHDEBINFO:STRING	-O2 -g -DNDEBUG
+llama-v1.1.1-opt/build-final	CMAKE_EXE_LINKER_FLAGS:STRING	
+llama-v1.1.1-opt/build-final	CMAKE_EXE_LINKER_FLAGS_DEBUG:STRING	
+llama-v1.1.1-opt/build-final	CMAKE_EXE_LINKER_FLAGS_MINSIZEREL:STRING	
+llama-v1.1.1-opt/build-final	CMAKE_EXE_LINKER_FLAGS_RELEASE:STRING	
+llama-v1.1.1-opt/build-final	CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO:STRING	
+llama-v1.1.1-opt/build-final	CMAKE_SHARED_LINKER_FLAGS:STRING	
+llama-v1.1.1-opt/build-final	CMAKE_SHARED_LINKER_FLAGS_DEBUG:STRING	
+llama-v1.1.1-opt/build-final	CMAKE_SHARED_LINKER_FLAGS_MINSIZEREL:STRING	
+llama-v1.1.1-opt/build-final	CMAKE_SHARED_LINKER_FLAGS_RELEASE:STRING	
+llama-v1.1.1-opt/build-final	CMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO:STRING	
+llama-v1.1.1-opt/build-final	GGML_ACCELERATE:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_ALL_WARNINGS_3RD_PARTY:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_AMX_BF16:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_AMX_INT8:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_AMX_TILE:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_AVX:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_AVX2:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_AVX512:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_AVX512_BF16:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_AVX512_VBMI:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_AVX512_VNNI:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_AVX_VNNI:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_BACKEND_DIR:PATH	
+llama-v1.1.1-opt/build-final	GGML_BACKEND_DL:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_BIN_INSTALL_DIR:PATH	bin
+llama-v1.1.1-opt/build-final	GGML_BLAS:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_BLAS_VENDOR:STRING	Generic
+llama-v1.1.1-opt/build-final	GGML_BMI2:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_BUILD_EXAMPLES:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_BUILD_TESTS:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_CCACHE:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_CCACHE_FOUND:FILEPATH	/usr/bin/ccache
+llama-v1.1.1-opt/build-final	GGML_CPU:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_CPU_ALL_VARIANTS:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_CPU_ARM_ARCH:STRING	
+llama-v1.1.1-opt/build-final	GGML_CPU_HBM:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_CPU_KLEIDIAI:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_CPU_POWERPC_CPUTYPE:STRING	
+llama-v1.1.1-opt/build-final	GGML_CPU_REPACK:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_CUDA:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_CUDA_CCCL_VERSION:STRING	
+llama-v1.1.1-opt/build-final	GGML_CUDA_COMPRESSION_MODE:STRING	size
+llama-v1.1.1-opt/build-final	GGML_CUDA_FA:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_CUDA_FA_ALL_QUANTS:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_CUDA_FA_QUANTS:STRING	q4_0-q4_0;q8_0-q8_0;f16-f16;bf16-bf16;f8_e4m3-f8_e4m3
+llama-v1.1.1-opt/build-final	GGML_CUDA_FORCE_CUBLAS:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_CUDA_FORCE_MMQ:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_CUDA_GRAPHS:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_CUDA_NCCL:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_CUDA_NO_PEER_COPY:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_CUDA_NO_VMM:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_ET:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_ET_SYSEMU:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_F16C:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_FMA:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_GPROF:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_HEXAGON:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_HIP:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_HIP_EXPORT_METRICS:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_HIP_GRAPHS:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_HIP_MMQ_MFMA:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_HIP_NO_VMM:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_HIP_RCCL:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_HRX:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_INCLUDE_INSTALL_DIR:PATH	include
+llama-v1.1.1-opt/build-final	GGML_LASX:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_LIB_INSTALL_DIR:PATH	lib
+llama-v1.1.1-opt/build-final	GGML_LLAMAFILE:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_LSX:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_LTO:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_METAL:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_METAL_EMBED_LIBRARY:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_METAL_MACOSX_VERSION_MIN:STRING	
+llama-v1.1.1-opt/build-final	GGML_METAL_NDEBUG:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_METAL_SHADER_DEBUG:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_METAL_STD:STRING	
+llama-v1.1.1-opt/build-final	GGML_METAL_TARGET_OS:STRING	macos
+llama-v1.1.1-opt/build-final	GGML_MUSA:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_MUSA_GRAPHS:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_MUSA_MUDNN_COPY:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_NATIVE:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_OPENCL:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_OPENCL_ADRENO_BIN_KERNELS_FETCH:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_OPENCL_EMBED_KERNELS:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_OPENCL_PROFILING:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_OPENCL_TARGET_VERSION:STRING	300
+llama-v1.1.1-opt/build-final	GGML_OPENCL_USE_ADRENO_BIN_KERNELS:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_OPENCL_USE_ADRENO_KERNELS:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_OPENMP:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_OPENMP_FETCH:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_OPENVINO:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_RPC:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_RVV:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_RV_ZFH:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_RV_ZICBOP:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_RV_ZIHINTPAUSE:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_RV_ZVFBFWMA:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_RV_ZVFH:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_SANITIZE_ADDRESS:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_SANITIZE_THREAD:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_SANITIZE_UNDEFINED:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_SCCACHE_FOUND:FILEPATH	GGML_SCCACHE_FOUND-NOTFOUND
+llama-v1.1.1-opt/build-final	GGML_SCHED_MAX_COPIES:STRING	4
+llama-v1.1.1-opt/build-final	GGML_SCHED_NO_REALLOC:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_SSE42:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_STATIC:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_SYCL:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_SYCL_DEVICE_ARCH:STRING	
+llama-v1.1.1-opt/build-final	GGML_SYCL_DNN:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_SYCL_F16:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_SYCL_GRAPH:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_SYCL_HOST_MEM_FALLBACK:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_SYCL_SUPPORT_LEVEL_ZERO_API:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_SYCL_SUPPORT_XMX:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_SYCL_TARGET:STRING	INTEL
+llama-v1.1.1-opt/build-final	GGML_VIRTGPU:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_VIRTGPU_BACKEND:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_VULKAN:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_VULKAN_CHECK_RESULTS:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_VULKAN_DEBUG:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_VULKAN_MEMORY_DEBUG:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_VULKAN_RUN_TESTS:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_VULKAN_SHADERS_GEN_TOOLCHAIN:FILEPATH	
+llama-v1.1.1-opt/build-final	GGML_VULKAN_SHADER_DEBUG_INFO:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_VULKAN_SPIRV_INCLUDE_DIR:PATH	
+llama-v1.1.1-opt/build-final	GGML_VULKAN_VALIDATE:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_VXE:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_WEBGPU:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_WEBGPU_CPU_PROFILE:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_WEBGPU_DEBUG:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_WEBGPU_GPU_PROFILE:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_WEBGPU_JSPI:BOOL	ON
+llama-v1.1.1-opt/build-final	GGML_XTHEADVECTOR:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_ZDNN:BOOL	OFF
+llama-v1.1.1-opt/build-final	GGML_ZENDNN:BOOL	OFF
+llama-v1.1.1-opt/build-final	LLAMA_ALL_WARNINGS:BOOL	ON
+llama-v1.1.1-opt/build-final	LLAMA_ALL_WARNINGS_3RD_PARTY:BOOL	OFF
+llama-v1.1.1-opt/build-final	LLAMA_BIN_INSTALL_DIR:PATH	bin
+llama-v1.1.1-opt/build-final	LLAMA_BUILD_APP:BOOL	ON
+llama-v1.1.1-opt/build-final	LLAMA_BUILD_COMMON:BOOL	ON
+llama-v1.1.1-opt/build-final	LLAMA_BUILD_EXAMPLES:BOOL	OFF
+llama-v1.1.1-opt/build-final	LLAMA_BUILD_IS_DEV:BOOL	ON
+llama-v1.1.1-opt/build-final	LLAMA_BUILD_MTMD:BOOL	OFF
+llama-v1.1.1-opt/build-final	LLAMA_BUILD_SERVER:BOOL	ON
+llama-v1.1.1-opt/build-final	LLAMA_BUILD_TESTS:BOOL	OFF
+llama-v1.1.1-opt/build-final	LLAMA_BUILD_TOOLS:BOOL	ON
+llama-v1.1.1-opt/build-final	LLAMA_BUILD_UI:BOOL	OFF
+llama-v1.1.1-opt/build-final	LLAMA_CONNECT:BOOL	OFF
+llama-v1.1.1-opt/build-final	LLAMA_FATAL_WARNINGS:BOOL	OFF
+llama-v1.1.1-opt/build-final	LLAMA_INCLUDE_INSTALL_DIR:PATH	include
+llama-v1.1.1-opt/build-final	LLAMA_LIB_INSTALL_DIR:PATH	lib
+llama-v1.1.1-opt/build-final	LLAMA_LLGUIDANCE:BOOL	OFF
+llama-v1.1.1-opt/build-final	LLAMA_OPENSSL:BOOL	ON
+llama-v1.1.1-opt/build-final	LLAMA_SANITIZE_ADDRESS:BOOL	OFF
+llama-v1.1.1-opt/build-final	LLAMA_SANITIZE_THREAD:BOOL	OFF
+llama-v1.1.1-opt/build-final	LLAMA_SANITIZE_UNDEFINED:BOOL	OFF
+llama-v1.1.1-opt/build-final	LLAMA_SUBPROCESS:BOOL	ON
+llama-v1.1.1-opt/build-final	LLAMA_TESTS_INSTALL:BOOL	ON
+llama-v1.1.1-opt/build-final	LLAMA_TOOLS_INSTALL:BOOL	ON
+llama-v1.1.1-opt/build-final	LLAMA_UI_GZIP:BOOL	ON
+llama-v1.1.1-opt/build-final	LLAMA_UI_HF_BUCKET:STRING	ggml-org/llama-ui
+llama-v1.1.1-opt/build-final	LLAMA_UI_HUGGING_FACE:BOOL	OFF
+llama-v1.1.1-opt/build-final	LLAMA_USE_PREBUILT_UI:BOOL	ON
+llama-v1.1.1-opt/build-final	LLAMA_USE_SYSTEM_GGML:BOOL	OFF
+llama-v1.1.1-opt/build-final	LLAMA_WASM_MEM64:BOOL	ON
+Download/basalt-eval/build-sm75	BASALT_BUILD_BENCH:UNINITIALIZED	ON
+Download/basalt-eval/build-sm75	BASALT_MODELS:UNINITIALIZED	qwen4exp
+Download/basalt-eval/build-sm75	BASALT_NINJA:FILEPATH	/usr/bin/ninja
+Download/basalt-eval/build-sm75	CMAKE_BUILD_TYPE:STRING	Release
+Download/basalt-eval/build-sm75	CMAKE_CUDA_ARCHITECTURES:UNINITIALIZED	75
+Download/basalt-eval/build-sm75	CMAKE_CUDA_COMPILER:FILEPATH	/usr/local/cuda-13.0/bin/nvcc
+Download/basalt-eval/build-sm75	CMAKE_CUDA_FLAGS:STRING	
+Download/basalt-eval/build-sm75	CMAKE_CUDA_FLAGS_DEBUG:STRING	-g
+Download/basalt-eval/build-sm75	CMAKE_CUDA_FLAGS_MINSIZEREL:STRING	-O1 -DNDEBUG
+Download/basalt-eval/build-sm75	CMAKE_CUDA_FLAGS_RELEASE:STRING	-O3 -DNDEBUG
+Download/basalt-eval/build-sm75	CMAKE_CUDA_FLAGS_RELWITHDEBINFO:STRING	-O2 -g -DNDEBUG
+Download/basalt-eval/build-sm75	CMAKE_CXX_COMPILER:FILEPATH	/usr/bin/c++
+Download/basalt-eval/build-sm75	CMAKE_CXX_COMPILER_AR:FILEPATH	/usr/bin/gcc-ar-14
+Download/basalt-eval/build-sm75	CMAKE_CXX_COMPILER_RANLIB:FILEPATH	/usr/bin/gcc-ranlib-14
+Download/basalt-eval/build-sm75	CMAKE_CXX_FLAGS:STRING	
+Download/basalt-eval/build-sm75	CMAKE_CXX_FLAGS_DEBUG:STRING	-g
+Download/basalt-eval/build-sm75	CMAKE_CXX_FLAGS_MINSIZEREL:STRING	-Os -DNDEBUG
+Download/basalt-eval/build-sm75	CMAKE_CXX_FLAGS_RELEASE:STRING	-O3 -DNDEBUG
+Download/basalt-eval/build-sm75	CMAKE_CXX_FLAGS_RELWITHDEBINFO:STRING	-O2 -g -DNDEBUG
+Download/basalt-eval/build-sm75	CMAKE_C_COMPILER:FILEPATH	/usr/bin/cc
+Download/basalt-eval/build-sm75	CMAKE_C_COMPILER_AR:FILEPATH	/usr/bin/gcc-ar-14
+Download/basalt-eval/build-sm75	CMAKE_C_COMPILER_RANLIB:FILEPATH	/usr/bin/gcc-ranlib-14
+Download/basalt-eval/build-sm75	CMAKE_C_FLAGS:STRING	
+Download/basalt-eval/build-sm75	CMAKE_C_FLAGS_DEBUG:STRING	-g
+Download/basalt-eval/build-sm75	CMAKE_C_FLAGS_MINSIZEREL:STRING	-Os -DNDEBUG
+Download/basalt-eval/build-sm75	CMAKE_C_FLAGS_RELEASE:STRING	-O3 -DNDEBUG
+Download/basalt-eval/build-sm75	CMAKE_C_FLAGS_RELWITHDEBINFO:STRING	-O2 -g -DNDEBUG
+Download/basalt-eval/build-sm75	CMAKE_EXE_LINKER_FLAGS:STRING	
+Download/basalt-eval/build-sm75	CMAKE_EXE_LINKER_FLAGS_DEBUG:STRING	
+Download/basalt-eval/build-sm75	CMAKE_EXE_LINKER_FLAGS_MINSIZEREL:STRING	
+Download/basalt-eval/build-sm75	CMAKE_EXE_LINKER_FLAGS_RELEASE:STRING	
+Download/basalt-eval/build-sm75	CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO:STRING	
+Download/basalt-eval/build-sm75	CMAKE_SHARED_LINKER_FLAGS:STRING	
+Download/basalt-eval/build-sm75	CMAKE_SHARED_LINKER_FLAGS_DEBUG:STRING	
+Download/basalt-eval/build-sm75	CMAKE_SHARED_LINKER_FLAGS_MINSIZEREL:STRING	
+Download/basalt-eval/build-sm75	CMAKE_SHARED_LINKER_FLAGS_RELEASE:STRING	
+Download/basalt-eval/build-sm75	CMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO:STRING	
+Download/basalt-eval/cpu-diag	BASALT_BUILD_BENCH:BOOL	ON
+Download/basalt-eval/cpu-diag	BASALT_CUDA_RUNPATH:BOOL	ON
+Download/basalt-eval/cpu-diag	BASALT_FFMPEG_HEADERS:PATH	BASALT_FFMPEG_HEADERS-NOTFOUND
+Download/basalt-eval/cpu-diag	BASALT_MODELS:STRING	qwen4exp
+Download/basalt-eval/cpu-diag	BASALT_NINJA:FILEPATH	/usr/bin/ninja
+Download/basalt-eval/cpu-diag	BASALT_NVTX:BOOL	ON
+Download/basalt-eval/cpu-diag	BASALT_NVTX_INCLUDE_DIR:PATH	BASALT_NVTX_INCLUDE_DIR-NOTFOUND
+Download/basalt-eval/cpu-diag	BASALT_PYTHON_ENV:BOOL	OFF
+Download/basalt-eval/cpu-diag	CMAKE_BUILD_TYPE:STRING	Release
+Download/basalt-eval/cpu-diag	CMAKE_CUDA_ARCHITECTURES:UNINITIALIZED	120
+Download/basalt-eval/cpu-diag	CMAKE_CUDA_COMPILER:FILEPATH	/usr/local/cuda-13.0/bin/nvcc
+Download/basalt-eval/cpu-diag	CMAKE_CUDA_FLAGS:STRING	
+Download/basalt-eval/cpu-diag	CMAKE_CUDA_FLAGS_DEBUG:STRING	-g
+Download/basalt-eval/cpu-diag	CMAKE_CUDA_FLAGS_MINSIZEREL:STRING	-O1 -DNDEBUG
+Download/basalt-eval/cpu-diag	CMAKE_CUDA_FLAGS_RELEASE:STRING	-O3 -DNDEBUG
+Download/basalt-eval/cpu-diag	CMAKE_CUDA_FLAGS_RELWITHDEBINFO:STRING	-O2 -g -DNDEBUG
+Download/basalt-eval/cpu-diag	CMAKE_CXX_COMPILER:FILEPATH	/usr/bin/c++
+Download/basalt-eval/cpu-diag	CMAKE_CXX_COMPILER_AR:FILEPATH	/usr/bin/gcc-ar-14
+Download/basalt-eval/cpu-diag	CMAKE_CXX_COMPILER_RANLIB:FILEPATH	/usr/bin/gcc-ranlib-14
+Download/basalt-eval/cpu-diag	CMAKE_CXX_FLAGS:STRING	
+Download/basalt-eval/cpu-diag	CMAKE_CXX_FLAGS_DEBUG:STRING	-g
+Download/basalt-eval/cpu-diag	CMAKE_CXX_FLAGS_MINSIZEREL:STRING	-Os -DNDEBUG
+Download/basalt-eval/cpu-diag	CMAKE_CXX_FLAGS_RELEASE:STRING	-O3 -DNDEBUG
+Download/basalt-eval/cpu-diag	CMAKE_CXX_FLAGS_RELWITHDEBINFO:STRING	-O2 -g -DNDEBUG
+Download/basalt-eval/cpu-diag	CMAKE_C_COMPILER:FILEPATH	/usr/bin/cc
+Download/basalt-eval/cpu-diag	CMAKE_C_COMPILER_AR:FILEPATH	/usr/bin/gcc-ar-14
+Download/basalt-eval/cpu-diag	CMAKE_C_COMPILER_RANLIB:FILEPATH	/usr/bin/gcc-ranlib-14
+Download/basalt-eval/cpu-diag	CMAKE_C_FLAGS:STRING	
+Download/basalt-eval/cpu-diag	CMAKE_C_FLAGS_DEBUG:STRING	-g
+Download/basalt-eval/cpu-diag	CMAKE_C_FLAGS_MINSIZEREL:STRING	-Os -DNDEBUG
+Download/basalt-eval/cpu-diag	CMAKE_C_FLAGS_RELEASE:STRING	-O3 -DNDEBUG
+Download/basalt-eval/cpu-diag	CMAKE_C_FLAGS_RELWITHDEBINFO:STRING	-O2 -g -DNDEBUG
+Download/basalt-eval/cpu-diag	CMAKE_EXE_LINKER_FLAGS:STRING	
+Download/basalt-eval/cpu-diag	CMAKE_EXE_LINKER_FLAGS_DEBUG:STRING	
+Download/basalt-eval/cpu-diag	CMAKE_EXE_LINKER_FLAGS_MINSIZEREL:STRING	
+Download/basalt-eval/cpu-diag	CMAKE_EXE_LINKER_FLAGS_RELEASE:STRING	
+Download/basalt-eval/cpu-diag	CMAKE_EXE_LINKER_FLAGS_RELWITHDEBINFO:STRING	
+Download/basalt-eval/cpu-diag	CMAKE_SHARED_LINKER_FLAGS:STRING	
+Download/basalt-eval/cpu-diag	CMAKE_SHARED_LINKER_FLAGS_DEBUG:STRING	
+Download/basalt-eval/cpu-diag	CMAKE_SHARED_LINKER_FLAGS_MINSIZEREL:STRING	
+Download/basalt-eval/cpu-diag	CMAKE_SHARED_LINKER_FLAGS_RELEASE:STRING	
+Download/basalt-eval/cpu-diag	CMAKE_SHARED_LINKER_FLAGS_RELWITHDEBINFO:STRING	

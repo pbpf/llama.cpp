@@ -1,0 +1,115 @@
+{
+  "binary": "/home/benchmark/.local/opt/llama.cpp/7de1119-tg-k-scales/bin/llama-server",
+  "router_pid": 256010,
+  "worker_pid": 256161,
+  "tuning_environment": {
+    "GGML_CUDA_TU116_Q8_ROWS": "8",
+    "LLAMA_MOE_CACHE_SKIP_GPU_MISSES": "1",
+    "LLAMA_MOE_CACHE_COMPACT_CPU_IDS": "1",
+    "GGML_CPU_FUSE_SINGLE_TOKEN_EXPERTS": "1",
+    "GGML_CPU_SINGLE_TOKEN_EXPERT_THREADS": "8",
+    "GGML_CPU_EXPERT_PREFETCH_ROWS": "8",
+    "LLAMA_MOE_CACHE_OVERLAP_SHARED": "1",
+    "GGML_CUDA_REGISTER_HOST": "1"
+  },
+  "health": "ok",
+  "web_ui": "ok",
+  "checks": [
+    {
+      "case": "copy",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 440,
+        "prompt_ms": 1824.116,
+        "prompt_per_token_ms": 4.145718181818181,
+        "prompt_per_second": 241.2127298921779,
+        "predicted_n": 192,
+        "predicted_ms": 5876.639,
+        "predicted_per_token_ms": 30.76774345549738,
+        "predicted_per_second": 32.50157105107188
+      },
+      "output_sha256": "9ccb1c7a6ae79ac7d264ed18d0cb854b05a5bd42cd53ca31a0bb91c052d4fb2d"
+    },
+    {
+      "case": "original",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 69,
+        "prompt_ms": 1172.898,
+        "prompt_per_token_ms": 16.99852173913043,
+        "prompt_per_second": 58.82864494610785,
+        "predicted_n": 192,
+        "predicted_ms": 5682.14,
+        "predicted_per_token_ms": 29.749424083769636,
+        "predicted_per_second": 33.61409609759703
+      },
+      "output_sha256": "9682a6d3d504cd91cee6fcbdd1174ee9aec58dd1aabf973d97fb2b026984e93f"
+    },
+    {
+      "case": "sampling",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 69,
+        "prompt_ms": 1082.825,
+        "prompt_per_token_ms": 15.693115942028987,
+        "prompt_per_second": 63.72220811303765,
+        "predicted_n": 192,
+        "predicted_ms": 5497.314,
+        "predicted_per_token_ms": 28.781748691099477,
+        "predicted_per_second": 34.74424055093087
+      },
+      "output_sha256": "b06b5af2a2f15f3c42cfc909100a8bb4c873972ee8edc79ca7148b94309bc42f"
+    },
+    {
+      "case": "long16384",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 16384,
+        "prompt_ms": 61089.652,
+        "prompt_per_token_ms": 3.728616455078125,
+        "prompt_per_second": 268.1959949616344,
+        "predicted_n": 192,
+        "predicted_ms": 6253.935,
+        "predicted_per_token_ms": 32.743115183246076,
+        "predicted_per_second": 30.540771530244555
+      },
+      "output_sha256": "9d8beb31ddecba7a9ccb1100ab1f5fcfff7d57f8648d4f13102fd2e472c259f6"
+    }
+  ],
+  "router_libraries": [
+    "/home/benchmark/.local/opt/llama.cpp/7de1119-tg-k-scales/lib/libggml-base.so.1.2.0",
+    "/home/benchmark/.local/opt/llama.cpp/7de1119-tg-k-scales/lib/libggml-blas.so.1.2.0",
+    "/home/benchmark/.local/opt/llama.cpp/7de1119-tg-k-scales/lib/libggml-cpu.so.1.2.0",
+    "/home/benchmark/.local/opt/llama.cpp/7de1119-tg-k-scales/lib/libggml-cuda.so.1.2.0",
+    "/home/benchmark/.local/opt/llama.cpp/7de1119-tg-k-scales/lib/libggml.so.1.2.0",
+    "/home/benchmark/.local/opt/llama.cpp/7de1119-tg-k-scales/lib/libllama-common.so.1.1.1",
+    "/home/benchmark/.local/opt/llama.cpp/7de1119-tg-k-scales/lib/libllama-server-impl.so",
+    "/home/benchmark/.local/opt/llama.cpp/7de1119-tg-k-scales/lib/libllama.so.1.1.1",
+    "/home/benchmark/.local/opt/llama.cpp/7de1119-tg-k-scales/lib/libmtmd.so.1.1.1",
+    "/usr/lib/x86_64-linux-gnu/libcuda.so.590.48.01",
+    "/usr/local/cuda-13.0/targets/x86_64-linux/lib/libcublas.so.13.1.1.3",
+    "/usr/local/cuda-13.0/targets/x86_64-linux/lib/libcublasLt.so.13.1.1.3",
+    "/usr/local/cuda-13.0/targets/x86_64-linux/lib/libcudart.so.13.0.96"
+  ],
+  "worker_libraries": [
+    "/home/benchmark/.local/opt/llama.cpp/7de1119-tg-k-scales/lib/libggml-base.so.1.2.0",
+    "/home/benchmark/.local/opt/llama.cpp/7de1119-tg-k-scales/lib/libggml-blas.so.1.2.0",
+    "/home/benchmark/.local/opt/llama.cpp/7de1119-tg-k-scales/lib/libggml-cpu.so.1.2.0",
+    "/home/benchmark/.local/opt/llama.cpp/7de1119-tg-k-scales/lib/libggml-cuda.so.1.2.0",
+    "/home/benchmark/.local/opt/llama.cpp/7de1119-tg-k-scales/lib/libggml.so.1.2.0",
+    "/home/benchmark/.local/opt/llama.cpp/7de1119-tg-k-scales/lib/libllama-common.so.1.1.1",
+    "/home/benchmark/.local/opt/llama.cpp/7de1119-tg-k-scales/lib/libllama-server-impl.so",
+    "/home/benchmark/.local/opt/llama.cpp/7de1119-tg-k-scales/lib/libllama.so.1.1.1",
+    "/home/benchmark/.local/opt/llama.cpp/7de1119-tg-k-scales/lib/libmtmd.so.1.1.1",
+    "/usr/lib/x86_64-linux-gnu/libcuda.so.590.48.01",
+    "/usr/local/cuda-13.0/targets/x86_64-linux/lib/libcublas.so.13.1.1.3",
+    "/usr/local/cuda-13.0/targets/x86_64-linux/lib/libcublasLt.so.13.1.1.3",
+    "/usr/local/cuda-13.0/targets/x86_64-linux/lib/libcudart.so.13.0.96"
+  ],
+  "final_model_status": {
+    "Gemma4-E4B-qat-image": "unloaded",
+    "Gemma4-E4B-uncensored": "unloaded",
+    "Qwen3.5-0.8B-image": "unloaded",
+    "Qwen4-35B-A3B-text-think": "unloaded"
+  }
+}

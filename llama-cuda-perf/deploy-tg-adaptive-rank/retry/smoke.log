@@ -1,0 +1,52 @@
+Worker, models, CUDA, active policy and preset verified 278905
+copy TG 26.64 matches rank output True
+Traceback (most recent call last):
+  File "/home/benchmark/Download/llama-cuda-perf/deploy-tg-adaptive-rank/verify.py", line 74, in <module>
+    r=request(path,payload,timeout=90)
+  File "/home/benchmark/Download/llama-cuda-perf/deploy-tg-adaptive-rank/verify.py", line 16, in request
+    return bench.request(8081,path,body,timeout=timeout)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/benchmark/Download/llama-cuda-perf/tg-rank-new/benchmark.py", line 42, in request
+    with OPENER.open(query, timeout=timeout) as response:
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/urllib/request.py", line 495, in open
+    response = meth(req, response)
+  File "/usr/lib/python3.13/urllib/request.py", line 604, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/lib/python3.13/urllib/request.py", line 533, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.13/urllib/request.py", line 613, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 500: Internal Server Error
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/benchmark/Download/llama-cuda-perf/deploy-tg-adaptive-rank/verify.py", line 82, in <module>
+    try:unload_if_idle()
+        ~~~~~~~~~~~~~~^^
+  File "/home/benchmark/Download/llama-cuda-perf/deploy-tg-adaptive-rank/verify.py", line 39, in unload_if_idle
+    slots=request('slots?'+urlencode({'model':alias}))
+  File "/home/benchmark/Download/llama-cuda-perf/deploy-tg-adaptive-rank/verify.py", line 16, in request
+    return bench.request(8081,path,body,timeout=timeout)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/benchmark/Download/llama-cuda-perf/tg-rank-new/benchmark.py", line 42, in request
+    with OPENER.open(query, timeout=timeout) as response:
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/urllib/request.py", line 495, in open
+    response = meth(req, response)
+  File "/usr/lib/python3.13/urllib/request.py", line 604, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/lib/python3.13/urllib/request.py", line 533, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.13/urllib/request.py", line 613, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 500: Internal Server Error

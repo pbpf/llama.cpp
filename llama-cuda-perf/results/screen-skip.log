@@ -1,0 +1,9 @@
+screen-skip ready in 2.7s, GPU 5743 MiB
+screen-skip copy #1: pp440 194.84 t/s, tg192 28.40 t/s, 9.00s, draft 0/0, GPU 5849 MiB
+screen-skip sampling #1: pp69 60.56 t/s, tg192 28.56 t/s, 7.85s, draft 0/0, GPU 5873 MiB
+screen-skip-admission4 ready in 2.8s, GPU 5743 MiB
+screen-skip-admission4 copy #1: pp440 197.28 t/s, tg192 29.20 t/s, 8.79s, draft 0/0, GPU 5849 MiB
+screen-skip-admission4 sampling #1: pp69 59.96 t/s, tg192 26.22 t/s, 8.46s, draft 0/0, GPU 5873 MiB
+screen-skip-warp8 ready in 2.8s, GPU 5743 MiB
+screen-skip-warp8 copy #1: pp440 195.15 t/s, tg192 27.89 t/s, 9.12s, draft 0/0, GPU 5849 MiB
+screen-skip-warp8 sampling #1: pp69 60.68 t/s, tg192 28.97 t/s, 7.75s, draft 0/0, GPU 5873 MiB

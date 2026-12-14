@@ -1,0 +1,5 @@
+stream3 ready in 3.9s, GPU 5721 MiB
+stream3 copy #1: pp440 238.72 t/s, tg192 32.00 t/s, 7.83s, draft 0/0, GPU 5819 MiB
+stream3 original #1: pp69 55.14 t/s, tg192 34.04 t/s, 6.88s, draft 0/0, GPU 5843 MiB
+stream3 sampling #1: pp69 60.62 t/s, tg192 33.36 t/s, 6.89s, draft 0/0, GPU 5843 MiB
+stream3 long16384 #1: pp16384 267.43 t/s, tg192 28.61 t/s, 67.97s, draft 0/0, GPU 5843 MiB

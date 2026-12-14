@@ -1,0 +1,24 @@
+core-A3 2026-12-14T08:11:02+08:00
+core-A3 ready in 4.3s, GPU 5781 MiB
+core-A3 copy #1: pp440 244.41 t/s, tg192 32.66 t/s, 7.66s, draft 0/0, GPU 5887 MiB
+core-A3 original #1: pp69 69.45 t/s, tg192 32.77 t/s, 6.84s, draft 0/0, GPU 5909 MiB
+core-A3 sampling #1: pp69 68.28 t/s, tg192 34.69 t/s, 6.54s, draft 0/0, GPU 5909 MiB
+core-A3 long16384 #1: pp16384 267.21 t/s, tg192 31.16 t/s, 67.47s, draft 0/0, GPU 5909 MiB
+core-B3 2026-12-14T08:12:37+08:00
+core-B3 ready in 4.3s, GPU 5781 MiB
+core-B3 copy #1: pp440 243.43 t/s, tg192 34.21 t/s, 7.41s, draft 0/0, GPU 5887 MiB
+core-B3 original #1: pp69 65.18 t/s, tg192 35.04 t/s, 6.53s, draft 0/0, GPU 5909 MiB
+core-B3 sampling #1: pp69 71.04 t/s, tg192 34.98 t/s, 6.45s, draft 0/0, GPU 5909 MiB
+core-B3 long16384 #1: pp16384 267.20 t/s, tg192 31.42 t/s, 67.42s, draft 0/0, GPU 5909 MiB
+core-B4 2026-12-14T08:14:11+08:00
+core-B4 ready in 4.3s, GPU 5781 MiB
+core-B4 copy #1: pp440 243.30 t/s, tg192 33.50 t/s, 7.53s, draft 0/0, GPU 5887 MiB
+core-B4 original #1: pp69 71.03 t/s, tg192 35.54 t/s, 6.36s, draft 0/0, GPU 5909 MiB
+core-B4 sampling #1: pp69 73.35 t/s, tg192 35.52 t/s, 6.34s, draft 0/0, GPU 5909 MiB
+core-B4 long16384 #1: pp16384 267.43 t/s, tg192 30.86 t/s, 67.48s, draft 0/0, GPU 5909 MiB
+core-A4 2026-12-14T08:15:44+08:00
+core-A4 ready in 4.3s, GPU 5781 MiB
+core-A4 copy #1: pp440 242.64 t/s, tg192 33.51 t/s, 7.53s, draft 0/0, GPU 5887 MiB
+core-A4 original #1: pp69 72.19 t/s, tg192 34.48 t/s, 6.51s, draft 0/0, GPU 5909 MiB
+core-A4 sampling #1: pp69 72.99 t/s, tg192 35.44 t/s, 6.35s, draft 0/0, GPU 5909 MiB
+core-A4 long16384 #1: pp16384 266.36 t/s, tg192 29.77 t/s, 67.95s, draft 0/0, GPU 5909 MiB

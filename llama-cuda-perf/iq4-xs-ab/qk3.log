@@ -1,0 +1,5 @@
+qk3 ready in 4.6s, GPU 5721 MiB
+qk3 copy #1: pp440 224.30 t/s, tg192 32.30 t/s, 7.90s, draft 0/0, GPU 5819 MiB
+qk3 original #1: pp69 63.22 t/s, tg192 19.46 t/s, 10.94s, draft 0/0, GPU 5843 MiB
+qk3 sampling #1: pp69 50.11 t/s, tg192 29.06 t/s, 7.98s, draft 0/0, GPU 5843 MiB
+qk3 long16384 #1: pp16384 263.74 t/s, tg192 26.02 t/s, 69.50s, draft 0/0, GPU 5843 MiB

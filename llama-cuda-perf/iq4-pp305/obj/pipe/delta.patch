@@ -1,0 +1,73 @@
+--- a/src/llama-moe-cache.cpp
++++ b/src/llama-moe-cache.cpp
+@@ -1059,6 +1059,7 @@
+ 
+     struct layer {
+         int32_t ig = -1;                    // -1 if the layer is not cached
++        std::vector<bool> latest_gate;       // prefetch placement hint only
+         ggml_tensor * slot_map = nullptr;   // I32 [1, n_expert] in host memory
+         ggml_tensor * slot_map_cpu = nullptr; // looked up in place of slot_map by the graphs with a CPU part, if cpu_share > 0, its data is not used
+         ggml_tensor * slot_map_cpu_skip = nullptr;
+@@ -2349,12 +2350,29 @@
+     if (it == p.bindings.end()) {
+         return;
+     }
+-    const auto & weights = p.layers[it->second.il].experts;
+-    const size_t next = it->second.ip + 1;
+-    if (next >= weights.size()) {
+-        return;
+-    }
+-    const ggml_tensor * src = weights[next];
++    int32_t il = it->second.il;
++    auto & layer = p.layers[il];
++    const std::vector<bool> * hint = &used;
++    if (it->second.ip == 0) {
++        layer.latest_gate = used;
++    }
++    size_t next = it->second.ip + 1;
++    if (next >= layer.experts.size()) {
++        // Overlap the next gate upload with down and attention. The route from
++        // the last prompt batch only chooses a window. The actual IDs are
++        // still read and checked before using the prefetched weight.
++        if (layer.experts.size() != 3 || (size_t) il + 1 >= p.layers.size()) {
++            return;
++        }
++        ++il;
++        const auto & following = p.layers[il];
++        if (following.ig != layer.ig || following.experts.size() != 3 || following.latest_gate.size() != 256) {
++            return;
++        }
++        next = 0;
++        hint = &following.latest_gate;
++    }
++    const ggml_tensor * src = p.layers[il].experts[next];
+     if (!p.pins.has(src) || !ggml_is_contiguous(src) || src->ne[2] != 256 || src->ne[3] != 1 || !src->nb[2]) {
+         return;
+     }
+@@ -2376,21 +2394,20 @@
+     // placement is predictive. Copy every weight in the chosen range, so a
+     // change of routing between projections cannot leave an expert stale.
+     p.stage_first = 0;
+-    if (used.size() == (size_t) src->ne[2]) {
+-        const auto & layer = p.layers[it->second.il];
++    if (hint->size() == (size_t) src->ne[2]) {
+         const auto & group = p.groups[layer.ig];
+-        const int32_t * slots = group.dev.dev_newer ? nullptr : group.lru.slot_map[it->second.il];
++        const int32_t * slots = group.dev.dev_newer ? nullptr : group.lru.slot_map[il];
+         auto host = [&](size_t e) {
+-            return used[e] && (!slots || slots[e] >= group.n_slots) ? 1 : 0;
++            return (*hint)[e] && (!slots || slots[e] >= group.n_slots) ? 1 : 0;
+         };
+         int score = 0, best = -1;
+-        for (size_t i = 0; i < used.size(); ++i) {
++        for (size_t i = 0; i < hint->size(); ++i) {
+             score += host(i);
+             if (i >= n) {
+                 score -= host(i - n);
+             }
+             // The normal path will re-copy a trailing expert to provide MMQ padding.
+-            const int useful = score - (i + 1 < used.size() && !used[i + 1] ? host(i) : 0);
++            const int useful = score - (i + 1 < hint->size() && !(*hint)[i + 1] ? host(i) : 0);
+             if (i + 1 >= n && useful > best) {
+                 p.stage_first = i + 1 - n;
+                 best = useful;

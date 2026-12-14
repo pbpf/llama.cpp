@@ -1,0 +1,5 @@
+core-B3 ready in 4.3s, GPU 5781 MiB
+core-B3 copy #1: pp440 243.43 t/s, tg192 34.21 t/s, 7.41s, draft 0/0, GPU 5887 MiB
+core-B3 original #1: pp69 65.18 t/s, tg192 35.04 t/s, 6.53s, draft 0/0, GPU 5909 MiB
+core-B3 sampling #1: pp69 71.04 t/s, tg192 34.98 t/s, 6.45s, draft 0/0, GPU 5909 MiB
+core-B3 long16384 #1: pp16384 267.20 t/s, tg192 31.42 t/s, 67.42s, draft 0/0, GPU 5909 MiB

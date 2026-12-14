@@ -1,0 +1,9 @@
+copy (440 prompt tokens), 2 pairs, 2 identical output hashes
+  prompt_per_second: 196.47 -> 193.89 (-1.32%), paired -1.1% -1.6%
+  predicted_per_second: 28.11 -> 27.20 (-3.27%), paired -5.3% -1.1%
+original (69 prompt tokens), 2 pairs, 2 identical output hashes
+  prompt_per_second: 59.31 -> 58.50 (-1.37%), paired -2.0% -0.7%
+  predicted_per_second: 28.50 -> 28.27 (-0.80%), paired -0.9% -0.7%
+sampling (69 prompt tokens), 2 pairs, 2 identical output hashes
+  prompt_per_second: 57.80 -> 60.16 (+4.09%), paired +7.1% +1.1%
+  predicted_per_second: 31.34 -> 29.31 (-6.48%), paired -9.8% -3.0%

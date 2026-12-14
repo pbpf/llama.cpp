@@ -1,0 +1,5 @@
+confirm-896-32-a ready in 4.2s, GPU 5292 MiB
+confirm-896-32-a copy #1: pp440 260.74 t/s, tg192 37.86 t/s, 6.75s, draft 0/0, GPU 5390 MiB
+confirm-896-32-a original #1: pp69 74.71 t/s, tg192 36.36 t/s, 6.20s, draft 0/0, GPU 5416 MiB
+confirm-896-32-a sampling #1: pp69 61.72 t/s, tg192 37.46 t/s, 6.25s, draft 0/0, GPU 5416 MiB
+confirm-896-32-a long16384 #1: pp16384 286.06 t/s, tg192 33.52 t/s, 63.00s, draft 0/0, GPU 5416 MiB

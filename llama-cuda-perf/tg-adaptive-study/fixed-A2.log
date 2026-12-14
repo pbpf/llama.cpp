@@ -1,0 +1,5 @@
+fixed-A2 ready in 3.7s, GPU 5781 MiB
+fixed-A2 copy #1: pp440 240.43 t/s, tg192 31.92 t/s, 7.83s, draft 0/0, GPU 5887 MiB
+fixed-A2 original #1: pp69 71.85 t/s, tg192 32.69 t/s, 6.83s, draft 0/0, GPU 5909 MiB
+fixed-A2 sampling #1: pp69 68.88 t/s, tg192 29.84 t/s, 7.42s, draft 0/0, GPU 5909 MiB
+fixed-A2 long16384 #1: pp16384 264.39 t/s, tg192 28.72 t/s, 68.64s, draft 0/0, GPU 5909 MiB

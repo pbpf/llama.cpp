@@ -1,0 +1,2 @@
+SM 75 entries 48 trap-only 47 return-only 1 MMA ops 0
+SM 120 entries 48 trap-only 0 return-only 0 MMA ops 776

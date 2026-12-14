@@ -1,0 +1,5 @@
+fixedsix1-1280-32-qsa4fused ready in 4.2s, GPU 5668 MiB
+fixedsix1-1280-32-qsa4fused copy #1: pp440 275.48 t/s, tg192 38.65 t/s, 6.56s, draft 0/0, GPU 5766 MiB
+fixedsix1-1280-32-qsa4fused original #1: pp69 75.70 t/s, tg192 37.47 t/s, 6.03s, draft 0/0, GPU 5792 MiB
+fixedsix1-1280-32-qsa4fused sampling #1: pp69 74.28 t/s, tg192 37.74 t/s, 6.01s, draft 0/0, GPU 5818 MiB
+fixedsix1-1280-32-qsa4fused long16384 #1: pp16384 304.02 t/s, tg192 34.72 t/s, 59.42s, draft 0/0, GPU 5818 MiB

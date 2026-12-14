@@ -1,0 +1,30 @@
+WARNING: packs converted yourself are significantly slower than the official .basalt files. Download them from https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt
+reading the source GGUFs ...
+note: blocks blk.40 are the GGUF's next-n draft layer (30 tensors): left out; the pack has 40 layers and takes its drafter from --sections-from, if given
+planning sections:
+  tokenizer/chat_template.jinja                    0.000 GiB       569 MB/s
+  tokenizer/merges.txt                             0.003 GiB    311931 MB/s
+  tokenizer/token_type.json                        0.001 GiB    114609 MB/s
+  tokenizer/tokenizer.json                         0.000 GiB       103 MB/s
+  tokenizer/vocab.json                             0.005 GiB   1147401 MB/s
+  dense                                            0.754 GiB        80 MB/s
+  dense.index                                      0.000 GiB     11851 MB/s
+  experts                                         18.766 GiB 6716478805 MB/s
+  experts.layout                                   0.000 GiB       268 MB/s
+  gguf                                            13.440 GiB  39754546 MB/s
+  hc8                                              0.339 GiB    287586 MB/s
+  meta                                             0.008 GiB    538013 MB/s
+dry run: section                                offset            bytes
+         tokenizer/chat_template.jinja          2097152            11373
+         tokenizer/merges.txt                  4194304          3353258
+         tokenizer/token_type.json             8388608           744960
+         tokenizer/tokenizer.json             10485760              489
+         tokenizer/vocab.json                 12582912          5737005
+         dense                                18874368        809652736
+         dense.index                         830472192            77029
+         experts                             832569344      20149436416
+         experts.layout                    20982005760             1205
+         gguf                              20984102912      14430900224
+         hc8                               35416702976        363796480
+         meta                              35781607424          8204703
+dry run: 12 sections, 35789812127 bytes (33.332 GiB) -> Qwen4.basalt

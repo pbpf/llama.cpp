@@ -1,0 +1,86 @@
+[
+  {
+    "mode": "seed73",
+    "case": "matrix-index",
+    "category": "技术",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "MATLAB 中 A = [1 2 3; 4 5 6]; B = A([1 4 5]); 请给出 B 的元素顺序，并用一句话说明原因。"
+        }
+      ],
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 73,
+      "cache_prompt": false
+    },
+    "reference": "B=[1 5 3]，列主序线性索引。"
+  },
+  {
+    "mode": "seed191",
+    "case": "matrix-index",
+    "category": "技术",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "MATLAB 中 A = [1 2 3; 4 5 6]; B = A([1 4 5]); 请给出 B 的元素顺序，并用一句话说明原因。"
+        }
+      ],
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 191,
+      "cache_prompt": false
+    },
+    "reference": "B=[1 5 3]，列主序线性索引。"
+  },
+  {
+    "mode": "seed73",
+    "case": "synthesis",
+    "category": "写作",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "把这段含糊的话改成适合工程交接的三条清单，保留限制和风险。资料：当前脚本校验输入文件行数，但不验证单位。模拟输出已用两组工况对过，极端工况尚未比较。下个版本要加单位检查和极端工况对照，两项完成前产物只供内部试用。不要补充承诺或时间。"
+        }
+      ],
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 73,
+      "cache_prompt": false
+    },
+    "reference": "三条，输入校验与单位缺口、两工况和极端未验证、两项任务完成前内部试用。"
+  },
+  {
+    "mode": "seed191",
+    "case": "synthesis",
+    "category": "写作",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "把这段含糊的话改成适合工程交接的三条清单，保留限制和风险。资料：当前脚本校验输入文件行数，但不验证单位。模拟输出已用两组工况对过，极端工况尚未比较。下个版本要加单位检查和极端工况对照，两项完成前产物只供内部试用。不要补充承诺或时间。"
+        }
+      ],
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 191,
+      "cache_prompt": false
+    },
+    "reference": "三条，输入校验与单位缺口、两工况和极端未验证、两项任务完成前内部试用。"
+  }
+]

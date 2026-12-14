@@ -1,0 +1,5 @@
+six1-1280-32-sparse ready in 4.3s, GPU 5676 MiB
+six1-1280-32-sparse copy #1: pp440 255.67 t/s, tg192 35.76 t/s, 7.08s, draft 0/0, GPU 5774 MiB
+six1-1280-32-sparse original #1: pp69 72.04 t/s, tg192 35.15 t/s, 6.41s, draft 0/0, GPU 5800 MiB
+six1-1280-32-sparse sampling #1: pp69 73.39 t/s, tg192 35.64 t/s, 6.32s, draft 0/0, GPU 5800 MiB
+six1-1280-32-sparse long16384 #1: pp16384 300.53 t/s, tg192 37.70 t/s, 59.61s, draft 0/0, GPU 5800 MiB

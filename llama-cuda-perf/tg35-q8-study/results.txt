@@ -1,0 +1,29 @@
+Kernel medians in us. All three kernel variants matched the baseline on nine actual GGUF matrices.
+2048 x 248320: baseline 1948.21 us (+0.0%), pair4 1946.39 us (-0.1%), pair8 1948.34 us (+0.0%), aligned 2070.74 us (+6.3%)
+2048 x 12288: baseline 99.45 us (+0.0%), pair4 100.31 us (+0.9%), pair8 100.65 us (+1.2%), aligned 106.56 us (+7.2%)
+2048 x 8192: baseline 67.22 us (+0.0%), pair4 68.63 us (+2.1%), pair8 68.89 us (+2.5%), aligned 72.28 us (+7.5%)
+4096 x 2048: baseline 35.14 us (+0.0%), pair4 37.73 us (+7.4%), pair8 37.91 us (+7.9%), aligned 37.80 us (+7.6%)
+8192 x 260: baseline 11.33 us (+0.0%), pair4 18.77 us (+65.7%), pair8 18.83 us (+66.2%), aligned 13.08 us (+15.4%)
+8192 x 256: baseline 11.31 us (+0.0%), pair4 18.73 us (+65.6%), pair8 18.79 us (+66.1%), aligned 13.01 us (+15.0%)
+256 x 8192: baseline 12.40 us (+0.0%), pair4 11.23 us (-9.4%), pair8 11.78 us (-5.0%), aligned 13.24 us (+6.8%)
+512 x 2048: baseline 5.85 us (+0.0%), pair4 5.45 us (-6.8%), pair8 5.49 us (-6.1%), aligned 5.82 us (-0.5%)
+2048 x 512: baseline 5.51 us (+0.0%), pair4 5.07 us (-8.0%), pair8 5.33 us (-3.3%), aligned 5.77 us (+4.8%)
+
+copy
+A1 TG 31.53, PP 226.71, same output hash True
+P4 TG 30.05, PP 238.06, same output hash True
+P8 TG 28.61, PP 231.17, same output hash True
+AL TG 30.09, PP 221.90, same output hash True
+A2 TG 31.41, PP 223.57, same output hash True
+original
+A1 TG 33.32, PP 64.09, same output hash True
+P4 TG 31.03, PP 60.74, same output hash True
+P8 TG 24.86, PP 62.16, same output hash True
+AL TG 31.23, PP 59.85, same output hash True
+A2 TG 31.83, PP 63.52, same output hash True
+sampling
+A1 TG 25.91, PP 67.47, same output hash True
+P4 TG 33.46, PP 63.80, same output hash True
+P8 TG 32.65, PP 64.64, same output hash True
+AL TG 33.03, PP 61.90, same output hash True
+A2 TG 32.45, PP 62.60, same output hash True

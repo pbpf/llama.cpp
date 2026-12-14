@@ -1,0 +1,225 @@
+Router initially {}
+2026-12-14T13:25:48 trace-896-32-base
+trace-896-32-base ready in 4.3s, GPU 5292 MiB
+trace-896-32-base copy #1: pp440 253.64 t/s, tg192 35.72 t/s, 7.10s, draft 0/0, GPU 5390 MiB
+trace-896-32-base original #1: pp69 75.63 t/s, tg192 35.54 t/s, 6.32s, draft 0/0, GPU 5416 MiB
+trace-896-32-base sampling #1: pp69 65.05 t/s, tg192 36.39 t/s, 6.34s, draft 0/0, GPU 5416 MiB
+trace-896-32-base long16384 #1: pp16384 286.24 t/s, tg192 34.25 t/s, 62.85s, draft 0/0, GPU 5416 MiB
+2026-12-14T13:27:17 trace-1280-32-base
+trace-1280-32-base ready in 4.2s, GPU 5676 MiB
+trace-1280-32-base copy #1: pp440 253.02 t/s, tg192 39.29 t/s, 6.63s, draft 0/0, GPU 5774 MiB
+trace-1280-32-base original #1: pp69 74.90 t/s, tg192 39.33 t/s, 5.81s, draft 0/0, GPU 5800 MiB
+trace-1280-32-base sampling #1: pp69 69.48 t/s, tg192 39.89 t/s, 5.81s, draft 0/0, GPU 5826 MiB
+trace-1280-32-base long16384 #1: pp16384 288.47 t/s, tg192 34.25 t/s, 62.41s, draft 0/0, GPU 5826 MiB
+Router end {} {'status': 'ok'}
+Deployment, model files and service PID unchanged
+Router initially {}
+2026-12-14T13:30:14 pre-1280-16-blend
+pre-1280-16-blend ready in 4.2s, GPU 5660 MiB
+pre-1280-16-blend copy #1: pp440 266.67 t/s, tg192 38.07 t/s, 6.68s, draft 0/0, GPU 5758 MiB
+pre-1280-16-blend original #1: pp69 81.01 t/s, tg192 39.54 t/s, 5.70s, draft 0/0, GPU 5784 MiB
+pre-1280-16-blend sampling #1: pp69 73.42 t/s, tg192 36.13 t/s, 6.25s, draft 0/0, GPU 5810 MiB
+pre-1280-16-blend long16384 #1: pp16384 281.55 t/s, tg192 34.74 t/s, 63.71s, draft 0/0, GPU 5810 MiB
+2026-12-14T13:31:43 pre-1280-24-blend
+pre-1280-24-blend ready in 4.1s, GPU 5668 MiB
+pre-1280-24-blend copy #1: pp440 278.45 t/s, tg192 39.70 t/s, 6.41s, draft 0/0, GPU 5766 MiB
+pre-1280-24-blend original #1: pp69 80.90 t/s, tg192 39.25 t/s, 5.74s, draft 0/0, GPU 5792 MiB
+pre-1280-24-blend sampling #1: pp69 79.03 t/s, tg192 36.17 t/s, 6.17s, draft 0/0, GPU 5818 MiB
+pre-1280-24-blend long16384 #1: pp16384 284.81 t/s, tg192 34.93 t/s, 63.02s, draft 0/0, GPU 5818 MiB
+2026-12-14T13:33:10 pre-1280-32-blend
+pre-1280-32-blend ready in 4.1s, GPU 5676 MiB
+pre-1280-32-blend copy #1: pp440 268.92 t/s, tg192 40.44 t/s, 6.38s, draft 0/0, GPU 5774 MiB
+pre-1280-32-blend original #1: pp69 73.13 t/s, tg192 39.42 t/s, 5.81s, draft 0/0, GPU 5800 MiB
+pre-1280-32-blend sampling #1: pp69 62.32 t/s, tg192 37.26 t/s, 6.25s, draft 0/0, GPU 5826 MiB
+pre-1280-32-blend long16384 #1: pp16384 287.24 t/s, tg192 35.78 t/s, 62.40s, draft 0/0, GPU 5826 MiB
+Router end {} {'status': 'ok'}
+Deployment, model files and service PID unchanged
+Router initially {}
+2026-12-14T13:35:37 screen-1280-32-push
+screen-1280-32-push ready in 4.3s, GPU 5676 MiB
+screen-1280-32-push copy #1: pp440 271.69 t/s, tg192 38.36 t/s, 6.62s, draft 0/0, GPU 5774 MiB
+screen-1280-32-push original #1: pp69 78.75 t/s, tg192 37.02 t/s, 6.06s, draft 0/0, GPU 5800 MiB
+screen-1280-32-push sampling #1: pp69 57.20 t/s, tg192 36.19 t/s, 6.51s, draft 0/0, GPU 5800 MiB
+screen-1280-32-push long16384 #1: pp16384 282.50 t/s, tg192 32.88 t/s, 63.83s, draft 0/0, GPU 5800 MiB
+2026-12-14T13:37:06 screen-1280-32-lean
+screen-1280-32-lean ready in 4.3s, GPU 5676 MiB
+screen-1280-32-lean copy #1: pp440 273.43 t/s, tg192 38.28 t/s, 6.62s, draft 0/0, GPU 5774 MiB
+screen-1280-32-lean original #1: pp69 67.07 t/s, tg192 35.55 t/s, 6.42s, draft 0/0, GPU 5800 MiB
+screen-1280-32-lean sampling #1: pp69 75.36 t/s, tg192 39.34 t/s, 5.79s, draft 0/0, GPU 5800 MiB
+screen-1280-32-lean long16384 #1: pp16384 288.24 t/s, tg192 30.00 t/s, 63.23s, draft 0/0, GPU 5800 MiB
+2026-12-14T13:38:34 screen-1280-32-even
+screen-1280-32-even ready in 4.1s, GPU 5676 MiB
+screen-1280-32-even copy #1: pp440 278.84 t/s, tg192 39.75 t/s, 6.40s, draft 0/0, GPU 5774 MiB
+screen-1280-32-even original #1: pp69 79.66 t/s, tg192 38.47 t/s, 5.85s, draft 0/0, GPU 5800 MiB
+screen-1280-32-even sampling #1: pp69 70.09 t/s, tg192 37.95 t/s, 6.04s, draft 0/0, GPU 5826 MiB
+screen-1280-32-even long16384 #1: pp16384 289.07 t/s, tg192 34.46 t/s, 62.24s, draft 0/0, GPU 5826 MiB
+2026-12-14T13:40:00 screen-1280-32-hot
+screen-1280-32-hot ready in 4.3s, GPU 5676 MiB
+screen-1280-32-hot copy #1: pp440 263.56 t/s, tg192 32.62 t/s, 7.54s, draft 0/0, GPU 5774 MiB
+screen-1280-32-hot original #1: pp69 68.77 t/s, tg192 35.18 t/s, 6.45s, draft 0/0, GPU 5800 MiB
+screen-1280-32-hot sampling #1: pp69 74.56 t/s, tg192 38.59 t/s, 5.89s, draft 0/0, GPU 5800 MiB
+screen-1280-32-hot long16384 #1: pp16384 288.26 t/s, tg192 33.58 t/s, 62.55s, draft 0/0, GPU 5800 MiB
+2026-12-14T13:41:29 screen-1280-32-blend
+screen-1280-32-blend ready in 4.1s, GPU 5676 MiB
+screen-1280-32-blend copy #1: pp440 272.48 t/s, tg192 36.98 t/s, 6.80s, draft 0/0, GPU 5774 MiB
+screen-1280-32-blend original #1: pp69 68.94 t/s, tg192 36.68 t/s, 6.23s, draft 0/0, GPU 5800 MiB
+screen-1280-32-blend sampling #1: pp69 65.75 t/s, tg192 37.33 t/s, 6.19s, draft 0/0, GPU 5800 MiB
+screen-1280-32-blend long16384 #1: pp16384 287.23 t/s, tg192 32.81 t/s, 62.89s, draft 0/0, GPU 5800 MiB
+2026-12-14T13:42:57 probe-1280-32-clocked
+probe-1280-32-clocked ready in 4.3s, GPU 5676 MiB
+probe-1280-32-clocked copy #1: pp440 284.63 t/s, tg192 40.13 t/s, 6.32s, draft 0/0, GPU 5774 MiB
+probe-1280-32-clocked original #1: pp69 74.68 t/s, tg192 38.24 t/s, 5.94s, draft 0/0, GPU 5800 MiB
+probe-1280-32-clocked sampling #1: pp69 75.97 t/s, tg192 38.05 t/s, 5.95s, draft 0/0, GPU 5826 MiB
+probe-1280-32-clocked long16384 #1: pp16384 287.03 t/s, tg192 33.60 t/s, 62.79s, draft 0/0, GPU 5826 MiB
+2026-12-14T13:44:24 overlap-1280-32-winblend
+overlap-1280-32-winblend ready in 4.2s, GPU 5676 MiB
+overlap-1280-32-winblend copy #1: pp440 279.12 t/s, tg192 39.08 t/s, 6.48s, draft 0/0, GPU 5774 MiB
+overlap-1280-32-winblend original #1: pp69 68.69 t/s, tg192 36.66 t/s, 6.24s, draft 0/0, GPU 5800 MiB
+overlap-1280-32-winblend sampling #1: pp69 64.67 t/s, tg192 36.91 t/s, 6.26s, draft 0/0, GPU 5800 MiB
+overlap-1280-32-winblend long16384 #1: pp16384 294.01 t/s, tg192 34.89 t/s, 61.22s, draft 0/0, GPU 5800 MiB
+2026-12-14T13:45:50 overlap-1280-36-winblend
+overlap-1280-36-winblend ready in 4.3s, GPU 5680 MiB
+overlap-1280-36-winblend copy #1: pp440 259.70 t/s, tg192 36.83 t/s, 6.90s, draft 0/0, GPU 5778 MiB
+overlap-1280-36-winblend original #1: pp69 71.18 t/s, tg192 38.59 t/s, 5.94s, draft 0/0, GPU 5804 MiB
+overlap-1280-36-winblend sampling #1: pp69 68.70 t/s, tg192 39.65 t/s, 5.84s, draft 0/0, GPU 5804 MiB
+overlap-1280-36-winblend long16384 #1: pp16384 293.02 t/s, tg192 34.96 t/s, 61.40s, draft 0/0, GPU 5804 MiB
+2026-12-14T13:47:16 stage-1280-32-guard
+stage-1280-32-guard ready in 4.1s, GPU 5676 MiB
+stage-1280-32-guard copy #1: pp440 278.01 t/s, tg192 39.70 t/s, 6.41s, draft 0/0, GPU 5774 MiB
+stage-1280-32-guard original #1: pp69 74.84 t/s, tg192 38.21 t/s, 5.94s, draft 0/0, GPU 5800 MiB
+stage-1280-32-guard sampling #1: pp69 76.52 t/s, tg192 38.92 t/s, 5.83s, draft 0/0, GPU 5826 MiB
+stage-1280-32-guard long16384 #1: pp16384 295.29 t/s, tg192 36.46 t/s, 60.75s, draft 0/0, GPU 5826 MiB
+2026-12-14T13:48:41 stage-1280-32-ahead
+stage-1280-32-ahead ready in 4.2s, GPU 5676 MiB
+stage-1280-32-ahead copy #1: pp440 283.60 t/s, tg192 40.19 t/s, 6.32s, draft 0/0, GPU 5774 MiB
+stage-1280-32-ahead original #1: pp69 77.45 t/s, tg192 38.97 t/s, 5.81s, draft 0/0, GPU 5800 MiB
+stage-1280-32-ahead sampling #1: pp69 76.65 t/s, tg192 40.05 t/s, 5.69s, draft 0/0, GPU 5826 MiB
+stage-1280-32-ahead long16384 #1: pp16384 293.80 t/s, tg192 32.43 t/s, 61.68s, draft 0/0, GPU 5826 MiB
+2026-12-14T13:50:07 stage-1312-32-winblend
+stage-1312-32-winblend ready in 4.1s, GPU 5708 MiB
+stage-1312-32-winblend copy #1: pp440 274.69 t/s, tg192 40.81 t/s, 6.30s, draft 0/0, GPU 5806 MiB
+stage-1312-32-winblend original #1: pp69 78.93 t/s, tg192 39.54 t/s, 5.72s, draft 0/0, GPU 5832 MiB
+stage-1312-32-winblend sampling #1: pp69 72.72 t/s, tg192 40.46 t/s, 5.69s, draft 0/0, GPU 5858 MiB
+stage-1312-32-winblend long16384 #1: pp16384 293.50 t/s, tg192 35.03 t/s, 61.30s, draft 0/0, GPU 5858 MiB
+Router end {} {'status': 'ok'}
+Deployment, model files and service PID unchanged
+Router initially {}
+2026-12-14T13:51:32 six-1280-32-guard
+six-1280-32-guard ready in 4.3s, GPU 5676 MiB
+six-1280-32-guard copy #1: pp440 268.32 t/s, tg192 38.61 t/s, 6.60s, draft 0/0, GPU 5774 MiB
+six-1280-32-guard original #1: pp69 73.49 t/s, tg192 38.33 t/s, 5.94s, draft 0/0, GPU 5800 MiB
+six-1280-32-guard sampling #1: pp69 73.80 t/s, tg192 36.85 t/s, 6.14s, draft 0/0, GPU 5826 MiB
+six-1280-32-guard long16384 #1: pp16384 292.78 t/s, tg192 37.06 t/s, 61.14s, draft 0/0, GPU 5826 MiB
+2026-12-14T13:52:58 ten-1280-32-guard
+ten-1280-32-guard ready in 4.1s, GPU 5676 MiB
+ten-1280-32-guard copy #1: pp440 272.05 t/s, tg192 35.25 t/s, 7.05s, draft 0/0, GPU 5774 MiB
+ten-1280-32-guard original #1: pp69 76.63 t/s, tg192 39.88 t/s, 5.71s, draft 0/0, GPU 5800 MiB
+ten-1280-32-guard sampling #1: pp69 72.92 t/s, tg192 37.62 t/s, 6.04s, draft 0/0, GPU 5800 MiB
+ten-1280-32-guard long16384 #1: pp16384 288.97 t/s, tg192 32.85 t/s, 62.54s, draft 0/0, GPU 5800 MiB
+2026-12-14T13:54:25 twelve-1280-32-guard
+twelve-1280-32-guard ready in 4.2s, GPU 5676 MiB
+twelve-1280-32-guard copy #1: pp440 274.50 t/s, tg192 18.71 t/s, 11.83s, draft 0/0, GPU 5774 MiB
+twelve-1280-32-guard original #1: pp69 72.32 t/s, tg192 19.90 t/s, 10.58s, draft 0/0, GPU 5800 MiB
+twelve-1280-32-guard sampling #1: pp69 71.69 t/s, tg192 18.27 t/s, 11.44s, draft 0/0, GPU 5800 MiB
+twelve-1280-32-guard long16384 #1: pp16384 294.47 t/s, tg192 27.36 t/s, 62.64s, draft 0/0, GPU 5800 MiB
+2026-12-14T13:56:08 probe-1280-32-guard
+probe-1280-32-guard ready in 4.1s, GPU 5676 MiB
+probe-1280-32-guard copy #1: pp440 269.66 t/s, tg192 38.39 t/s, 6.63s, draft 0/0, GPU 5774 MiB
+probe-1280-32-guard original #1: pp69 78.75 t/s, tg192 39.60 t/s, 5.72s, draft 0/0, GPU 5800 MiB
+probe-1280-32-guard sampling #1: pp69 78.38 t/s, tg192 38.93 t/s, 5.81s, draft 0/0, GPU 5826 MiB
+probe-1280-32-guard long16384 #1: pp16384 288.95 t/s, tg192 33.22 t/s, 62.47s, draft 0/0, GPU 5826 MiB
+2026-12-14T13:57:35 finalsix1-1280-32-guard
+finalsix1-1280-32-guard ready in 4.3s, GPU 5676 MiB
+finalsix1-1280-32-guard copy #1: pp440 270.19 t/s, tg192 38.91 t/s, 6.56s, draft 0/0, GPU 5774 MiB
+finalsix1-1280-32-guard original #1: pp69 72.42 t/s, tg192 36.99 t/s, 6.14s, draft 0/0, GPU 5800 MiB
+finalsix1-1280-32-guard sampling #1: pp69 72.00 t/s, tg192 38.61 t/s, 5.93s, draft 0/0, GPU 5826 MiB
+finalsix1-1280-32-guard long16384 #1: pp16384 286.42 t/s, tg192 33.63 t/s, 62.91s, draft 0/0, GPU 5826 MiB
+2026-12-14T13:59:02 final1-896-32-base
+final1-896-32-base ready in 4.1s, GPU 5292 MiB
+final1-896-32-base copy #1: pp440 258.91 t/s, tg192 37.19 t/s, 6.85s, draft 0/0, GPU 5390 MiB
+final1-896-32-base original #1: pp69 69.58 t/s, tg192 37.55 t/s, 6.10s, draft 0/0, GPU 5416 MiB
+final1-896-32-base sampling #1: pp69 73.93 t/s, tg192 35.74 t/s, 6.30s, draft 0/0, GPU 5416 MiB
+final1-896-32-base long16384 #1: pp16384 284.70 t/s, tg192 34.39 t/s, 63.13s, draft 0/0, GPU 5416 MiB
+2026-12-14T14:00:31 finalsix2-1280-32-guard
+finalsix2-1280-32-guard ready in 4.1s, GPU 5676 MiB
+finalsix2-1280-32-guard copy #1: pp440 281.33 t/s, tg192 39.89 t/s, 6.37s, draft 0/0, GPU 5774 MiB
+finalsix2-1280-32-guard original #1: pp69 77.70 t/s, tg192 40.13 t/s, 5.67s, draft 0/0, GPU 5800 MiB
+finalsix2-1280-32-guard sampling #1: pp69 77.51 t/s, tg192 38.80 t/s, 5.83s, draft 0/0, GPU 5826 MiB
+finalsix2-1280-32-guard long16384 #1: pp16384 295.53 t/s, tg192 35.17 t/s, 60.90s, draft 0/0, GPU 5826 MiB
+2026-12-14T14:01:55 finalsix3-1280-32-guard
+finalsix3-1280-32-guard ready in 4.2s, GPU 5676 MiB
+finalsix3-1280-32-guard copy #1: pp440 279.84 t/s, tg192 40.01 t/s, 6.37s, draft 0/0, GPU 5774 MiB
+finalsix3-1280-32-guard original #1: pp69 77.99 t/s, tg192 36.85 t/s, 6.09s, draft 0/0, GPU 5800 MiB
+finalsix3-1280-32-guard sampling #1: pp69 74.50 t/s, tg192 38.50 t/s, 5.91s, draft 0/0, GPU 5826 MiB
+finalsix3-1280-32-guard long16384 #1: pp16384 291.54 t/s, tg192 33.09 t/s, 61.99s, draft 0/0, GPU 5826 MiB
+2026-12-14T14:03:22 final1-1280-32-base
+final1-1280-32-base ready in 4.2s, GPU 5676 MiB
+final1-1280-32-base copy #1: pp440 260.03 t/s, tg192 38.73 t/s, 6.64s, draft 0/0, GPU 5774 MiB
+final1-1280-32-base original #1: pp69 65.71 t/s, tg192 39.03 t/s, 5.97s, draft 0/0, GPU 5800 MiB
+final1-1280-32-base sampling #1: pp69 70.75 t/s, tg192 38.27 t/s, 5.99s, draft 0/0, GPU 5826 MiB
+final1-1280-32-base long16384 #1: pp16384 284.98 t/s, tg192 27.56 t/s, 64.45s, draft 0/0, GPU 5826 MiB
+2026-12-14T14:04:51 finalsix4-1280-32-guard
+finalsix4-1280-32-guard ready in 4.2s, GPU 5676 MiB
+finalsix4-1280-32-guard copy #1: pp440 284.19 t/s, tg192 39.61 t/s, 6.39s, draft 0/0, GPU 5774 MiB
+finalsix4-1280-32-guard original #1: pp69 72.60 t/s, tg192 39.70 t/s, 5.78s, draft 0/0, GPU 5800 MiB
+finalsix4-1280-32-guard sampling #1: pp69 78.83 t/s, tg192 38.82 t/s, 5.82s, draft 0/0, GPU 5826 MiB
+finalsix4-1280-32-guard long16384 #1: pp16384 290.52 t/s, tg192 37.06 t/s, 61.57s, draft 0/0, GPU 5826 MiB
+2026-12-14T14:06:16 final2-896-32-base
+final2-896-32-base ready in 4.2s, GPU 5292 MiB
+final2-896-32-base copy #1: pp440 273.90 t/s, tg192 35.89 t/s, 6.95s, draft 0/0, GPU 5390 MiB
+final2-896-32-base original #1: pp69 73.28 t/s, tg192 37.15 t/s, 6.10s, draft 0/0, GPU 5416 MiB
+final2-896-32-base sampling #1: pp69 73.87 t/s, tg192 37.43 t/s, 6.06s, draft 0/0, GPU 5416 MiB
+final2-896-32-base long16384 #1: pp16384 283.47 t/s, tg192 33.87 t/s, 63.46s, draft 0/0, GPU 5416 MiB
+2026-12-14T14:07:45 finalsix5-1280-32-guard
+finalsix5-1280-32-guard ready in 4.2s, GPU 5676 MiB
+finalsix5-1280-32-guard copy #1: pp440 275.01 t/s, tg192 40.34 t/s, 6.35s, draft 0/0, GPU 5774 MiB
+finalsix5-1280-32-guard original #1: pp69 77.00 t/s, tg192 39.36 t/s, 5.77s, draft 0/0, GPU 5800 MiB
+finalsix5-1280-32-guard sampling #1: pp69 74.37 t/s, tg192 39.39 t/s, 5.80s, draft 0/0, GPU 5826 MiB
+finalsix5-1280-32-guard long16384 #1: pp16384 289.94 t/s, tg192 36.35 t/s, 61.78s, draft 0/0, GPU 5826 MiB
+2026-12-14T14:09:11 fixed1-896-32-base
+fixed1-896-32-base ready in 4.2s, GPU 5292 MiB
+fixed1-896-32-base copy #1: pp440 261.15 t/s, tg192 37.47 t/s, 6.80s, draft 0/0, GPU 5390 MiB
+fixed1-896-32-base original #1: pp69 72.39 t/s, tg192 37.70 t/s, 6.04s, draft 0/0, GPU 5416 MiB
+fixed1-896-32-base sampling #1: pp69 71.79 t/s, tg192 36.21 t/s, 6.26s, draft 0/0, GPU 5416 MiB
+fixed1-896-32-base long16384 #1: pp16384 282.47 t/s, tg192 32.86 t/s, 63.84s, draft 0/0, GPU 5416 MiB
+2026-12-14T14:10:40 fixedsix1-1280-32-guard
+fixedsix1-1280-32-guard ready in 4.2s, GPU 5676 MiB
+fixedsix1-1280-32-guard copy #1: pp440 281.70 t/s, tg192 41.72 t/s, 6.16s, draft 0/0, GPU 5774 MiB
+fixedsix1-1280-32-guard original #1: pp69 80.52 t/s, tg192 39.45 t/s, 5.72s, draft 0/0, GPU 5800 MiB
+fixedsix1-1280-32-guard sampling #1: pp69 76.08 t/s, tg192 38.17 t/s, 5.93s, draft 0/0, GPU 5826 MiB
+fixedsix1-1280-32-guard long16384 #1: pp16384 288.32 t/s, tg192 34.74 t/s, 62.35s, draft 0/0, GPU 5826 MiB
+Router end {} {'status': 'ok'}
+Deployment, model files and service PID unchanged
+Router initially {}
+2026-12-14T14:12:19 finalsix1-1280-32-event
+finalsix1-1280-32-event ready in 4.3s, GPU 5676 MiB
+finalsix1-1280-32-event copy #1: pp440 261.16 t/s, tg192 38.57 t/s, 6.66s, draft 0/0, GPU 5774 MiB
+finalsix1-1280-32-event original #1: pp69 76.24 t/s, tg192 37.95 t/s, 5.96s, draft 0/0, GPU 5800 MiB
+finalsix1-1280-32-event sampling #1: pp69 77.29 t/s, tg192 37.83 t/s, 5.96s, draft 0/0, GPU 5826 MiB
+finalsix1-1280-32-event long16384 #1: pp16384 282.70 t/s, tg192 33.59 t/s, 63.67s, draft 0/0, GPU 5826 MiB
+2026-12-14T14:13:48 finalsix2-1280-32-event
+finalsix2-1280-32-event ready in 4.2s, GPU 5676 MiB
+finalsix2-1280-32-event copy #1: pp440 257.34 t/s, tg192 38.39 t/s, 6.70s, draft 0/0, GPU 5774 MiB
+finalsix2-1280-32-event original #1: pp69 75.61 t/s, tg192 37.02 t/s, 6.09s, draft 0/0, GPU 5800 MiB
+finalsix2-1280-32-event sampling #1: pp69 78.41 t/s, tg192 38.27 t/s, 5.89s, draft 0/0, GPU 5826 MiB
+finalsix2-1280-32-event long16384 #1: pp16384 279.95 t/s, tg192 33.99 t/s, 64.17s, draft 0/0, GPU 5826 MiB
+2026-12-14T14:15:17 finalsix3-1280-32-event
+finalsix3-1280-32-event ready in 4.2s, GPU 5676 MiB
+finalsix3-1280-32-event copy #1: pp440 268.31 t/s, tg192 38.58 t/s, 6.61s, draft 0/0, GPU 5774 MiB
+finalsix3-1280-32-event original #1: pp69 71.84 t/s, tg192 37.61 t/s, 6.06s, draft 0/0, GPU 5800 MiB
+finalsix3-1280-32-event sampling #1: pp69 73.16 t/s, tg192 39.63 t/s, 5.78s, draft 0/0, GPU 5826 MiB
+finalsix3-1280-32-event long16384 #1: pp16384 281.46 t/s, tg192 35.81 t/s, 63.57s, draft 0/0, GPU 5826 MiB
+2026-12-14T14:16:45 finalsix4-1280-32-event
+finalsix4-1280-32-event ready in 4.2s, GPU 5676 MiB
+finalsix4-1280-32-event copy #1: pp440 275.63 t/s, tg192 40.64 t/s, 6.31s, draft 0/0, GPU 5774 MiB
+finalsix4-1280-32-event original #1: pp69 67.28 t/s, tg192 36.98 t/s, 6.21s, draft 0/0, GPU 5800 MiB
+finalsix4-1280-32-event sampling #1: pp69 66.34 t/s, tg192 38.35 t/s, 6.04s, draft 0/0, GPU 5826 MiB
+finalsix4-1280-32-event long16384 #1: pp16384 281.53 t/s, tg192 36.18 t/s, 63.50s, draft 0/0, GPU 5826 MiB
+2026-12-14T14:18:13 finalsix5-1280-32-event
+finalsix5-1280-32-event ready in 4.1s, GPU 5676 MiB
+finalsix5-1280-32-event copy #1: pp440 260.31 t/s, tg192 39.47 t/s, 6.55s, draft 0/0, GPU 5774 MiB
+finalsix5-1280-32-event original #1: pp69 72.92 t/s, tg192 36.81 t/s, 6.15s, draft 0/0, GPU 5800 MiB
+finalsix5-1280-32-event sampling #1: pp69 77.51 t/s, tg192 38.21 t/s, 5.91s, draft 0/0, GPU 5810 MiB
+finalsix5-1280-32-event long16384 #1: pp16384 279.63 t/s, tg192 37.67 t/s, 63.69s, draft 0/0, GPU 5810 MiB
+Router end {} {'status': 'ok'}
+Deployment, model files and service PID unchanged

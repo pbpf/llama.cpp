@@ -1,0 +1,13 @@
+2026-12-14T11:11:57 Preflight OK {'Gemma4-E4B-qat-image': 'unloaded', 'Gemma4-E4B-uncensored': 'unloaded', 'Qwen3.5-0.8B-image': 'unloaded', 'Qwen4-35B-A3B-text-think': 'loaded'} True
+Recovery files verified /home/benchmark/.local/state/llama.cpp/before-iq4-xs-20261214-105003
+2026-12-14T11:12:51 SHA256 matched /opt/llama/lib/llama.cpp/models/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf
+2026-12-14T11:13:21 SHA256 matched /opt/llama/lib/llama.cpp/models/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf
+2026-12-14T11:13:21 Worker 349892 loaded both verified shards, CUDA and tuning checked
+2026-12-14T11:13:21 Verified old health ok UI 200 restarts 0
+2026-12-14T11:13:23 Idle, changing preset from old to new
+2026-12-14T11:13:26 Router ready 372233 new
+2026-12-14T11:13:42 Model loaded Qwen4-35B-A3B-text-think new
+2026-12-14T11:13:42 Worker 372277 loaded both verified shards, CUDA and tuning checked
+2026-12-14T11:13:47 Chat passed with default reasoning, stop and expected JSON {"total": 60, "max_stations": ["B", "D"]}
+2026-12-14T11:13:47 Verified new health ok UI 200 restarts 0
+2026-12-14T11:13:47 DONE apply

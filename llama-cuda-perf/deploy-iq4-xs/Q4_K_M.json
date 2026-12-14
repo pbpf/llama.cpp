@@ -1,0 +1,28 @@
+[
+  {
+    "name": "Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+    "src": "/opt/llama/models/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+    "origin": [
+      66306,
+      3407993,
+      23664328800,
+      1797208418542117747
+    ],
+    "bytes": 23664328800,
+    "sha256": "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433",
+    "dest_ino": 6178668
+  },
+  {
+    "name": "Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+    "src": "/opt/llama/models/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+    "origin": [
+      66306,
+      3407997,
+      11520258240,
+      1796522095025139732
+    ],
+    "bytes": 11520258240,
+    "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+    "dest_ino": 6178810
+  }
+]

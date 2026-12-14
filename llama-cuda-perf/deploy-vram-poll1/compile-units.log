@@ -1,0 +1,11 @@
+ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/ggml-cuda.cu.o
+ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/mmq.cu.o
+ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/mmvq.cu.o
+src/CMakeFiles/llama.dir/llama-context.cpp.o
+src/CMakeFiles/llama.dir/llama-moe-cache.cpp.o
+ninja: Entering directory `repo-build'
+[1/5] Building CXX object src/CMakeFiles/llama.dir/llama-context.cpp.o
+[2/5] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/mmq.cu.o
+[3/5] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/ggml-cuda.cu.o
+[4/5] Building CXX object src/CMakeFiles/llama.dir/llama-moe-cache.cpp.o
+[5/5] Building CUDA object ggml/src/ggml-cuda/CMakeFiles/ggml-cuda.dir/mmvq.cu.o

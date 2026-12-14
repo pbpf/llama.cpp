@@ -1,0 +1,19 @@
+copy
+prompt_per_second original 199.86, rebuild 197.22, variant 197.50, delta vs rebuild +0.14%, vs original -1.18%
+  matched build pairs: -0.70% +0.92%
+predicted_per_second original 29.54, rebuild 29.28, variant 29.52, delta vs rebuild +0.82%, vs original -0.07%
+  matched build pairs: +2.73% -0.98%
+all six output hashes identical; prompt and generation lengths match
+original
+prompt_per_second original 56.02, rebuild 60.82, variant 62.13, delta vs rebuild +2.16%, vs original +10.91%
+  matched build pairs: +4.67% -0.21%
+predicted_per_second original 30.33, rebuild 30.98, variant 31.40, delta vs rebuild +1.37%, vs original +3.53%
+  matched build pairs: +3.09% -0.28%
+all six output hashes identical; prompt and generation lengths match
+sampling
+prompt_per_second original 57.56, rebuild 63.04, variant 62.37, delta vs rebuild -1.07%, vs original +8.36%
+  matched build pairs: -1.76% -0.39%
+predicted_per_second original 27.44, rebuild 32.62, variant 32.48, delta vs rebuild -0.42%, vs original +18.38%
+  matched build pairs: -0.62% -0.21%
+all six output hashes identical; prompt and generation lengths match
+A2 sampling 23.78 t/s, other measured results 31.09–32.64 t/s. No outlier excluded.

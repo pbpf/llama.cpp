@@ -1,0 +1,11 @@
+Model: Qwen4-35B-A3B-UD-Q4_K_M, first shard
+Real model weight rows: 131072 per quant type; fixed Q8_K activation per worker.
+Microbenchmark pins the workers and uses the baseline prefetch distance 8 and stride 128 bytes.
+k-scales-q4.log
+1 workers, simd: 92.334 ns/row -> 80.918 ns/row, throughput +14.11%
+6 workers, simd: 41.563 ns/row -> 37.126 ns/row, throughput +11.95%
+All outputs matched bit for bit.
+k-scales-q5.log
+1 workers, simd: 38.246 ns/row -> 36.536 ns/row, throughput +4.68%
+6 workers, simd: 15.198 ns/row -> 14.366 ns/row, throughput +5.80%
+All outputs matched bit for bit.

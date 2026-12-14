@@ -1,0 +1,12 @@
+copy pinned baseline: PP 239.95 / TG 31.20
+ share80: PP 226.96 (-5.41%), TG 32.54 (+4.29%), same hash False
+ share85: PP 243.15 (+1.33%), TG 33.23 (+6.49%), same hash False
+ share95: PP 222.18 (-7.41%), TG 31.53 (+1.05%), same hash False
+original pinned baseline: PP 62.95 / TG 33.36
+ share80: PP 65.67 (+4.32%), TG 33.01 (-1.06%), same hash False
+ share85: PP 66.76 (+6.06%), TG 33.32 (-0.13%), same hash False
+ share95: PP 64.31 (+2.16%), TG 32.32 (-3.13%), same hash False
+sampling pinned baseline: PP 66.17 / TG 34.71
+ share80: PP 60.16 (-9.08%), TG 34.47 (-0.71%), same hash False
+ share85: PP 66.08 (-0.14%), TG 34.43 (-0.82%), same hash False
+ share95: PP 65.47 (-1.04%), TG 34.06 (-1.88%), same hash False

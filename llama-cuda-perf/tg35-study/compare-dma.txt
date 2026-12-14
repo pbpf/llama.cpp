@@ -1,0 +1,12 @@
+tg35-k-scales-long
+ TG  7567.2 ms, GPU  4364.9 ms, CPU MoE  2847.1 ms
+ CPU/GPU overlap   678.8 ms
+ cudaHostRegister throughout run: 4 calls, 9.6 ms
+ cudaStreamSynchronize in TG: 24831 calls, 2527.9 ms
+ pageable H2D >=256 KiB: 7.550 GB in 756.5 ms accumulated, 9.98 GB/s; 90.7 ms overlap with CPU MoE
+tg35-dma-long-profile
+ TG  7171.7 ms, GPU  4494.3 ms, CPU MoE  3087.1 ms
+ CPU/GPU overlap  1220.9 ms
+ cudaHostRegister throughout run: 124 calls, 1271.5 ms
+ cudaStreamSynchronize in TG: 24831 calls, 2525.3 ms
+ pinned H2D >=256 KiB: 7.550 GB in 876.8 ms accumulated, 8.61 GB/s; 664.5 ms overlap with CPU MoE

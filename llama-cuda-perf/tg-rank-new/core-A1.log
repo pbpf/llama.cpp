@@ -1,0 +1,5 @@
+core-A1 ready in 4.2s, GPU 5781 MiB
+core-A1 copy #1: pp440 244.06 t/s, tg192 32.88 t/s, 7.63s, draft 0/0, GPU 5887 MiB
+core-A1 original #1: pp69 73.89 t/s, tg192 33.03 t/s, 6.74s, draft 0/0, GPU 5909 MiB
+core-A1 sampling #1: pp69 73.90 t/s, tg192 35.42 t/s, 6.35s, draft 0/0, GPU 5909 MiB
+core-A1 long16384 #1: pp16384 265.62 t/s, tg192 30.43 t/s, 67.99s, draft 0/0, GPU 5909 MiB

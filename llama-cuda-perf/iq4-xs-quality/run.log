@@ -1,0 +1,73 @@
+Router initially {'Qwen4-35B-A3B-text-think': 'loaded'}
+2026-12-14T10:18:14 qk
+2026-12-14T10:18:19 qk ready 4.63 s 32 requests
+2026-12-14T10:18:36 qk preset matrix-index stop 65+523 answer_chars 418 17.02 s
+2026-12-14T10:19:04 qk preset probability stop 73+911 answer_chars 649 28.227 s
+2026-12-14T10:19:36 qk preset job-schedule stop 87+1009 answer_chars 1069 31.994 s
+2026-12-14T10:20:00 qk preset conditional stop 77+716 answer_chars 669 23.881 s
+2026-12-14T10:21:12 qk preset modular stop 52+2358 answer_chars 1558 72.3 s
+2026-12-14T10:21:41 qk preset route stop 89+861 answer_chars 1007 29.09 s
+2026-12-14T10:22:18 qk preset simplex stop 62+1196 answer_chars 1073 36.702 s
+2026-12-14T10:22:55 qk preset euler-stability stop 83+1211 answer_chars 1542 36.943 s
+2026-12-14T10:23:08 qk preset python-alias stop 103+368 answer_chars 360 13.624 s
+2026-12-14T10:23:35 qk preset sql-null stop 110+816 answer_chars 898 26.75 s
+2026-12-14T10:23:50 qk preset interval-code stop 83+467 answer_chars 649 15.145 s
+2026-12-14T10:24:04 qk preset bfs-code stop 77+414 answer_chars 583 13.397 s
+2026-12-14T10:24:08 qk preset json-sum stop 91+98 answer_chars 41 4.249 s
+2026-12-14T10:24:18 qk preset missing-evidence stop 116+288 answer_chars 92 10.249 s
+2026-12-14T10:24:23 qk preset translate stop 70+144 answer_chars 189 5.353 s
+2026-12-14T10:24:27 qk preset table-constraint stop 93+68 answer_chars 32 3.389 s
+2026-12-14T10:24:43 qk preset quotation stop 76+504 answer_chars 251 16.288 s
+2026-12-14T10:24:55 qk preset rewrite-email stop 95+318 answer_chars 151 11.377 s
+2026-12-14T10:25:08 qk preset synthesis stop 90+402 answer_chars 206 13.346 s
+2026-12-14T10:26:38 qk preset long-records stop 19173+256 answer_chars 84 90.413 s
+2026-12-14T10:26:48 qk direct matrix-index stop 66+302 answer_chars 518 9.877 s
+2026-12-14T10:27:03 qk direct probability stop 74+481 answer_chars 738 14.945 s
+2026-12-14T10:27:17 qk direct conditional stop 78+442 answer_chars 686 14.181 s
+2026-12-14T10:27:43 qk direct modular stop 53+832 answer_chars 1244 25.571 s
+2026-12-14T10:28:04 qk direct simplex stop 63+643 answer_chars 887 21.386 s
+2026-12-14T10:28:24 qk direct euler-stability stop 84+619 answer_chars 1095 19.832 s
+2026-12-14T10:28:29 qk direct interval-code stop 84+127 answer_chars 392 5.181 s
+2026-12-14T10:28:34 qk direct bfs-code stop 78+123 answer_chars 488 4.945 s
+2026-12-14T10:28:36 qk direct json-sum stop 92+19 answer_chars 41 2.138 s
+2026-12-14T10:28:43 qk direct missing-evidence stop 117+156 answer_chars 243 6.362 s
+2026-12-14T10:28:45 qk direct table-constraint stop 94+16 answer_chars 32 1.862 s
+2026-12-14T10:28:48 qk direct rewrite-email stop 96+78 answer_chars 115 3.664 s
+2026-12-14T10:28:50 iq
+2026-12-14T10:30:07 iq ready 77.61 s 32 requests
+2026-12-14T10:30:26 iq preset matrix-index stop 65+619 answer_chars 522 19.064 s
+2026-12-14T10:30:51 iq preset probability stop 73+820 answer_chars 596 24.974 s
+2026-12-14T10:31:21 iq preset job-schedule stop 87+932 answer_chars 1100 29.561 s
+2026-12-14T10:31:38 iq preset conditional stop 77+506 answer_chars 481 16.842 s
+2026-12-14T10:32:51 iq preset modular stop 52+2358 answer_chars 1382 73.239 s
+2026-12-14T10:33:14 iq preset route stop 89+650 answer_chars 730 22.5 s
+2026-12-14T10:33:56 iq preset simplex stop 62+1319 answer_chars 1262 42.267 s
+2026-12-14T10:34:32 iq preset euler-stability stop 83+1040 answer_chars 1150 36.281 s
+2026-12-14T10:34:44 iq preset python-alias stop 103+253 answer_chars 262 11.454 s
+2026-12-14T10:35:05 iq preset sql-null stop 110+683 answer_chars 874 21.653 s
+2026-12-14T10:35:27 iq preset interval-code stop 83+644 answer_chars 517 21.527 s
+2026-12-14T10:35:39 iq preset bfs-code stop 77+350 answer_chars 517 12.009 s
+2026-12-14T10:35:44 iq preset json-sum stop 91+65 answer_chars 41 5.153 s
+2026-12-14T10:36:02 iq preset missing-evidence stop 116+308 answer_chars 193 18.192 s
+2026-12-14T10:36:08 iq preset translate stop 70+170 answer_chars 196 6.223 s
+2026-12-14T10:36:13 iq preset table-constraint stop 93+68 answer_chars 32 5.006 s
+2026-12-14T10:36:35 iq preset quotation stop 76+451 answer_chars 241 21.35 s
+2026-12-14T10:36:49 iq preset rewrite-email stop 95+378 answer_chars 131 14.017 s
+2026-12-14T10:37:00 iq preset synthesis stop 90+281 answer_chars 197 11.031 s
+2026-12-14T10:38:30 iq preset long-records stop 19173+270 answer_chars 84 90.211 s
+2026-12-14T10:38:38 iq direct matrix-index stop 66+205 answer_chars 337 7.78 s
+2026-12-14T10:38:52 iq direct probability stop 74+425 answer_chars 595 14.131 s
+2026-12-14T10:39:09 iq direct conditional stop 78+493 answer_chars 807 17.293 s
+2026-12-14T10:39:53 iq direct modular stop 53+857 answer_chars 1297 43.913 s
+2026-12-14T10:40:11 iq direct simplex stop 63+560 answer_chars 864 17.472 s
+2026-12-14T10:40:36 iq direct euler-stability stop 84+679 answer_chars 1183 25.831 s
+2026-12-14T10:40:43 iq direct interval-code stop 84+147 answer_chars 497 6.397 s
+2026-12-14T10:40:48 iq direct bfs-code stop 78+123 answer_chars 488 5.197 s
+2026-12-14T10:40:50 iq direct json-sum stop 92+15 answer_chars 37 2.196 s
+2026-12-14T10:40:56 iq direct missing-evidence stop 117+129 answer_chars 211 5.488 s
+2026-12-14T10:40:58 iq direct table-constraint stop 94+16 answer_chars 32 1.87 s
+2026-12-14T10:41:02 iq direct rewrite-email stop 96+97 answer_chars 138 4.102 s
+Restoring idle Q4_K_M on router
+{'success': True}
+Router end {'Qwen4-35B-A3B-text-think': 'loaded'} {'status': 'ok'}
+Deployment, model files and service PID unchanged

@@ -1,0 +1,5 @@
+finalsix1-1280-32-guard ready in 4.3s, GPU 5676 MiB
+finalsix1-1280-32-guard copy #1: pp440 270.19 t/s, tg192 38.91 t/s, 6.56s, draft 0/0, GPU 5774 MiB
+finalsix1-1280-32-guard original #1: pp69 72.42 t/s, tg192 36.99 t/s, 6.14s, draft 0/0, GPU 5800 MiB
+finalsix1-1280-32-guard sampling #1: pp69 72.00 t/s, tg192 38.61 t/s, 5.93s, draft 0/0, GPU 5826 MiB
+finalsix1-1280-32-guard long16384 #1: pp16384 286.42 t/s, tg192 33.63 t/s, 62.91s, draft 0/0, GPU 5826 MiB

@@ -1,0 +1,13 @@
+affinity
+  copy: PP +0.44%, TG -0.32%; TG [31.00, 28.29] -> [30.10, 29.00]; hashes 2/2
+  original: PP +4.41%, TG -2.97%; TG [31.71, 30.56] -> [29.04, 31.38]; hashes 2/2
+  sampling: PP -8.44%, TG -11.66%; TG [33.35, 32.06] -> [28.06, 29.72]; hashes 2/2
+dma
+  copy: PP +22.94%, TG +8.43%; TG [30.61, 29.18] -> [33.31, 31.52]; hashes 2/2
+  original: PP +1.15%, TG +5.79%; TG [32.64, 30.57] -> [33.72, 33.15]; hashes 2/2
+  sampling: PP +6.09%, TG +9.34%; TG [34.00, 30.48] -> [35.99, 34.51]; hashes 2/2
+direct
+  copy: PP +7.28%, TG -1.22%; TG [32.00, 32.35] -> [31.73, 31.84]; hashes 2/2
+  original: PP +2.94%, TG -3.86%; TG [33.82, 33.82] -> [32.83, 32.20]; hashes 2/2
+  sampling: PP +1.84%, TG -5.34%; TG [34.28, 35.95] -> [33.94, 32.54]; hashes 2/2
+tg35-direct-L-dma: PP 267.04; TG 30.32; reference hash match True

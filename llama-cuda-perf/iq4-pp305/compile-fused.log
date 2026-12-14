@@ -1,0 +1,8 @@
+mmq.cu
+template-instances/mmq-instance-iq4_xs.cu
+template-instances/mmq-instance-q4_0.cu
+fused 86328552a244d8dad1dd41a3eeef0b3b26353a1ba365e321c8831e0551fb0dd6
+mmq.cu
+template-instances/mmq-instance-iq4_xs.cu
+template-instances/mmq-instance-q4_0.cu
+ptx 96e5a22fa439218b1a4d0eb12a24280283a57ea8680d156a0ad0e99b35c735e8

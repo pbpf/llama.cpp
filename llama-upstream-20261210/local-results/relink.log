@@ -1,0 +1,58 @@
+-- llama.cpp version: 1.1.1-dev
+CMAKE_BUILD_TYPE=Release
+-- CMAKE_SYSTEM_PROCESSOR: x86_64
+-- GGML_SYSTEM_ARCH: x86
+-- Including CPU backend
+-- x86 detected
+-- Adding CPU backend variant ggml-cpu: -march=native 
+-- BLAS found, Libraries: /usr/lib/x86_64-linux-gnu/libopenblas.so
+-- Checking for module 'openblas64'
+--   Package 'openblas64', required by 'virtual:world', not found
+-- Checking for module 'openblas'
+--   Found openblas, version 0.3.29
+-- BLAS found, Includes: /usr/include/x86_64-linux-gnu/openblas-pthread/
+-- Including BLAS backend
+-- CUDA Toolkit found
+-- Using CMAKE_CUDA_ARCHITECTURES=75-real CMAKE_CUDA_ARCHITECTURES_NATIVE=No CUDA devices found.-real
+-- FlashAttention K-V type combinations: f16-f16;q4_0-q4_0;q8_0-q8_0;bf16-bf16;f8_e4m3-f8_e4m3
+-- CUDA host compiler is GNU 14.2.0
+-- Including CUDA backend
+-- ggml version: 1.2.0
+-- ggml commit:  7de1119
+-- OpenSSL found: 3.5.10
+-- UI: shallow clone, prebuilt UI version: latest
+-- Generating embedded license file for target: llama-app
+-- Configuring done (0.4s)
+-- Generating done (0.1s)
+-- Build files have been written to: /home/benchmark/Download/llama-upstream-20261210/build-sm75
+[1/26] Provisioning UI assets
+CMake Warning at /home/benchmark/Download/llama-upstream-20261210/scripts/ui-assets.cmake:686 (message):
+  UI: no assets available - building without an embedded UI.  In a
+  disconnected environment, download the pre-built UI from a llama.cpp
+  release at https://github.com/ggml-org/llama.cpp/releases and extract to
+  ui/apps/chat/dist.
+
+
+-- UI: assets unchanged, skipping embedding
+[2/23] Linking CXX shared library bin/libggml-base.so.1.2.0
+[3/23] Creating library symlink bin/libggml-base.so.1 bin/libggml-base.so
+[4/23] Linking CXX shared library bin/libggml-blas.so.1.2.0
+[5/23] Linking CXX shared library bin/libggml-cpu.so.1.2.0
+[6/23] Creating library symlink bin/libggml-blas.so.1 bin/libggml-blas.so
+[7/23] Creating library symlink bin/libggml-cpu.so.1 bin/libggml-cpu.so
+[8/23] Linking CUDA shared library bin/libggml-cuda.so.1.2.0
+[9/23] Creating library symlink bin/libggml-cuda.so.1 bin/libggml-cuda.so
+[10/23] Linking CXX shared library bin/libggml.so.1.2.0
+[11/23] Creating library symlink bin/libggml.so.1 bin/libggml.so
+[12/23] Linking CXX shared library bin/libllama.so.1.1.1
+[13/23] Creating library symlink bin/libllama.so.1 bin/libllama.so
+[14/23] Linking CXX shared library bin/libmtmd.so.1.1.1
+[15/23] Creating library symlink bin/libmtmd.so.1 bin/libmtmd.so
+[16/23] Linking CXX shared library bin/libllama-common.so.1.1.1
+[17/23] Creating library symlink bin/libllama-common.so.1 bin/libllama-common.so
+[18/23] Linking CXX shared library bin/libllama-bench-impl.so
+[19/23] Linking CXX shared library bin/libllama-server-impl.so
+[20/23] Linking CXX executable bin/llama-bench
+[21/23] Linking CXX shared library bin/libllama-cli-impl.so
+[22/23] Linking CXX executable bin/llama-server
+[23/23] Linking CXX executable bin/llama-cli

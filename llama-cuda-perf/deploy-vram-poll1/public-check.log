@@ -1,0 +1,13 @@
+Ready, matched tuning environment
+{
+  "cache_n": 0,
+  "prompt_n": 16384,
+  "prompt_ms": 62160.521,
+  "prompt_per_token_ms": 3.7939771118164063,
+  "prompt_per_second": 263.57565439324424,
+  "predicted_n": 192,
+  "predicted_ms": 6666.611,
+  "predicted_per_token_ms": 34.90372251308901,
+  "predicted_per_second": 28.650239229497565
+}
+PP 263.576, TG 28.650 token/s

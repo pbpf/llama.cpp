@@ -1,0 +1,10 @@
+pack	adbf4ea48deacc1132a1138d52ecc04a17220e4a
+From github.com:pbpf/llama.cpp
+ * [new branch]      archive/llama-110 -> archive/llama-110
+ * [new branch]      archive/llama-111 -> archive/llama-111
+remote read-back ok llama-110 1 ece5fbbdbce4bb1cce8b82a288c17ce1d12cd991
+remote read-back ok llama-111 11 176bc7c57439473c29e31d3fb0a0e2b5b348b8c7
+notice: HEAD points to an unborn branch (main)
+verified /home/benchmark/Download/llama-110
+verified /home/benchmark/Download/llama-111
+deleted after remote verification, released bytes 1636352000

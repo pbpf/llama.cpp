@@ -1,0 +1,9 @@
+core-A3 31551 lookups 110521 144370 129478 14892 small batch hits/misses/CPU/upload, replay only
+A copy 0 191 42.54 36.39
+A original 0 191 45.29 34.33
+A sampling 0 191 51.21 30.67
+A long16384 0 191 37.3 39.52
+B copy 0 191 43.12 43.35
+B original 0 191 48.44 35.27
+B sampling 0 191 50.28 33.14
+B long16384 0 191 40.47 45.83

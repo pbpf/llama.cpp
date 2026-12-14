@@ -1,0 +1,16 @@
+tg-prefetch-A ready in 2.7s, GPU 5743 MiB
+tg-prefetch-A copy #1: pp440 192.54 t/s, tg192 26.74 t/s, 9.45s, draft 0/0, GPU 5849 MiB
+tg-prefetch-A original #1: pp69 59.40 t/s, tg192 28.67 t/s, 7.85s, draft 0/0, GPU 5871 MiB
+tg-prefetch-A sampling #1: pp69 61.72 t/s, tg192 30.51 t/s, 7.40s, draft 0/0, GPU 5871 MiB
+tg-prefetch-4 ready in 2.7s, GPU 5743 MiB
+tg-prefetch-4 copy #1: pp440 200.93 t/s, tg192 28.97 t/s, 8.80s, draft 0/0, GPU 5849 MiB
+tg-prefetch-4 original #1: pp69 60.23 t/s, tg192 30.26 t/s, 7.48s, draft 0/0, GPU 5871 MiB
+tg-prefetch-4 sampling #1: pp69 62.50 t/s, tg192 31.44 t/s, 7.20s, draft 0/0, GPU 5871 MiB
+tg-prefetch-8 ready in 2.7s, GPU 5743 MiB
+tg-prefetch-8 copy #1: pp440 203.52 t/s, tg192 29.71 t/s, 8.61s, draft 0/0, GPU 5849 MiB
+tg-prefetch-8 original #1: pp69 62.08 t/s, tg192 30.23 t/s, 7.45s, draft 0/0, GPU 5871 MiB
+tg-prefetch-8 sampling #1: pp69 63.00 t/s, tg192 32.05 t/s, 7.07s, draft 0/0, GPU 5871 MiB
+tg-prefetch-affinity ready in 2.6s, GPU 5743 MiB
+tg-prefetch-affinity copy #1: pp440 199.40 t/s, tg192 28.07 t/s, 9.03s, draft 0/0, GPU 5849 MiB
+tg-prefetch-affinity original #1: pp69 59.67 t/s, tg192 28.66 t/s, 7.84s, draft 0/0, GPU 5871 MiB
+tg-prefetch-affinity sampling #1: pp69 62.44 t/s, tg192 29.90 t/s, 7.51s, draft 0/0, GPU 5871 MiB

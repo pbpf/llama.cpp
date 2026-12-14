@@ -1,0 +1,12 @@
+copy (440 prompt tokens), 3 pairs, 3 identical output hashes
+  prompt_per_second: 196.16 -> 200.93 (+2.43%), paired +2.9% +1.0% -0.3%
+  predicted_per_second: 27.64 -> 29.01 (+4.94%), paired +8.1% +4.0% +12.5%
+original (69 prompt tokens), 3 pairs, 3 identical output hashes
+  prompt_per_second: 57.68 -> 59.45 (+3.05%), paired +18.3% -6.5% +1.4%
+  predicted_per_second: 28.11 -> 29.60 (+5.29%), paired +0.9% +4.9% +6.6%
+sampling (69 prompt tokens), 3 pairs, 3 identical output hashes
+  prompt_per_second: 60.24 -> 60.16 (-0.13%), paired -2.6% -0.1% -0.5%
+  predicted_per_second: 30.83 -> 31.25 (+1.34%), paired +2.4% +0.8% +5.4%
+long16384 (16384 prompt tokens), 1 pairs, 1 identical output hashes
+  prompt_per_second: 222.29 -> 223.65 (+0.61%), paired +0.6%
+  predicted_per_second: 25.27 -> 26.25 (+3.91%), paired +3.9%

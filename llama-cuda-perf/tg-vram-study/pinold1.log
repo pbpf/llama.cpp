@@ -1,0 +1,5 @@
+pinold1 ready in 7.6s, GPU 5721 MiB
+pinold1 copy #1: pp440 218.71 t/s, tg192 30.17 t/s, 8.36s, draft 0/0, GPU 5819 MiB
+pinold1 original #1: pp69 60.93 t/s, tg192 31.23 t/s, 7.30s, draft 0/0, GPU 5843 MiB
+pinold1 sampling #1: pp69 63.20 t/s, tg192 30.43 t/s, 7.40s, draft 0/0, GPU 5843 MiB
+pinold1 long16384 #1: pp16384 266.92 t/s, tg192 27.86 t/s, 68.27s, draft 0/0, GPU 5843 MiB

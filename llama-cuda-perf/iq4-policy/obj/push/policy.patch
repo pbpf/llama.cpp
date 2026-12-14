@@ -1,0 +1,42 @@
+--- a/src/llama-moe-cache.cpp
++++ b/src/llama-moe-cache.cpp
+@@ -159,7 +159,7 @@
+ 
+     // Track changes in decode traffic faster than the default host/device policy.
+     static float decode_decay(int64_t age) {
+-        return std::exp2(-age/16.0f);
++        return std::exp2(-age/12.0f);
+     }
+ 
+     // an unused key gets 1 because crf[key] is 0 prior to first use
+@@ -227,7 +227,11 @@
+                 return s; // unused slot
+             }
+             const int64_t age   = clock[key_layer(key)] - last_use[key];
+-            const double  score = std::ldexp((double) age, -c); // age/2^class
++            // In the adaptive host path compare the age and decayed heat in log2 space.
++            // Only inspect the oldest unselected slot of each existing class.
++            const double score = adaptive && 4.0f > 0.0f
++                ? (double) age + (n_class - 1 - c)*4.0f
++                : std::ldexp((double) age, -c);
+             if (score > res_score) {
+                 res       = s;
+                 res_score = score;
+@@ -250,7 +254,7 @@
+         const int32_t key = key_of[victim(il)];
+         GGML_ASSERT(key >= 0);
+         const float prior = crf[key]*decode_decay(clock[key_layer(key)] - last_use[key]);
+-        const float ratio = count >= 5 ? 0.825f : 2.4f*(5 - count);
++        const float ratio = count >= 4 ? 0.5625f : 4.375f*(4 - count);
+ 
+         size_t best = 0;
+         float highest = 0.0f;
+@@ -262,7 +266,7 @@
+                 ++pos;
+             }
+             GGML_ASSERT(pos < uniq.size());
+-            const float factor = 1.0f + (7 - pos)/7.0f;
++            const float factor = 1.0f + 0.5f*((7 - pos)/7.0f);
+             const float score = crf[make_key(il, e)]*factor;
+             if (score > highest || (score == highest && e > misses[best])) {
+                 highest = score;

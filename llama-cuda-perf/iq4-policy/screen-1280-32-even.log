@@ -1,0 +1,5 @@
+screen-1280-32-even ready in 4.1s, GPU 5676 MiB
+screen-1280-32-even copy #1: pp440 278.84 t/s, tg192 39.75 t/s, 6.40s, draft 0/0, GPU 5774 MiB
+screen-1280-32-even original #1: pp69 79.66 t/s, tg192 38.47 t/s, 5.85s, draft 0/0, GPU 5800 MiB
+screen-1280-32-even sampling #1: pp69 70.09 t/s, tg192 37.95 t/s, 6.04s, draft 0/0, GPU 5826 MiB
+screen-1280-32-even long16384 #1: pp16384 289.07 t/s, tg192 34.46 t/s, 62.24s, draft 0/0, GPU 5826 MiB

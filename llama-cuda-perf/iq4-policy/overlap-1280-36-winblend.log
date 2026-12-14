@@ -1,0 +1,5 @@
+overlap-1280-36-winblend ready in 4.3s, GPU 5680 MiB
+overlap-1280-36-winblend copy #1: pp440 259.70 t/s, tg192 36.83 t/s, 6.90s, draft 0/0, GPU 5778 MiB
+overlap-1280-36-winblend original #1: pp69 71.18 t/s, tg192 38.59 t/s, 5.94s, draft 0/0, GPU 5804 MiB
+overlap-1280-36-winblend sampling #1: pp69 68.70 t/s, tg192 39.65 t/s, 5.84s, draft 0/0, GPU 5804 MiB
+overlap-1280-36-winblend long16384 #1: pp16384 293.02 t/s, tg192 34.96 t/s, 61.40s, draft 0/0, GPU 5804 MiB

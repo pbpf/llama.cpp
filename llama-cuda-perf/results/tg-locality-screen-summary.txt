@@ -1,0 +1,40 @@
+tg-locality-16-2-128
+  copy hash matches both controls: True
+    prompt_per_second: A1 196.55, B 193.94, A2 203.46; vs A2 -4.68%; vs A1/A2 mean -3.03%
+    predicted_per_second: A1 28.13, B 29.10, A2 30.43; vs A2 -4.37%; vs A1/A2 mean -0.62%
+  original hash matches both controls: True
+    prompt_per_second: A1 58.56, B 62.92, A2 61.86; vs A2 +1.71%; vs A1/A2 mean +4.51%
+    predicted_per_second: A1 29.73, B 30.98, A2 30.93; vs A2 +0.16%; vs A1/A2 mean +2.14%
+  sampling hash matches both controls: True
+    prompt_per_second: A1 57.94, B 62.42, A2 63.16; vs A2 -1.17%; vs A1/A2 mean +3.09%
+    predicted_per_second: A1 30.12, B 32.90, A2 31.55; vs A2 +4.27%; vs A1/A2 mean +6.69%
+tg-locality-8-3-64
+  copy hash matches both controls: True
+    prompt_per_second: A1 196.55, B 196.47, A2 203.46; vs A2 -3.44%; vs A1/A2 mean -1.77%
+    predicted_per_second: A1 28.13, B 29.51, A2 30.43; vs A2 -3.01%; vs A1/A2 mean +0.79%
+  original hash matches both controls: True
+    prompt_per_second: A1 58.56, B 58.49, A2 61.86; vs A2 -5.45%; vs A1/A2 mean -2.85%
+    predicted_per_second: A1 29.73, B 30.77, A2 30.93; vs A2 -0.54%; vs A1/A2 mean +1.43%
+  sampling hash matches both controls: True
+    prompt_per_second: A1 57.94, B 62.96, A2 63.16; vs A2 -0.32%; vs A1/A2 mean +3.97%
+    predicted_per_second: A1 30.12, B 32.18, A2 31.55; vs A2 +2.00%; vs A1/A2 mean +4.37%
+tg-locality-16-3-128
+  copy hash matches both controls: True
+    prompt_per_second: A1 196.55, B 193.51, A2 203.46; vs A2 -4.89%; vs A1/A2 mean -3.25%
+    predicted_per_second: A1 28.13, B 29.06, A2 30.43; vs A2 -4.49%; vs A1/A2 mean -0.75%
+  original hash matches both controls: True
+    prompt_per_second: A1 58.56, B 62.10, A2 61.86; vs A2 +0.38%; vs A1/A2 mean +3.13%
+    predicted_per_second: A1 29.73, B 29.91, A2 30.93; vs A2 -3.32%; vs A1/A2 mean -1.41%
+  sampling hash matches both controls: True
+    prompt_per_second: A1 57.94, B 61.59, A2 63.16; vs A2 -2.49%; vs A1/A2 mean +1.72%
+    predicted_per_second: A1 30.12, B 31.47, A2 31.55; vs A2 -0.24%; vs A1/A2 mean +2.07%
+tg-locality-8-1-128
+  copy hash matches both controls: True
+    prompt_per_second: A1 196.55, B 205.83, A2 203.46; vs A2 +1.16%; vs A1/A2 mean +2.91%
+    predicted_per_second: A1 28.13, B 29.78, A2 30.43; vs A2 -2.13%; vs A1/A2 mean +1.71%
+  original hash matches both controls: True
+    prompt_per_second: A1 58.56, B 57.69, A2 61.86; vs A2 -6.75%; vs A1/A2 mean -4.19%
+    predicted_per_second: A1 29.73, B 31.00, A2 30.93; vs A2 +0.21%; vs A1/A2 mean +2.19%
+  sampling hash matches both controls: True
+    prompt_per_second: A1 57.94, B 62.72, A2 63.16; vs A2 -0.71%; vs A1/A2 mean +3.57%
+    predicted_per_second: A1 30.12, B 32.77, A2 31.55; vs A2 +3.88%; vs A1/A2 mean +6.29%

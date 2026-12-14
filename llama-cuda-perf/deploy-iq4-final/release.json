@@ -1,0 +1,28 @@
+{
+  "label": "finalsix5-1280-32-qsa4fused",
+  "budget": 1280,
+  "changed": [
+    "libggml-cuda.so.1.2.0",
+    "libllama.so.1.1.1"
+  ],
+  "weights": [
+    [
+      "/opt/llama/lib/llama.cpp/models/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+      3407894,
+      20516282464,
+      1797216803470723968
+    ],
+    [
+      "/opt/llama/lib/llama.cpp/models/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+      3407895,
+      11520258240,
+      1797216897709895946
+    ]
+  ],
+  "reference": {
+    "copy": "f9ba97180c03a9202d3e03f8765e954d696ed1d7e80fd986f7d98db8e4902cba",
+    "original": "cf18060e8b53f35f343e2babff885ea9430c6725c68f6c1ddd08be57962fe5cf",
+    "sampling": "fd025338a53ed9987f9930d3bab5e1858ab112aaf809d2ad23d0c9f426eb27db",
+    "long16384": "ff11086b41919055be4516be2cf8c94c9f363d257c8f169cf5fe6b3a83a2010c"
+  }
+}

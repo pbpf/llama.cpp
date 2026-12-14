@@ -1,0 +1,5 @@
+pinnew1 ready in 10.8s, GPU 5721 MiB
+pinnew1 copy #1: pp440 239.47 t/s, tg192 32.09 t/s, 7.81s, draft 0/0, GPU 5819 MiB
+pinnew1 original #1: pp69 71.60 t/s, tg192 35.45 t/s, 6.38s, draft 0/0, GPU 5843 MiB
+pinnew1 sampling #1: pp69 64.81 t/s, tg192 31.57 t/s, 7.14s, draft 0/0, GPU 5843 MiB
+pinnew1 long16384 #1: pp16384 264.69 t/s, tg192 28.59 t/s, 68.62s, draft 0/0, GPU 5843 MiB

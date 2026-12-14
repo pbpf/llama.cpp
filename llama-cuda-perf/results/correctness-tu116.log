@@ -1,0 +1,27 @@
+ggml_cuda_init: found 1 CUDA devices (Total VRAM: 5929 MiB):
+  Device 0: NVIDIA GeForce GTX 1660 Ti, compute capability 7.5, VMM: yes, VRAM: 5929 MiB
+The following devices will have suboptimal performance due to a lack of tensor cores:
+  Device 0: NVIDIA GeForce GTX 1660 Ti
+Consider compiling with CUDA 12, -DCMAKE_CUDA_ARCHITECTURES="61-virtual;80-virtual" and -DGGML_CUDA_FORCE_MMQ=ON to force the use of the Pascal code for Turing (CUDA 13 cannot compile for compute_61).
+Testing 3 devices
+
+Backend 1/3: CUDA0
+  Device description: NVIDIA GeForce GTX 1660 Ti
+  Device memory: 5929 MB (5849 MB free)
+
+  MUL_MAT(name=q8_0_256x1x256,type=f32,ne=[256,1,1,1],op_params=[],sources=q8_0[256,256,1,1],f32[256,1,1,1]): [1;32mOK[0m
+  MUL_MAT(name=q8_0_259x1x288,type=f32,ne=[259,1,1,1],op_params=[],sources=q8_0[288,259,1,1],f32[288,1,1,1]): [1;32mOK[0m
+  MUL_MAT(name=q8_0_2048x1x2048,type=f32,ne=[2048,1,1,1],op_params=[],sources=q8_0[2048,2048,1,1],f32[2048,1,1,1]): [1;32mOK[0m
+  MUL_MAT(name=q8_0_4096x1x2048,type=f32,ne=[4096,1,1,1],op_params=[],sources=q8_0[2048,4096,1,1],f32[2048,1,1,1]): [1;32mOK[0m
+  MUL_MAT(name=q8_0_32769x1x2048,type=f32,ne=[32769,1,1,1],op_params=[],sources=q8_0[2048,32769,1,1],f32[2048,1,1,1]): [1;32mOK[0m
+  MUL_MAT(name=q8_0_1024x512x2048,type=f32,ne=[1024,512,1,1],op_params=[],sources=q8_0[2048,1024,1,1],f32[2048,512,1,1]): [1;32mOK[0m
+  MUL_MAT(name=q4_K_2048x69x2048,type=f32,ne=[2048,69,1,1],op_params=[],sources=q4_K[2048,2048,1,1],f32[2048,69,1,1]): [1;32mOK[0m
+  MUL_MAT(name=q4_K_2048x440x2048,type=f32,ne=[2048,440,1,1],op_params=[],sources=q4_K[2048,2048,1,1],f32[2048,440,1,1]): [1;32mOK[0m
+  8/8 tests passed
+  Backend CUDA0: [1;32mOK[0m
+Backend 2/3: BLAS
+  Skipping
+Backend 3/3: CPU
+  Skipping
+3/3 backends passed
+[1;32mOK[0m

@@ -1,0 +1,5 @@
+probe-1280-32-clocked ready in 4.3s, GPU 5676 MiB
+probe-1280-32-clocked copy #1: pp440 284.63 t/s, tg192 40.13 t/s, 6.32s, draft 0/0, GPU 5774 MiB
+probe-1280-32-clocked original #1: pp69 74.68 t/s, tg192 38.24 t/s, 5.94s, draft 0/0, GPU 5800 MiB
+probe-1280-32-clocked sampling #1: pp69 75.97 t/s, tg192 38.05 t/s, 5.95s, draft 0/0, GPU 5826 MiB
+probe-1280-32-clocked long16384 #1: pp16384 287.03 t/s, tg192 33.60 t/s, 62.79s, draft 0/0, GPU 5826 MiB

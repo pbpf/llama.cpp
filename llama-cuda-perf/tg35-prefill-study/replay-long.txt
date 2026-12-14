@@ -1,0 +1,15 @@
+tg35-prefill-full-long: 16410 prefill/warm tokens, 7640 decode layer calls.
+Large-ubatch routes available for 39/40 cache layers.
+Stock H2D 0.0368, CPU 0.3307 GiB/tok
+replace: 48 configurations. Lower estimated traffic time is better.
+  (32, 0.25, 0): traffic proxy +0.80%; H2D 0.0393+0.0011 seed; CPU 0.3243
+  (32, 0.25, 32): traffic proxy +0.98%; H2D 0.0394+0.0011 seed; CPU 0.3249
+  (32, 0.5, 0): traffic proxy +1.17%; H2D 0.0384+0.0021 seed; CPU 0.3254
+  (512, 0.25, 0): traffic proxy +1.22%; H2D 0.0396+0.0011 seed; CPU 0.3254
+  (2048, 0.25, 0): traffic proxy +1.23%; H2D 0.0396+0.0011 seed; CPU 0.3255
+merge: 90 configurations. Lower estimated traffic time is better.
+  (32, 0.25, 0): traffic proxy -0.08%; H2D 0.0367+0.0005 seed; CPU 0.3293
+  (16, 0.25, 0): traffic proxy -0.01%; H2D 0.0367+0.0006 seed; CPU 0.3295
+  (32, 0.0625, 0): traffic proxy -0.00%; H2D 0.0368+0.0001 seed; CPU 0.3305
+  (16, 0.125, 0): traffic proxy +0.02%; H2D 0.0368+0.0002 seed; CPU 0.3303
+  (16, 0.125, 32): traffic proxy +0.04%; H2D 0.0368+0.0002 seed; CPU 0.3304

@@ -1,0 +1,6 @@
+nar3 ready in 3.9s, GPU 5689 MiB
+nar3 copy #1: pp440 235.74 t/s, tg192 30.98 t/s, 8.05s, draft 0/0, GPU 5787 MiB
+nar3 original #1: pp69 71.00 t/s, tg192 33.24 t/s, 6.75s, draft 0/0, GPU 5811 MiB
+nar3 sampling #1: pp69 51.66 t/s, tg192 32.45 t/s, 7.25s, draft 0/0, GPU 5811 MiB
+nar3 long16384 #1: pp16384 254.78 t/s, tg192 30.32 t/s, 70.64s, draft 0/0, GPU 5811 MiB
+bench.sh: line 13: t: command not found

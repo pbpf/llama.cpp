@@ -1,0 +1,1 @@
+80000 single-token, paired and four-token plans passed

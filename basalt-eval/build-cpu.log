@@ -1,0 +1,51 @@
+ninja: Entering directory `cpu-diag'
+[1/50] Building CXX object CMakeFiles/platform.dir/src/platform/file.cpp.o
+[2/50] Building CXX object CMakeFiles/platform.dir/src/platform/direct_file.cpp.o
+[3/50] Building CXX object CMakeFiles/platform.dir/src/platform/process.cpp.o
+[4/50] Building CXX object CMakeFiles/platform.dir/src/platform/mapped_file.cpp.o
+[5/50] Building CXX object CMakeFiles/platform.dir/src/platform/memory_advise.cpp.o
+[6/50] Building CXX object CMakeFiles/platform.dir/src/platform/dynlib.cpp.o
+[7/50] Building CXX object CMakeFiles/platform.dir/src/platform/memory_available.cpp.o
+[8/50] Building CXX object CMakeFiles/platform.dir/src/platform/memory.cpp.o
+[9/50] Building CXX object CMakeFiles/platform.dir/src/platform/system.cpp.o
+[10/50] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/expert.cpp.o
+[11/50] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/cpu_quota.cpp.o
+[12/50] Building CXX object CMakeFiles/platform.dir/src/platform/cpu.cpp.o
+[13/50] Linking CXX static library libplatform.a
+[14/50] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/q2_avx2_vnni.cpp.o
+[15/50] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/q2_avx2.cpp.o
+[16/50] Building C object CMakeFiles/ggml_quants.dir/src/kernels/cpu/ggml/ggml_quants.c.o
+[17/50] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/expert_layout.cpp.o
+[18/50] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/pool.cpp.o
+[19/50] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/native_expert.cpp.o
+[20/50] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/nvfp4_avx512.cpp.o
+[21/50] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/nvfp4_avx2.cpp.o
+[22/50] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/nvfp4_avx2_dpbusd.cpp.o
+[23/50] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/nvfp4_avx2_vnni.cpp.o
+[24/50] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/mxfp4_avx512.cpp.o
+[25/50] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/mxfp4_avx2.cpp.o
+[26/50] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/mxfp4_avx2_vnni.cpp.o
+[27/50] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/iq1_avx2.cpp.o
+[28/50] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/kq_avx1.cpp.o
+[29/50] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/iq1_avx2_vnni.cpp.o
+[30/50] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/ggml/ggml_cpu_dispatch.cpp.o
+[31/50] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/exl3_cpu.cpp.o
+[32/50] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/iq_avx512.cpp.o
+[33/50] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/exl3_avx2.cpp.o
+[34/50] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/kq_avx2.cpp.o
+[35/50] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/stq_pair_cpu.cpp.o
+[36/50] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/exl3_avx512.cpp.o
+[37/50] Linking C static library libggml_quants.a
+[38/50] Building C object CMakeFiles/ggml_dots_avx2.dir/src/kernels/cpu/ggml/ggml_cpu_dots.c.o
+[39/50] Building C object CMakeFiles/ggml_dots_avx512.dir/src/kernels/cpu/ggml/ggml_cpu_dots.c.o
+[40/50] Building CXX object CMakeFiles/doctor_test.dir/tests/program/doctor_test.cpp.o
+[41/50] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/stq_pair_avx512.cpp.o
+[42/50] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/stq_pair_avx2.cpp.o
+[43/50] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/stq_pair_avx2_vnni.cpp.o
+[44/50] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/iq_avx2.cpp.o
+[45/50] Building CXX object CMakeFiles/doctor_test.dir/src/program/cli/doctor.cpp.o
+[46/50] Linking CXX executable doctor_test
+[47/50] Building CXX object CMakeFiles/kernels_cpu.dir/src/kernels/cpu/iq_avx2_vnni.cpp.o
+[48/50] Linking CXX static library libkernels_cpu.a
+[49/50] Building CXX object CMakeFiles/kq_cpu_rows_test.dir/tests/kernels/cpu/kq_cpu_rows_test.cpp.o
+[50/50] Linking CXX executable kq_cpu_rows_test

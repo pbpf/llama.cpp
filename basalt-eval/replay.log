@@ -1,0 +1,31 @@
+Packing active experts in RAM
+Ready
+page check 66918023
+llama	copy	8	3	15.436045	0	0
+llama	original	8	3	13.762030	0	0
+llama	sampling	8	3	13.405082	0	0
+llama	long	8	3	14.508849	0	0
+
+page check 66520754
+basalt	copy	8	3	14.400968	0	0
+basalt	original	8	3	13.681419	0	0
+basalt	sampling	8	3	15.502633	0	0
+basalt	long	8	3	14.379253	0	0
+
+validation n= 1466368 cosine= 0.9999999999999649 rel_l2= 1.1770989254200805e-07 max_abs= 1.430511474609375e-06
+pass 1 B 23:09:43
+page check 497392395
+pass 2 A 23:09:53
+page check 500395373
+pass 3 A 23:10:03
+page check 500395373
+pass 4 B 23:10:14
+page check 497392395
+pass 5 A 23:10:24
+page check 500395373
+pass 6 B 23:10:34
+page check 497392395
+pass 7 B 23:10:45
+page check 497392395
+pass 8 A 23:10:55
+page check 500395373

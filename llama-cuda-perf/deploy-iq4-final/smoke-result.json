@@ -1,0 +1,19 @@
+{
+  "default_reasoning": true,
+  "finish": "stop",
+  "answer": {
+    "total": 60,
+    "max_stations": [
+      "B",
+      "D"
+    ]
+  },
+  "usage": {
+    "completion_tokens": 124,
+    "prompt_tokens": 91,
+    "total_tokens": 215,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  }
+}

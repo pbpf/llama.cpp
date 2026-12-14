@@ -1,0 +1,4 @@
+screen-A3 ready in 4.6s, GPU 5729 MiB
+screen-A3 copy #1: pp440 79.32 t/s, tg192 37.99 t/s, 10.59s, draft 92/98, GPU 5865 MiB
+screen-A3 original #1: pp69 64.72 t/s, tg192 32.80 t/s, 6.91s, draft 73/117, GPU 5865 MiB
+screen-A3 sampling #1: pp69 59.70 t/s, tg192 33.81 t/s, 6.83s, draft 76/114, GPU 5895 MiB

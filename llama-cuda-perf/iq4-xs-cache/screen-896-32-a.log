@@ -1,0 +1,5 @@
+screen-896-32-a ready in 4.3s, GPU 5292 MiB
+screen-896-32-a copy #1: pp440 251.99 t/s, tg192 34.56 t/s, 7.30s, draft 0/0, GPU 5390 MiB
+screen-896-32-a original #1: pp69 53.46 t/s, tg192 33.76 t/s, 6.98s, draft 0/0, GPU 5416 MiB
+screen-896-32-a sampling #1: pp69 73.77 t/s, tg192 34.46 t/s, 6.51s, draft 0/0, GPU 5416 MiB
+screen-896-32-a long16384 #1: pp16384 286.29 t/s, tg192 32.56 t/s, 63.13s, draft 0/0, GPU 5416 MiB

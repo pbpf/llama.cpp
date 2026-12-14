@@ -1,0 +1,96 @@
+free-A1 2026-12-14T06:57:34+08:00
+free-A1 ready in 3.6s, GPU 5781 MiB
+free-A1 copy #1: pp440 245.25 t/s, tg192 31.80 t/s, 7.82s, draft 0/0, GPU 5887 MiB
+free-A1 original #1: pp69 72.43 t/s, tg192 32.57 t/s, 6.84s, draft 0/0, GPU 5909 MiB
+free-A1 sampling #1: pp69 71.88 t/s, tg192 35.02 t/s, 6.43s, draft 0/0, GPU 5909 MiB
+free-A1 long16384 #1: pp16384 265.24 t/s, tg192 29.11 t/s, 68.36s, draft 0/0, GPU 5909 MiB
+free-A1.routes 31551 Counter({0: 7640, 1: 7640, 2: 7640, 3: 7640, -1: 991})
+run              case           PP      TG    step      p95    max >60ms same MiB     hash
+free-A1          copy        245.25   31.80   32.37   35.57   56.0    0  192  5887   9ccb1c7a6a
+free-A1          original     72.43   32.57   34.05   40.22  133.1    1  192  5909   9682a6d3d5
+free-A1          sampling     71.88   35.02   35.43   32.79   49.0    0  192  5909   b06b5af2a2
+free-A1          long16384   265.24   29.11   30.78   41.59  146.4    4  192  5909   ba37a299a9
+free-B1 2026-12-14T06:59:09+08:00
+free-B1 ready in 3.6s, GPU 5781 MiB
+free-B1 copy #1: pp440 238.85 t/s, tg192 26.27 t/s, 9.13s, draft 0/0, GPU 5887 MiB
+free-B1 original #1: pp69 37.58 t/s, tg192 33.12 t/s, 7.63s, draft 0/0, GPU 5909 MiB
+free-B1 sampling #1: pp69 74.71 t/s, tg192 34.03 t/s, 6.56s, draft 0/0, GPU 5909 MiB
+free-B1 long16384 #1: pp16384 264.01 t/s, tg192 30.15 t/s, 68.42s, draft 0/0, GPU 5909 MiB
+free-B1.routes 31551 Counter({0: 7640, 1: 7640, 2: 7640, 3: 7640, -1: 991})
+run              case           PP      TG    step      p95    max >60ms same MiB     hash
+free-B1          copy        238.85   26.27   33.26   75.86  477.0   11   15  5887   a50da878f3
+free-B1          original     37.58   33.12   34.01   36.72  102.4    1  112  5909   fa3ca0c0e4
+free-B1          sampling     74.71   34.03   35.14   36.46   80.6    1   49  5909   6eb02cad8e
+free-B1          long16384   264.01   30.15   30.93   39.57   61.1    1    3  5909   a974e018db
+free-B2 2026-12-14T07:00:46+08:00
+free-B2 ready in 3.6s, GPU 5781 MiB
+free-B2 copy #1: pp440 240.35 t/s, tg192 30.88 t/s, 8.03s, draft 0/0, GPU 5887 MiB
+free-B2 original #1: pp69 55.97 t/s, tg192 35.14 t/s, 6.69s, draft 0/0, GPU 5909 MiB
+free-B2 sampling #1: pp69 65.72 t/s, tg192 34.07 t/s, 6.67s, draft 0/0, GPU 5909 MiB
+free-B2 long16384 #1: pp16384 263.95 t/s, tg192 31.09 t/s, 68.24s, draft 0/0, GPU 5909 MiB
+free-B2.routes 31551 Counter({0: 7640, 1: 7640, 2: 7640, 3: 7640, -1: 991})
+run              case           PP      TG    step      p95    max >60ms same MiB     hash
+free-B2          copy        240.35   30.88   33.58   38.65  258.5    3   15  5887   a50da878f3
+free-B2          original     55.97   35.14   35.36   32.78   40.1    0  112  5909   fa3ca0c0e4
+free-B2          sampling     65.72   34.07   35.87   33.62  169.5    2   49  5909   6eb02cad8e
+free-B2          long16384   263.95   31.09   31.62   36.32   56.8    0    3  5909   a974e018db
+free-A2 2026-12-14T07:02:21+08:00
+free-A2 ready in 3.6s, GPU 5781 MiB
+free-A2 copy #1: pp440 240.96 t/s, tg192 33.66 t/s, 7.52s, draft 0/0, GPU 5887 MiB
+free-A2 original #1: pp69 67.65 t/s, tg192 33.39 t/s, 6.76s, draft 0/0, GPU 5909 MiB
+free-A2 sampling #1: pp69 70.85 t/s, tg192 36.31 t/s, 6.25s, draft 0/0, GPU 5909 MiB
+free-A2 long16384 #1: pp16384 265.85 t/s, tg192 31.89 t/s, 67.64s, draft 0/0, GPU 5909 MiB
+free-A2.routes 31551 Counter({0: 7640, 1: 7640, 2: 7640, 3: 7640, -1: 991})
+run              case           PP      TG    step      p95    max >60ms same MiB     hash
+free-A2          copy        240.96   33.66   34.11   34.10   39.3    0  192  5887   9ccb1c7a6a
+free-A2          original     67.65   33.39   34.72   35.99  151.4    1  192  5909   9682a6d3d5
+free-A2          sampling     70.85   36.31   36.90   31.32   45.9    0  192  5909   b06b5af2a2
+free-A2          long16384   265.85   31.89   32.27   34.62   45.1    0  192  5909   ba37a299a9
+fixed-B1 2026-12-14T07:03:54+08:00
+fixed-B1 ready in 3.5s, GPU 5781 MiB
+fixed-B1 copy #1: pp440 245.14 t/s, tg192 31.71 t/s, 7.84s, draft 0/0, GPU 5887 MiB
+fixed-B1 original #1: pp69 74.59 t/s, tg192 35.02 t/s, 6.40s, draft 0/0, GPU 5909 MiB
+fixed-B1 sampling #1: pp69 74.94 t/s, tg192 36.13 t/s, 6.23s, draft 0/0, GPU 5909 MiB
+fixed-B1 long16384 #1: pp16384 264.29 t/s, tg192 30.48 t/s, 68.29s, draft 0/0, GPU 5909 MiB
+fixed-B1.routes 31551 Counter({0: 7640, 1: 7640, 2: 7640, 3: 7640, -1: 991})
+run              case           PP      TG    step      p95    max >60ms same MiB     hash
+fixed-B1         copy        245.14   31.71   33.16   38.55   98.4    3  187  5887   9ccb1c7a6a
+fixed-B1         original     74.59   35.02   35.11   33.52   39.5    0  187  5909   9682a6d3d5
+fixed-B1         sampling     74.94   36.13   37.22   34.54   48.1    0  171  5909   b06b5af2a2
+fixed-B1         long16384   264.29   30.48   31.16   37.38   69.9    1  185  5909   ba37a299a9
+fixed-A1 2026-12-14T07:05:28+08:00
+fixed-A1 ready in 3.7s, GPU 5781 MiB
+fixed-A1 copy #1: pp440 237.57 t/s, tg192 30.97 t/s, 8.04s, draft 0/0, GPU 5887 MiB
+fixed-A1 original #1: pp69 64.80 t/s, tg192 31.54 t/s, 7.14s, draft 0/0, GPU 5909 MiB
+fixed-A1 sampling #1: pp69 67.30 t/s, tg192 31.46 t/s, 7.11s, draft 0/0, GPU 5909 MiB
+fixed-A1 long16384 #1: pp16384 264.46 t/s, tg192 28.86 t/s, 68.60s, draft 0/0, GPU 5909 MiB
+fixed-A1.routes 31551 Counter({0: 7640, 1: 7640, 2: 7640, 3: 7640, -1: 991})
+run              case           PP      TG    step      p95    max >60ms same MiB     hash
+fixed-A1         copy        237.57   30.97   31.64   38.03   43.2    0  192  5887   9ccb1c7a6a
+fixed-A1         original     64.80   31.54   32.10   38.62   58.1    0  192  5909   9682a6d3d5
+fixed-A1         sampling     67.30   31.46   33.30   44.72   60.5    1  192  5909   b06b5af2a2
+fixed-A1         long16384   264.46   28.86   29.27   40.10   57.5    0  192  5909   ba37a299a9
+fixed-A2 2026-12-14T07:07:05+08:00
+fixed-A2 ready in 3.7s, GPU 5781 MiB
+fixed-A2 copy #1: pp440 240.43 t/s, tg192 31.92 t/s, 7.83s, draft 0/0, GPU 5887 MiB
+fixed-A2 original #1: pp69 71.85 t/s, tg192 32.69 t/s, 6.83s, draft 0/0, GPU 5909 MiB
+fixed-A2 sampling #1: pp69 68.88 t/s, tg192 29.84 t/s, 7.42s, draft 0/0, GPU 5909 MiB
+fixed-A2 long16384 #1: pp16384 264.39 t/s, tg192 28.72 t/s, 68.64s, draft 0/0, GPU 5909 MiB
+fixed-A2.routes 31551 Counter({0: 7640, 1: 7640, 2: 7640, 3: 7640, -1: 991})
+run              case           PP      TG    step      p95    max >60ms same MiB     hash
+fixed-A2         copy        240.43   31.92   32.44   36.59   48.6    0  192  5887   9ccb1c7a6a
+fixed-A2         original     71.85   32.69   33.63   39.82   56.2    0  192  5909   9682a6d3d5
+fixed-A2         sampling     68.88   29.84   31.70   45.66  190.1    1  192  5909   b06b5af2a2
+fixed-A2         long16384   264.39   28.72   29.15   39.64   55.6    0  192  5909   ba37a299a9
+fixed-B2 2026-12-14T07:08:41+08:00
+fixed-B2 ready in 3.7s, GPU 5781 MiB
+fixed-B2 copy #1: pp440 238.55 t/s, tg192 29.61 t/s, 8.31s, draft 0/0, GPU 5887 MiB
+fixed-B2 original #1: pp69 68.85 t/s, tg192 31.71 t/s, 7.04s, draft 0/0, GPU 5909 MiB
+fixed-B2 sampling #1: pp69 64.84 t/s, tg192 32.35 t/s, 6.99s, draft 0/0, GPU 5909 MiB
+fixed-B2 long16384 #1: pp16384 264.59 t/s, tg192 28.98 t/s, 68.54s, draft 0/0, GPU 5909 MiB
+fixed-B2.routes 31551 Counter({0: 7640, 1: 7640, 2: 7640, 3: 7640, -1: 991})
+run              case           PP      TG    step      p95    max >60ms same MiB     hash
+fixed-B2         copy        238.55   29.61   30.91   40.79  165.1    1  187  5887   9ccb1c7a6a
+fixed-B2         original     68.85   31.71   32.41   40.42   48.1    0  187  5909   9682a6d3d5
+fixed-B2         sampling     64.84   32.35   32.77   36.56   48.9    0  171  5909   b06b5af2a2
+fixed-B2         long16384   264.59   28.98   30.66   41.87  122.8    4  185  5909   ba37a299a9

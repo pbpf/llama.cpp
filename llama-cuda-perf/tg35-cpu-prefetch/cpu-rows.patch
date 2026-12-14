@@ -1,0 +1,110 @@
+--- a/ggml/src/ggml-cpu/ggml-cpu.c
++++ b/ggml/src/ggml-cpu/ggml-cpu.c
+@@ -1691,18 +1691,25 @@
+ }
+ 
+ static int ggml_cpu_expert_prefetch_rows = 0;
+-
+-static inline void ggml_cpu_prefetch_expert_row(const char * weights, int64_t row, int64_t end, size_t stride) {
++static int ggml_cpu_expert_row_tuning = 0;
++
++static inline void ggml_cpu_prefetch_expert_row(const char * weights, int64_t row, int64_t end, size_t stride, bool q5_down) {
+ #if defined(__GNUC__) || defined(__clang__)
+     const int ahead = ggml_cpu_expert_prefetch_rows;
+     if (ahead > 0 && row + ahead < end) {
+         const char * next = weights + (row + ahead)*stride;
+-        for (size_t byte = 0; byte < stride; byte += 128) {
+-            __builtin_prefetch(next + byte, 0, 1);
+-        }
+-    }
+-#else
+-    GGML_UNUSED_VARS(weights, row, end, stride);
++        if (q5_down) {
++            // A 512-element Q5_K row occupies 352 bytes.
++            __builtin_prefetch(next, 0, 1);
++            __builtin_prefetch(next + 256, 0, 1);
++        } else {
++            for (size_t byte = 0; byte < stride; byte += 128) {
++                __builtin_prefetch(next + byte, 0, 1);
++            }
++        }
++    }
++#else
++    GGML_UNUSED_VARS(weights, row, end, stride, q5_down);
+ #endif
+ }
+ 
+@@ -1722,6 +1729,8 @@
+     const ggml_vec_dot_t dot = type_traits_cpu[src0->type].vec_dot;
+     const bool convert = src1->type != vec_type;
+     const size_t vec_bytes = ggml_row_size(vec_type, k);
++    const bool q5_down = ggml_cpu_expert_row_tuning != 0 && src0->type == GGML_TYPE_Q5_K &&
++                         k == 512 && src0->nb[1] == 2*sizeof(block_q5_K);
+ 
+     int active_slots[32];
+     int32_t experts[32];
+@@ -1746,16 +1755,27 @@
+         const int64_t end = (((ith + 1) * (k/block))/nth)*block;
+         const size_t off = (start/block)*ggml_type_size(vec_type);
+         const ggml_from_float_t quantize = type_traits_cpu[vec_type].from_float;
+-        for (int64_t row = 0; row < src1->ne[1]; ++row) {
+-            if (src1->ne[1] != 1 && experts[row] < 0) {
+-                continue;
+-            }
+-            const char * input = (const char *) src1->data + row*src1->nb[1] + start*src1->nb[0];
+-            char * output = (char *) params->wdata + row*vec_bytes + off;
+-            if (src1->type == GGML_TYPE_BF16) {
+-                ggml_cpu_bf16_to_vec_dot_type((const ggml_bf16_t *) input, output, end - start, vec_type);
+-            } else {
+-                quantize((const float *) input, output, end - start);
++        if (ggml_cpu_expert_row_tuning == 2 && src1->type == GGML_TYPE_F32 &&
++                vec_type == GGML_TYPE_Q8_K && src1->ne[1] > 1 && k/block < nth) {
++            // Keep each short activation row on one worker.
++            for (int i = ith; i < count; i += nth) {
++                const int row = active_slots[i];
++                const char * input = (const char *) src1->data + row*src1->nb[1];
++                char * output = (char *) params->wdata + row*vec_bytes;
++                quantize((const float *) input, output, k);
++            }
++        } else {
++            for (int64_t row = 0; row < src1->ne[1]; ++row) {
++                if (src1->ne[1] != 1 && experts[row] < 0) {
++                    continue;
++                }
++                const char * input = (const char *) src1->data + row*src1->nb[1] + start*src1->nb[0];
++                char * output = (char *) params->wdata + row*vec_bytes + off;
++                if (src1->type == GGML_TYPE_BF16) {
++                    ggml_cpu_bf16_to_vec_dot_type((const ggml_bf16_t *) input, output, end - start, vec_type);
++                } else {
++                    quantize((const float *) input, output, end - start);
++                }
+             }
+         }
+         ggml_barrier(params->threadpool);
+@@ -1773,7 +1793,7 @@
+                                     (const char *) src1->data + vec_row*src1->nb[1];
+         float * output = (float *) ((char *) dst->data + slot*dst->nb[1]);
+         for (int64_t row = start_row; row < end_row; ++row) {
+-            ggml_cpu_prefetch_expert_row(weights, row, end_row, src0->nb[1]);
++            ggml_cpu_prefetch_expert_row(weights, row, end_row, src0->nb[1], q5_down);
+             dot(k, output + row, 0, weights + row*src0->nb[1], 0, vec, 0, 1);
+         }
+         if (second) {
+@@ -1782,7 +1802,7 @@
+             float * output2 = (float *) ((char *) second->data + slot*second->nb[1]);
+             const ggml_vec_dot_t dot2 = type_traits_cpu[second_weights->type].vec_dot;
+             for (int64_t row = start_row; row < end_row; ++row) {
+-                ggml_cpu_prefetch_expert_row(weights2, row, end_row, second_weights->nb[1]);
++                ggml_cpu_prefetch_expert_row(weights2, row, end_row, second_weights->nb[1], false);
+                 dot2(k, output2 + row, 0, weights2 + row*second_weights->nb[1], 0, vec, 0, 1);
+             }
+         }
+@@ -4263,6 +4283,8 @@
+             ggml_cpu_fuse_single_token_experts = (env != NULL && atoi(env) == 1);
+             env = getenv("GGML_CPU_SINGLE_TOKEN_EXPERT_THREADS");
+             ggml_cpu_single_token_expert_threads = env ? atoi(env) : 0;
++            env = getenv("GGML_CPU_EXPERT_ROW_TUNING");
++            ggml_cpu_expert_row_tuning = env ? atoi(env) : 0;
+             env = getenv("GGML_CPU_EXPERT_PREFETCH_ROWS");
+             ggml_cpu_expert_prefetch_rows = env ? atoi(env) : 0;
+         }

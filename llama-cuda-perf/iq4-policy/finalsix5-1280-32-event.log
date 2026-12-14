@@ -1,0 +1,5 @@
+finalsix5-1280-32-event ready in 4.1s, GPU 5676 MiB
+finalsix5-1280-32-event copy #1: pp440 260.31 t/s, tg192 39.47 t/s, 6.55s, draft 0/0, GPU 5774 MiB
+finalsix5-1280-32-event original #1: pp69 72.92 t/s, tg192 36.81 t/s, 6.15s, draft 0/0, GPU 5800 MiB
+finalsix5-1280-32-event sampling #1: pp69 77.51 t/s, tg192 38.21 t/s, 5.91s, draft 0/0, GPU 5810 MiB
+finalsix5-1280-32-event long16384 #1: pp16384 279.63 t/s, tg192 37.67 t/s, 63.69s, draft 0/0, GPU 5810 MiB

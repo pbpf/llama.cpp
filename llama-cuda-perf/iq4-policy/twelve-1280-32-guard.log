@@ -1,0 +1,5 @@
+twelve-1280-32-guard ready in 4.2s, GPU 5676 MiB
+twelve-1280-32-guard copy #1: pp440 274.50 t/s, tg192 18.71 t/s, 11.83s, draft 0/0, GPU 5774 MiB
+twelve-1280-32-guard original #1: pp69 72.32 t/s, tg192 19.90 t/s, 10.58s, draft 0/0, GPU 5800 MiB
+twelve-1280-32-guard sampling #1: pp69 71.69 t/s, tg192 18.27 t/s, 11.44s, draft 0/0, GPU 5800 MiB
+twelve-1280-32-guard long16384 #1: pp16384 294.47 t/s, tg192 27.36 t/s, 62.64s, draft 0/0, GPU 5800 MiB

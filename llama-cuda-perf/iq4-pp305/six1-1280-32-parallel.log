@@ -1,0 +1,5 @@
+six1-1280-32-parallel ready in 4.2s, GPU 5676 MiB
+six1-1280-32-parallel copy #1: pp440 274.12 t/s, tg192 38.87 t/s, 6.54s, draft 0/0, GPU 5774 MiB
+six1-1280-32-parallel original #1: pp69 78.20 t/s, tg192 38.05 t/s, 5.92s, draft 0/0, GPU 5800 MiB
+six1-1280-32-parallel sampling #1: pp69 76.14 t/s, tg192 38.15 t/s, 5.93s, draft 0/0, GPU 5826 MiB
+six1-1280-32-parallel long16384 #1: pp16384 292.12 t/s, tg192 33.89 t/s, 61.75s, draft 0/0, GPU 5826 MiB

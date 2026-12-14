@@ -1,0 +1,20 @@
+tg-early-select-A1 ready in 3.0s, GPU 5743 MiB
+tg-early-select-A1 copy #1: pp440 203.48 t/s, tg192 30.20 t/s, 8.50s, draft 0/0, GPU 5849 MiB
+tg-early-select-A1 original #1: pp69 62.77 t/s, tg192 31.84 t/s, 7.12s, draft 0/0, GPU 5871 MiB
+tg-early-select-A1 sampling #1: pp69 63.18 t/s, tg192 32.35 t/s, 7.02s, draft 0/0, GPU 5871 MiB
+tg-early-select-up5 ready in 2.7s, GPU 5743 MiB
+tg-early-select-up5 copy #1: pp440 206.59 t/s, tg192 30.16 t/s, 8.48s, draft 0/0, GPU 5849 MiB
+tg-early-select-up5 original #1: pp69 63.13 t/s, tg192 30.74 t/s, 7.33s, draft 0/0, GPU 5871 MiB
+tg-early-select-up5 sampling #1: pp69 63.08 t/s, tg192 32.55 t/s, 6.98s, draft 0/0, GPU 5871 MiB
+tg-early-select-no6 ready in 2.6s, GPU 5743 MiB
+tg-early-select-no6 copy #1: pp440 205.78 t/s, tg192 29.30 t/s, 8.67s, draft 0/0, GPU 5849 MiB
+tg-early-select-no6 original #1: pp69 61.97 t/s, tg192 29.27 t/s, 7.66s, draft 0/0, GPU 5871 MiB
+tg-early-select-no6 sampling #1: pp69 63.49 t/s, tg192 31.57 t/s, 7.16s, draft 0/0, GPU 5871 MiB
+tg-early-select-up6 ready in 2.7s, GPU 5743 MiB
+tg-early-select-up6 copy #1: pp440 205.80 t/s, tg192 29.49 t/s, 8.63s, draft 0/0, GPU 5849 MiB
+tg-early-select-up6 original #1: pp69 62.35 t/s, tg192 29.55 t/s, 7.59s, draft 0/0, GPU 5871 MiB
+tg-early-select-up6 sampling #1: pp69 59.27 t/s, tg192 32.00 t/s, 7.15s, draft 0/0, GPU 5871 MiB
+tg-early-select-A2 ready in 2.7s, GPU 5743 MiB
+tg-early-select-A2 copy #1: pp440 205.52 t/s, tg192 29.80 t/s, 8.57s, draft 0/0, GPU 5849 MiB
+tg-early-select-A2 original #1: pp69 60.77 t/s, tg192 31.79 t/s, 7.16s, draft 0/0, GPU 5871 MiB
+tg-early-select-A2 sampling #1: pp69 63.30 t/s, tg192 33.15 t/s, 6.87s, draft 0/0, GPU 5871 MiB

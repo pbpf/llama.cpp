@@ -1,0 +1,7 @@
+2026-12-14T14:20:06 Confirmed idle {'Gemma4-E4B-qat-image': 'unloaded', 'Gemma4-E4B-uncensored': 'unloaded', 'Qwen3.5-0.8B-image': 'unloaded', 'Qwen4-35B-A3B-text-think': 'unloaded'}
+2026-12-14T14:20:08 Router ready 418491 new
+2026-12-14T14:20:12 Model loaded Qwen4-35B-A3B-text-think new
+2026-12-14T14:20:12 Worker 418532 loaded both verified shards, CUDA and tuning checked
+2026-12-14T14:20:16 Chat passed with default reasoning, stop and expected JSON {"total": 60, "max_stations": ["B", "D"]}
+2026-12-14T14:20:16 Verified new health ok UI 200 restarts 0
+2026-12-14T14:20:16 Installed new 418491

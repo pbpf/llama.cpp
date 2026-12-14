@@ -1,0 +1,5 @@
+cool-B1 ready in 3.7s, GPU 5781 MiB
+cool-B1 copy #1: pp440 225.63 t/s, tg192 30.32 t/s, 8.28s, draft 0/0, GPU 5887 MiB
+cool-B1 original #1: pp69 68.88 t/s, tg192 32.86 t/s, 6.85s, draft 0/0, GPU 5909 MiB
+cool-B1 sampling #1: pp69 66.87 t/s, tg192 34.71 t/s, 6.55s, draft 0/0, GPU 5909 MiB
+cool-B1 long16384 #1: pp16384 263.60 t/s, tg192 27.64 t/s, 69.10s, draft 0/0, GPU 5909 MiB

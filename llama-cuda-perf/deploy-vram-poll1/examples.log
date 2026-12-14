@@ -1,0 +1,5 @@
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/benchmark/Download/llama-cuda-perf/deploy-vram-poll1/examples-build
+[1/2] Building CXX object examples/convert-llama2c-to-ggml/CMakeFiles/llama-convert-llama2c-to-ggml.dir/convert-llama2c-to-ggml.cpp.o
+[2/2] Linking CXX executable bin/llama-convert-llama2c-to-ggml

@@ -1,0 +1,25 @@
+tg-early-all-verify-1-A ready in 2.8s, GPU 5743 MiB
+tg-early-all-verify-1-A copy #1: pp440 195.29 t/s, tg192 28.81 t/s, 8.90s, draft 0/0, GPU 5849 MiB
+tg-early-all-verify-1-A original #1: pp69 59.45 t/s, tg192 28.73 t/s, 7.83s, draft 0/0, GPU 5871 MiB
+tg-early-all-verify-1-A sampling #1: pp69 56.94 t/s, tg192 31.98 t/s, 7.21s, draft 0/0, GPU 5871 MiB
+tg-early-all-verify-1-B ready in 2.7s, GPU 5743 MiB
+tg-early-all-verify-1-B copy #1: pp440 193.23 t/s, tg192 27.28 t/s, 9.30s, draft 0/0, GPU 5849 MiB
+tg-early-all-verify-1-B original #1: pp69 58.26 t/s, tg192 28.47 t/s, 7.91s, draft 0/0, GPU 5871 MiB
+tg-early-all-verify-1-B sampling #1: pp69 61.00 t/s, tg192 28.84 t/s, 7.77s, draft 0/0, GPU 5871 MiB
+tg-early-all-verify-2-B ready in 2.7s, GPU 5743 MiB
+tg-early-all-verify-2-B copy #1: pp440 194.54 t/s, tg192 27.11 t/s, 9.32s, draft 0/0, GPU 5849 MiB
+tg-early-all-verify-2-B original #1: pp69 58.73 t/s, tg192 28.07 t/s, 8.00s, draft 0/0, GPU 5871 MiB
+tg-early-all-verify-2-B sampling #1: pp69 59.33 t/s, tg192 29.78 t/s, 7.60s, draft 0/0, GPU 5871 MiB
+tg-early-all-verify-2-A ready in 2.8s, GPU 5743 MiB
+tg-early-all-verify-2-A copy #1: pp440 197.66 t/s, tg192 27.41 t/s, 9.21s, draft 0/0, GPU 5849 MiB
+tg-early-all-verify-2-A original #1: pp69 59.17 t/s, tg192 28.27 t/s, 7.94s, draft 0/0, GPU 5871 MiB
+tg-early-all-verify-2-A sampling #1: pp69 58.66 t/s, tg192 30.71 t/s, 7.42s, draft 0/0, GPU 5871 MiB
+copy (440 prompt tokens), 2 pairs, 2 identical output hashes
+  prompt_per_second: 196.47 -> 193.89 (-1.32%), paired -1.1% -1.6%
+  predicted_per_second: 28.11 -> 27.20 (-3.27%), paired -5.3% -1.1%
+original (69 prompt tokens), 2 pairs, 2 identical output hashes
+  prompt_per_second: 59.31 -> 58.50 (-1.37%), paired -2.0% -0.7%
+  predicted_per_second: 28.50 -> 28.27 (-0.80%), paired -0.9% -0.7%
+sampling (69 prompt tokens), 2 pairs, 2 identical output hashes
+  prompt_per_second: 57.80 -> 60.16 (+4.09%), paired +7.1% +1.1%
+  predicted_per_second: 31.34 -> 29.31 (-6.48%), paired -9.8% -3.0%

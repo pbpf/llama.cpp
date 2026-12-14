@@ -1,0 +1,4 @@
+test-8_1 ready in 3.6s, GPU 5781 MiB
+test-8_1 copy #1: pp440 244.74 t/s, tg192 33.03 t/s, 7.60s, draft 0/0, GPU 5887 MiB
+test-8_1 original #1: pp69 74.04 t/s, tg192 35.50 t/s, 6.33s, draft 0/0, GPU 5909 MiB
+test-8_1 sampling #1: pp69 73.18 t/s, tg192 36.31 t/s, 6.22s, draft 0/0, GPU 5909 MiB

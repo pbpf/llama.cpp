@@ -1,0 +1,5 @@
+pre-1280-16-blend ready in 4.2s, GPU 5660 MiB
+pre-1280-16-blend copy #1: pp440 266.67 t/s, tg192 38.07 t/s, 6.68s, draft 0/0, GPU 5758 MiB
+pre-1280-16-blend original #1: pp69 81.01 t/s, tg192 39.54 t/s, 5.70s, draft 0/0, GPU 5784 MiB
+pre-1280-16-blend sampling #1: pp69 73.42 t/s, tg192 36.13 t/s, 6.25s, draft 0/0, GPU 5810 MiB
+pre-1280-16-blend long16384 #1: pp16384 281.55 t/s, tg192 34.74 t/s, 63.71s, draft 0/0, GPU 5810 MiB

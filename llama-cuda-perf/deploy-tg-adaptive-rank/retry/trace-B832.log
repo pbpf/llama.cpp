@@ -1,0 +1,5 @@
+trace-B832 ready in 4.1s, GPU 5747 MiB
+trace-B832 copy #1: pp440 217.86 t/s, tg192 32.61 t/s, 7.90s, draft 0/0, GPU 5853 MiB
+trace-B832 original #1: pp69 60.06 t/s, tg192 34.82 t/s, 6.66s, draft 0/0, GPU 5875 MiB
+trace-B832 sampling #1: pp69 71.72 t/s, tg192 32.52 t/s, 6.86s, draft 0/0, GPU 5875 MiB
+trace-B832 long16384 #1: pp16384 257.20 t/s, tg192 28.86 t/s, 70.35s, draft 0/0, GPU 5875 MiB

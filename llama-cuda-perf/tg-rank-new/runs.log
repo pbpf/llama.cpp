@@ -1,0 +1,42 @@
+screen-A1 2026-12-14T07:29:30+08:00
+screen-A1 ready in 4.7s, GPU 5729 MiB
+screen-A1 copy #1: pp440 82.98 t/s, tg192 37.01 t/s, 10.49s, draft 92/98, GPU 5865 MiB
+screen-A1 original #1: pp69 61.71 t/s, tg192 30.54 t/s, 7.40s, draft 73/117, GPU 5865 MiB
+screen-A1 sampling #1: pp69 50.12 t/s, tg192 30.93 t/s, 7.57s, draft 76/114, GPU 5895 MiB
+screen-B1 2026-12-14T07:30:02+08:00
+screen-B1 ready in 5.7s, GPU 5729 MiB
+screen-B1 copy #1: pp440 85.31 t/s, tg192 33.69 t/s, 10.85s, draft 86/104, GPU 5865 MiB
+screen-B1 original #1: pp69 61.01 t/s, tg192 29.81 t/s, 7.57s, draft 79/112, GPU 5865 MiB
+screen-B1 sampling #1: pp69 64.30 t/s, tg192 33.87 t/s, 6.74s, draft 80/111, GPU 5893 MiB
+core-A1 2026-12-14T07:30:35+08:00
+core-A1 ready in 4.2s, GPU 5781 MiB
+core-A1 copy #1: pp440 244.06 t/s, tg192 32.88 t/s, 7.63s, draft 0/0, GPU 5887 MiB
+core-A1 original #1: pp69 73.89 t/s, tg192 33.03 t/s, 6.74s, draft 0/0, GPU 5909 MiB
+core-A1 sampling #1: pp69 73.90 t/s, tg192 35.42 t/s, 6.35s, draft 0/0, GPU 5909 MiB
+core-A1 long16384 #1: pp16384 265.62 t/s, tg192 30.43 t/s, 67.99s, draft 0/0, GPU 5909 MiB
+core-B1 2026-12-14T07:32:09+08:00
+core-B1 ready in 4.3s, GPU 5781 MiB
+Traceback (most recent call last):
+  File "/home/benchmark/Download/llama-cuda-perf/tg-rank-new/benchmark.py", line 390, in <module>
+    run(args)
+    ~~~^^^^^^
+  File "/home/benchmark/Download/llama-cuda-perf/tg-rank-new/benchmark.py", line 289, in run
+    result = measure(port, name, args.n_predict)
+  File "/home/benchmark/Download/llama-cuda-perf/tg-rank-new/benchmark.py", line 154, in measure
+    response = request(port, path, body)
+  File "/home/benchmark/Download/llama-cuda-perf/tg-rank-new/benchmark.py", line 42, in request
+    with OPENER.open(query, timeout=timeout) as response:
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/urllib/request.py", line 495, in open
+    response = meth(req, response)
+  File "/usr/lib/python3.13/urllib/request.py", line 604, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/lib/python3.13/urllib/request.py", line 533, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.13/urllib/request.py", line 613, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 503: Service Unavailable

@@ -1,0 +1,12 @@
+screen-admission2 ready in 2.7s, GPU 5743 MiB
+screen-admission2 copy #1: pp440 203.15 t/s, tg192 29.22 t/s, 8.72s, draft 0/0, GPU 5849 MiB
+screen-admission2 sampling #1: pp69 50.04 t/s, tg192 27.30 t/s, 8.40s, draft 0/0, GPU 5873 MiB
+screen-admission4 ready in 2.6s, GPU 5743 MiB
+screen-admission4 copy #1: pp440 205.08 t/s, tg192 29.68 t/s, 8.60s, draft 0/0, GPU 5849 MiB
+screen-admission4 sampling #1: pp69 50.94 t/s, tg192 28.53 t/s, 8.07s, draft 0/0, GPU 5873 MiB
+screen-admission2-warp8 ready in 2.6s, GPU 5743 MiB
+screen-admission2-warp8 copy #1: pp440 205.33 t/s, tg192 29.85 t/s, 8.56s, draft 0/0, GPU 5849 MiB
+screen-admission2-warp8 sampling #1: pp69 47.98 t/s, tg192 27.72 t/s, 8.35s, draft 0/0, GPU 5873 MiB
+screen-admission2-offload96 ready in 2.6s, GPU 5743 MiB
+screen-admission2-offload96 copy #1: pp440 204.59 t/s, tg192 30.20 t/s, 8.49s, draft 0/0, GPU 5849 MiB
+screen-admission2-offload96 sampling #1: pp69 61.56 t/s, tg192 27.62 t/s, 8.06s, draft 0/0, GPU 5873 MiB

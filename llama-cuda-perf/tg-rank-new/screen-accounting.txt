@@ -1,0 +1,22 @@
+screen-A2 13992 lookups 66614 108021 96793 11228 small batch hits/misses/CPU/upload, verified
+A copy 98 1 35.25 33.85
+A original 117 1 39.51 36.2
+A sampling 114 1 42.03 33.77
+C copy 98 1 36.68 51.31
+C original 117 1 43.56 48.72
+C sampling 114 1 42.14 49.06
+screen-C1 13992 lookups 70019 105941 90006 15935 small batch hits/misses/CPU/upload, verified
+C copy 100 0 36.93 51.5
+C original 117 0 42.11 50.54
+C sampling 115 0 42.52 49.24
+screen-C2 13992 lookups 70019 105941 90006 15935 small batch hits/misses/CPU/upload, verified
+C copy 100 0 36.93 51.5
+C original 117 0 42.11 50.54
+C sampling 115 0 42.52 49.24
+screen-A3 13992 lookups 66614 108021 96793 11228 small batch hits/misses/CPU/upload, verified
+A copy 98 1 35.25 33.85
+A original 117 1 39.51 36.2
+A sampling 114 1 42.03 33.77
+C copy 98 1 36.68 51.31
+C original 117 1 43.56 48.72
+C sampling 114 1 42.14 49.06

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/benchmark/Download/llama-cuda-perf/tg-rank-new/benchmark.py", line 390, in <module>
+    run(args)
+    ~~~^^^^^^
+  File "/home/benchmark/Download/llama-cuda-perf/tg-rank-new/benchmark.py", line 262, in run
+    wait_ready(proc, port)
+    ~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/benchmark/Download/llama-cuda-perf/tg-rank-new/benchmark.py", line 92, in wait_ready
+    raise RuntimeError(f"server not ready (status {proc.poll()})")
+RuntimeError: server not ready (status 1)

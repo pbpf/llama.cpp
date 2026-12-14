@@ -1,0 +1,95 @@
+
+PP sampling | 1582.05 ms elapsed
+GPU active 1071.92 ms (67.8%)
+CUDA sync 316.60 ms including 5.88 ms without GPU activity
+GPU kernels by accumulated device time
+      306.40 ms      999 calls   306.71 us | mul_mat_q
+       13.38 ms      415 calls    32.25 us | mul_mat_vec_q
+        8.36 ms      117 calls    71.44 us | mul_mat_vec_q_moe
+        7.71 ms       90 calls    85.68 us | gated_delta_net_cuda
+        5.86 ms       20 calls   292.90 us | flash_attn_ext_f16
+        3.10 ms      750 calls     4.13 us | mul_mat_q_stream_k_fixup
+        3.00 ms      999 calls     3.00 us | quantize_mmq_q8_1
+        2.60 ms       61 calls    42.68 us | gemmSN_TN_kernel
+        2.47 ms      236 calls    10.45 us | dsv4_hc_post
+        2.21 ms      368 calls     6.00 us | rms_norm_f32
+        1.97 ms       59 calls    33.38 us | volta_sgemm_128x32_tn
+        1.83 ms      238 calls     7.70 us | dsv4_hc_pre
+        1.59 ms       44 calls    36.14 us | convert_unary_cont_vec4
+        1.52 ms      509 calls     2.99 us | k_bin_bcast
+        1.44 ms      180 calls     7.99 us | mul_mat_vec_f
+        1.00 ms       30 calls    33.46 us | ssm_conv_long_token_f32
+        0.96 ms      118 calls     8.11 us | moe_weighted_reduction_f32
+        0.89 ms      327 calls     2.73 us | unary_op_kernel_strided
+        0.88 ms      532 calls     1.66 us | quantize_q8_1
+        0.87 ms      251 calls     3.45 us | unary_gated_op_kernel
+        0.79 ms      120 calls     6.57 us | k_set_rows_quant
+        0.76 ms        2 calls   381.19 us | volta_sgemm_64x64_tn
+        0.75 ms       33 calls    22.65 us | concat_non_cont_flat
+        0.65 ms      189 calls     3.45 us | mm_ids_helper
+        0.56 ms       30 calls    18.73 us | k_get_rows_float_vec
+        0.53 ms       10 calls    52.58 us | flash_attn_ext_vec
+        0.52 ms      118 calls     4.42 us | topk_moe_cuda
+        0.43 ms       60 calls     7.13 us | ssm_conv_state_f32
+CUDA API calls by accumulated host time
+      774.15 ms     9124 calls    84.85 us | cudaMemcpyAsync_v3020
+      316.31 ms      462 calls   684.66 us | cudaStreamSynchronize_v3020
+       44.64 ms     8228 calls     5.43 us | cudaLaunchKernel_v7000
+       20.12 ms        1 calls 20123.86 us | cudaMallocHost_v3020
+        8.70 ms        3 calls  2900.77 us | cudaHostRegister_v4000
+        7.35 ms        2 calls  3675.30 us | cuLibraryLoadData
+        6.65 ms        1 calls  6651.48 us | cudaFreeHost_v3020
+        3.40 ms       61 calls    55.67 us | cudaLaunchKernelExC_v11060
+        2.74 ms        3 calls   913.04 us | cudaHostUnregister_v4000
+        1.83 ms     8228 calls     0.22 us | cuKernelGetName
+        1.37 ms      123 calls    11.14 us | cudaMemcpy2DAsync_v3020
+        0.52 ms        5 calls   104.19 us | cudaMalloc_v3020
+        0.32 ms        2 calls   158.47 us | cudaFree_v3020
+        0.29 ms      128 calls     2.24 us | cudaEventSynchronize_v3020
+
+TG sampling | 7270.19 ms elapsed
+GPU active 4245.94 ms (58.4%)
+CUDA sync 2430.80 ms including 184.25 ms without GPU activity
+GPU kernels by accumulated device time
+     2576.63 ms    94163 calls    27.36 us | mul_mat_vec_q
+      173.47 ms    94163 calls     1.84 us | quantize_q8_1
+      156.27 ms    19482 calls     8.02 us | mul_mat_vec_f
+       94.98 ms     5730 calls    16.58 us | gated_delta_net_cuda
+       62.74 ms    31515 calls     1.99 us | k_bin_bcast
+       59.11 ms    23684 calls     2.50 us | rms_norm_f32
+       39.59 ms     1910 calls    20.73 us | flash_attn_ext_vec
+       34.90 ms    25021 calls     1.40 us | unary_op_kernel
+       33.44 ms    15280 calls     2.19 us | dsv4_hc_post
+       32.74 ms     7640 calls     4.29 us | topk_moe_cuda
+       32.38 ms    15280 calls     2.12 us | dsv4_hc_pre
+       29.84 ms    18718 calls     1.59 us | scale_f32
+       28.81 ms    15471 calls     1.86 us | unary_gated_op_kernel
+       19.76 ms     5730 calls     3.45 us | ssm_conv_state_f32
+       19.61 ms     7640 calls     2.57 us | moe_weighted_reduction_f32
+       18.62 ms     9168 calls     2.03 us | k_get_rows_float
+       17.19 ms     7640 calls     2.25 us | k_set_rows_quant
+       16.80 ms     5730 calls     2.93 us | rms_norm_mul_rope_f32
+       16.38 ms     3820 calls     4.29 us | top_k_rows_kernel
+       14.25 ms     2101 calls     6.78 us | k_argsort_f32_i32
+       11.73 ms     7640 calls     1.54 us | fwht_cuda
+       10.74 ms     1910 calls     5.62 us | lightning_indexer_kernel_vec
+        8.28 ms     3820 calls     2.17 us | k_get_rows
+        7.58 ms     2101 calls     3.61 us | pad_f32
+        6.06 ms     2101 calls     2.88 us | cpy_scalar
+        5.39 ms     4011 calls     1.34 us | fill_kernel
+        5.02 ms     2101 calls     2.39 us | concat_cont
+        4.80 ms      764 calls     6.28 us | top_k_radix_select
+CUDA API calls by accumulated host time
+     2403.82 ms    24832 calls    96.80 us | cudaStreamSynchronize_v3020
+     1089.35 ms    15306 calls    71.17 us | cudaGraphLaunch_v10000
+      907.39 ms    51772 calls    17.53 us | cudaMemcpyAsync_v3020
+       40.56 ms     9617 calls     4.22 us | cudaLaunchKernel_v7000
+       26.97 ms    15280 calls     1.77 us | cudaEventSynchronize_v3020
+       20.91 ms       81 calls   258.13 us | cudaGraphInstantiate_v12000
+       17.40 ms     7640 calls     2.28 us | cudaEventRecord_v3020
+        5.28 ms       74 calls    71.29 us | cudaGraphExecUpdate_v10020
+        1.98 ms      155 calls    12.75 us | cudaGraphDestroy_v10000
+        1.93 ms     9617 calls     0.20 us | cuKernelGetName
+        0.41 ms       50 calls     8.24 us | cudaMemcpy2DAsync_v3020
+        0.34 ms      155 calls     2.19 us | cudaStreamEndCapture_v10000
+        0.27 ms      155 calls     1.76 us | cudaStreamBeginCapture_v10000

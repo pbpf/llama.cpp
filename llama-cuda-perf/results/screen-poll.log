@@ -1,0 +1,9 @@
+diag-poll0 ready in 2.7s, GPU 5743 MiB
+diag-poll0 copy #1: pp440 204.61 t/s, tg192 28.98 t/s, 8.76s, draft 0/0, GPU 5849 MiB
+diag-poll0 sampling #1: pp69 62.46 t/s, tg192 29.53 t/s, 7.59s, draft 0/0, GPU 5873 MiB
+diag-offload96 ready in 2.6s, GPU 5743 MiB
+diag-offload96 copy #1: pp440 205.89 t/s, tg192 27.90 t/s, 9.00s, draft 0/0, GPU 5849 MiB
+diag-offload96 sampling #1: pp69 59.57 t/s, tg192 28.74 t/s, 7.83s, draft 0/0, GPU 5873 MiB
+diag-poll1 ready in 2.7s, GPU 5743 MiB
+diag-poll1 copy #1: pp440 204.94 t/s, tg192 28.04 t/s, 8.99s, draft 0/0, GPU 5849 MiB
+diag-poll1 sampling #1: pp69 61.26 t/s, tg192 29.19 t/s, 7.69s, draft 0/0, GPU 5873 MiB

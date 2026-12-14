@@ -1,0 +1,9 @@
+copy all output hashes match: True
+  prompt_per_second: control 199.93, max k=512 196.69 (-1.62%), max k=2048 194.43 (-2.75%)
+  predicted_per_second: control 29.47, max k=512 28.28 (-4.03%), max k=2048 28.58 (-3.02%)
+original all output hashes match: True
+  prompt_per_second: control 59.83, max k=512 60.72 (+1.48%), max k=2048 59.22 (-1.03%)
+  predicted_per_second: control 29.59, max k=512 29.18 (-1.37%), max k=2048 29.67 (+0.28%)
+sampling all output hashes match: True
+  prompt_per_second: control 60.31, max k=512 57.82 (-4.13%), max k=2048 58.82 (-2.46%)
+  predicted_per_second: control 30.62, max k=512 29.95 (-2.19%), max k=2048 30.27 (-1.12%)

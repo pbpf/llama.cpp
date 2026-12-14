@@ -1,0 +1,247 @@
+--- a/src/llama-context.cpp
++++ b/src/llama-context.cpp
+@@ -3260,18 +3260,19 @@
+ 
+     // group consecutive experts and copy them together
+     const bool prefetch = lctx->moe_cache && ids->ne[1] >= 256;
+-    int64_t prefix = prefetch ? lctx->moe_cache->take_prefix(backend, src, dst) : 0;
+-    // Keep the MMQ padding copy when the staged prefix ends a run of selected experts.
+-    if (prefix > 0 && prefix < n_expert && st.used[prefix - 1] && !st.used[prefix]) {
+-        --prefix;
+-    }
+-    for (int64_t first = prefix; first < n_expert; ) {
++    int64_t begin = 0;
++    const int64_t end = prefetch ? lctx->moe_cache->take_window(backend, src, dst, st.used, begin) : 0;
++    for (int64_t first = 0; first < n_expert; ) {
++        if (first == begin && begin < end) {
++            first = end;
++            continue;
++        }
+         if (!st.used[first]) {
+             first++;
+             continue;
+         }
+         int64_t last = first;
+-        while (last + 1 < n_expert && st.used[last + 1]) {
++        while (last + 1 < n_expert && (last + 1 != begin || begin == end) && st.used[last + 1]) {
+             last++;
+         }
+ 
+@@ -3292,7 +3293,8 @@
+ 
+         // copy a bit extra to ensure there are no NaNs in the padding of the last expert, this is necessary for MMQ in the CUDA backend
+         const size_t offset  = next*expert_size;
+-        const size_t padding = last < n_expert - 1 ? std::min<size_t>(expert_size, 512) : 0;
++        const bool padding_in_window = begin < end && last + 1 == begin;
++        const size_t padding = last < n_expert - 1 && !padding_in_window ? std::min<size_t>(expert_size, 512) : 0;
+         const size_t size    = (last + 1 - next)*expert_size + padding;
+         if (size > 0 && !(lctx->moe_cache && lctx->moe_cache->upload_experts(src, dst, offset, size))) {
+             ggml_backend_tensor_set_async(backend, dst, (const uint8_t *) src->data + offset, offset, size);
+@@ -3304,7 +3306,8 @@
+     if (lctx->moe_cache) {
+         lctx->moe_cache->flush_uploads(backend);
+         if (prefetch) {
+-            lctx->moe_cache->prefetch_next(backend, src);
++            lctx->moe_cache->join_window(backend);
++            lctx->moe_cache->prefetch_next(backend, src, st.used);
+         }
+     }
+ 
+--- a/src/llama-moe-cache.cpp
++++ b/src/llama-moe-cache.cpp
+@@ -159,7 +159,7 @@
+ 
+     // Track changes in decode traffic faster than the default host/device policy.
+     static float decode_decay(int64_t age) {
+-        return std::exp2(-age/16.0f);
++        return std::exp2(-age/12.0f);
+     }
+ 
+     // an unused key gets 1 because crf[key] is 0 prior to first use
+@@ -227,7 +227,11 @@
+                 return s; // unused slot
+             }
+             const int64_t age   = clock[key_layer(key)] - last_use[key];
+-            const double  score = std::ldexp((double) age, -c); // age/2^class
++            // In the adaptive host path compare the age and decayed heat in log2 space.
++            // Only inspect the oldest unselected slot of each existing class.
++            const double score = adaptive
++                ? (double) age + (n_class - 1 - c)*4.0f
++                : std::ldexp((double) age, -c);
+             if (score > res_score) {
+                 res       = s;
+                 res_score = score;
+@@ -243,14 +247,17 @@
+     // have higher short-term reuse. Keep that signal separate from CRF.
+     size_t decode_cpu_count(int32_t il) {
+         const size_t count = misses.size();
+-        if (count < 2) {
++        if (count < 3) {
+             return count;
+         }
+         GGML_ASSERT(uniq.size() <= 8);
+         const int32_t key = key_of[victim(il)];
+         GGML_ASSERT(key >= 0);
+         const float prior = crf[key]*decode_decay(clock[key_layer(key)] - last_use[key]);
+-        const float ratio = count >= 5 ? 0.825f : 2.4f*(5 - count);
++        // A transfer is exposed at low miss counts. With three or four
++        // misses admit only high-reuse candidates. Larger CPU batches
++        // can hide an upload without displacing useful work.
++        const float ratio = count >= 6 ? 0.75f : count == 5 ? 1.35f : 4.375f*(5 - count);
+ 
+         size_t best = 0;
+         float highest = 0.0f;
+@@ -262,7 +269,7 @@
+                 ++pos;
+             }
+             GGML_ASSERT(pos < uniq.size());
+-            const float factor = 1.0f + (7 - pos)/7.0f;
++            const float factor = 1.0f + 2.5f*((7 - pos)/7.0f);
+             const float score = crf[make_key(il, e)]*factor;
+             if (score > highest || (score == highest && e > misses[best])) {
+                 highest = score;
+@@ -1112,10 +1119,13 @@
+     ggml_backend_buffer_ptr stage_buffer;
+     ggml_backend_ptr stage_stream;
+     ggml_backend_event_ptr stage_start;
++    ggml_backend_event_ptr stage_done;
++    bool stage_pending = false;
+     ggml_context_ptr stage_ctx;
+     ggml_tensor * stage_view = nullptr;
+     const ggml_tensor * stage_weight = nullptr;
+     size_t stage_capacity = 0;
++    size_t stage_first = 0;
+     size_t staged_bytes = 0;
+ 
+ 
+@@ -1599,9 +1609,10 @@
+             const unsigned long mib = std::strtoul(setting, nullptr, 10);
+             if (reg && std::strcmp(ggml_backend_reg_name(reg), "CUDA") == 0 && mib > 0 && mib <= 64) {
+                 stage_start.reset(ggml_backend_event_new(dev));
++                stage_done.reset(ggml_backend_event_new(dev));
+                 stage_stream.reset(ggml_backend_dev_init(dev, nullptr));
+-                if (stage_start && stage_stream) {
+-                    stage_ctx = init_ctx(2);
++                if (stage_start && stage_done && stage_stream) {
++                    stage_ctx = init_ctx(3);
+                     stage_capacity = mib*1024*1024;
+                     stage_buffer.reset(ggml_backend_buft_alloc_buffer(devices[0].buft, stage_capacity));
+                 }
+@@ -2312,7 +2323,7 @@
+     return pimpl->copy(backend, src, dst, graph);
+ }
+ 
+-int64_t llama_moe_cache::take_prefix(ggml_backend_t backend, const ggml_tensor * w, ggml_tensor * dst) {
++int64_t llama_moe_cache::take_window(ggml_backend_t backend, const ggml_tensor * w, ggml_tensor * dst, const std::vector<bool> & used, int64_t & begin) {
+     auto & p = *pimpl;
+     if (!p.stage_weight || w != p.stage_weight || backend != p.devices[0].backend) {
+         return 0;
+@@ -2322,16 +2333,50 @@
+         return 0;
+     }
+ 
+-    // The CUDA copy orders both streams, including the next write to the staging buffer.
+-    const int64_t n = p.stage_view->ne[2];
+-    ggml_tensor * target = ggml_view_3d(p.stage_ctx.get(), dst, dst->ne[0], dst->ne[1], n, dst->nb[1], dst->nb[2], 0);
++    const int64_t first = p.stage_first;
++    int64_t count = p.stage_view->ne[2];
++    const int64_t last = first + count;
++    GGML_ASSERT((int64_t) used.size() == dst->ne[2]);
++    // Leave boundary padding to the normal path when the last selected
++    // expert has no following expert in this window.
++    if (last < dst->ne[2] && used[last - 1] && !used[last]) {
++        --count;
++    }
++    if (count == 0) {
++        return 0;
++    }
++
++    ggml_tensor * staged = ggml_view_3d(p.stage_ctx.get(), p.stage_view, dst->ne[0], dst->ne[1],
++                                      count, dst->nb[1], dst->nb[2], 0);
++    ggml_tensor * target = ggml_view_3d(p.stage_ctx.get(), dst, dst->ne[0], dst->ne[1],
++                                      count, dst->nb[1], dst->nb[2], first*dst->nb[2]);
++    ggml_backend_view_init(staged);
+     ggml_backend_view_init(target);
+-    ggml_backend_tensor_copy_async(p.stage_stream.get(), backend, p.stage_view, target);
++
++    // The main stream can write everything outside this window while the
++    // auxiliary stream copies the window. Wait for earlier users of dst
++    // before the copy and join the streams before the matmul reads it.
++    GGML_ASSERT(!p.stage_pending);
++    ggml_backend_event_record(p.stage_start.get(), backend);
++    ggml_backend_event_wait(p.stage_stream.get(), p.stage_start.get());
++    ggml_backend_tensor_copy_async(p.stage_stream.get(), p.stage_stream.get(), staged, target);
++    ggml_backend_event_record(p.stage_done.get(), p.stage_stream.get());
++    p.stage_pending = true;
+     p.staged_bytes += ggml_nbytes(target);
+-    return n;
++    begin = first;
++    return first + count;
+ }
+ 
+-void llama_moe_cache::prefetch_next(ggml_backend_t backend, const ggml_tensor * w) {
++void llama_moe_cache::join_window(ggml_backend_t backend) {
++    auto & p = *pimpl;
++    if (p.stage_pending) {
++        GGML_ASSERT(backend == p.devices[0].backend);
++        ggml_backend_event_wait(backend, p.stage_done.get());
++        p.stage_pending = false;
++    }
++}
++
++void llama_moe_cache::prefetch_next(ggml_backend_t backend, const ggml_tensor * w, const std::vector<bool> & used) {
+     auto & p = *pimpl;
+     if (!p.stage_buffer || backend != p.devices[0].backend) {
+         return;
+@@ -2363,10 +2408,36 @@
+         return;
+     }
+ 
++    // Hide the most host traffic behind the preceding projection. Only the
++    // placement is predictive. Copy every weight in the chosen range, so a
++    // change of routing between projections cannot leave an expert stale.
++    p.stage_first = 0;
++    if (used.size() == (size_t) src->ne[2]) {
++        const auto & layer = p.layers[it->second.il];
++        const auto & group = p.groups[layer.ig];
++        const int32_t * slots = group.dev.dev_newer ? nullptr : group.lru.slot_map[it->second.il];
++        auto host = [&](size_t e) {
++            return used[e] && (!slots || slots[e] >= group.n_slots) ? 1 : 0;
++        };
++        int score = 0, best = -1;
++        for (size_t i = 0; i < used.size(); ++i) {
++            score += host(i);
++            if (i >= n) {
++                score -= host(i - n);
++            }
++            // The normal path will re-copy a trailing expert to provide MMQ padding.
++            const int useful = score - (i + 1 < used.size() && !used[i + 1] ? host(i) : 0);
++            if (i + 1 >= n && useful > best) {
++                p.stage_first = i + 1 - n;
++                best = useful;
++            }
++        }
++    }
++
+     // Start after the current weights arrive. The next projection can upload while this one runs.
+     ggml_backend_event_record(p.stage_start.get(), backend);
+     ggml_backend_event_wait(p.stage_stream.get(), p.stage_start.get());
+-    ggml_backend_tensor_set_async(p.stage_stream.get(), p.stage_view, src->data, 0, size);
++    ggml_backend_tensor_set_async(p.stage_stream.get(), p.stage_view, (const uint8_t *) src->data + p.stage_first*src->nb[2], 0, size);
+     p.stage_weight = src;
+ }
+ 
+--- a/src/llama-moe-cache.h
++++ b/src/llama-moe-cache.h
+@@ -72,8 +72,9 @@
+     // ggml_backend_sched copy callback, returns false if src is not a slot map
+     bool copy(ggml_backend_t backend, const ggml_tensor * src, ggml_tensor * dst, ggml_cgraph * graph);
+ 
+-    int64_t take_prefix(ggml_backend_t backend, const ggml_tensor * w, ggml_tensor * dst);
+-    void prefetch_next(ggml_backend_t backend, const ggml_tensor * w);
++    int64_t take_window(ggml_backend_t backend, const ggml_tensor * w, ggml_tensor * dst, const std::vector<bool> & used, int64_t & begin);
++    void join_window(ggml_backend_t backend);
++    void prefetch_next(ggml_backend_t backend, const ggml_tensor * w, const std::vector<bool> & used);
+ 
+     // for large batches: copy the experts of w that are in the cache, starting at expert e and up to expert last, to the copy dst of w
+     // returns the number of experts copied, 0 if expert e is not in the cache

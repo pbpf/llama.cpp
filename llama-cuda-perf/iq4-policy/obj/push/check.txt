@@ -1,0 +1,1 @@
+96000 plans, slots, collisions, repeated ids and complete hit sets checked

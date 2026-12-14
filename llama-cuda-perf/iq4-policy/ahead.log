@@ -1,0 +1,2 @@
+ahead ed4e5495bc4ee715ddece8cce11a2104061992fc7745e82797b0e452564a2ea5 cpu patch 6687
+ahead/lib/libggml-cpu.so.1 vs base, all 262144 IQ4_XS gate/up rows bitwise equal

@@ -1,0 +1,5 @@
+free-B2 ready in 3.7s, GPU 5781 MiB
+free-B2 copy #1: pp440 233.50 t/s, tg192 31.28 t/s, 8.02s, draft 0/0, GPU 5887 MiB
+free-B2 original #1: pp69 61.51 t/s, tg192 35.06 t/s, 6.60s, draft 0/0, GPU 5909 MiB
+free-B2 sampling #1: pp69 66.87 t/s, tg192 33.76 t/s, 6.72s, draft 0/0, GPU 5909 MiB
+free-B2 long16384 #1: pp16384 263.86 t/s, tg192 30.45 t/s, 68.40s, draft 0/0, GPU 5909 MiB

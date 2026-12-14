@@ -1,0 +1,5 @@
+free-A1 ready in 3.6s, GPU 5781 MiB
+free-A1 copy #1: pp440 245.25 t/s, tg192 31.80 t/s, 7.82s, draft 0/0, GPU 5887 MiB
+free-A1 original #1: pp69 72.43 t/s, tg192 32.57 t/s, 6.84s, draft 0/0, GPU 5909 MiB
+free-A1 sampling #1: pp69 71.88 t/s, tg192 35.02 t/s, 6.43s, draft 0/0, GPU 5909 MiB
+free-A1 long16384 #1: pp16384 265.24 t/s, tg192 29.11 t/s, 68.36s, draft 0/0, GPU 5909 MiB

@@ -1,0 +1,5 @@
+spin30k-new1 ready in 5.3s, GPU 5721 MiB
+spin30k-new1 copy #1: pp440 230.69 t/s, tg192 32.06 t/s, 7.88s, draft 0/0, GPU 5819 MiB
+spin30k-new1 original #1: pp69 68.09 t/s, tg192 32.82 t/s, 6.85s, draft 0/0, GPU 5843 MiB
+spin30k-new1 sampling #1: pp69 68.66 t/s, tg192 33.20 t/s, 6.78s, draft 0/0, GPU 5843 MiB
+spin30k-new1 long16384 #1: pp16384 264.89 t/s, tg192 29.30 t/s, 68.40s, draft 0/0, GPU 5843 MiB

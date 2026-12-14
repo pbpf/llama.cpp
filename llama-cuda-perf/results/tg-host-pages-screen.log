@@ -1,0 +1,15 @@
+tg-host-pages-A1 ready in 6.8s, GPU 5741 MiB
+tg-host-pages-A1 host pages (KiB): {"Rss": 30535012, "Anonymous": 7527996, "AnonHugePages": 6189056, "FilePmdMapped": 0, "Locked": 0}
+tg-host-pages-A1 copy #1: pp440 116.31 t/s, tg192 25.58 t/s, 11.29s, draft 0/0, GPU 5841 MiB
+tg-host-pages-A1 original #1: pp69 50.95 t/s, tg192 25.38 t/s, 8.91s, draft 0/0, GPU 5863 MiB
+tg-host-pages-A1 sampling #1: pp69 54.67 t/s, tg192 26.21 t/s, 8.58s, draft 0/0, GPU 5863 MiB
+tg-host-pages-B ready in 11.4s, GPU 5741 MiB
+tg-host-pages-B host pages (KiB): {"Rss": 20708920, "Anonymous": 20468704, "AnonHugePages": 6858752, "FilePmdMapped": 0, "Locked": 0}
+tg-host-pages-B copy #1: pp440 119.00 t/s, tg192 25.66 t/s, 11.17s, draft 0/0, GPU 5841 MiB
+tg-host-pages-B original #1: pp69 55.15 t/s, tg192 25.90 t/s, 8.66s, draft 0/0, GPU 5863 MiB
+tg-host-pages-B sampling #1: pp69 55.11 t/s, tg192 25.39 t/s, 8.80s, draft 0/0, GPU 5863 MiB
+tg-host-pages-A2 ready in 6.7s, GPU 5741 MiB
+tg-host-pages-A2 host pages (KiB): {"Rss": 30529808, "Anonymous": 7531136, "AnonHugePages": 7022592, "FilePmdMapped": 0, "Locked": 0}
+tg-host-pages-A2 copy #1: pp440 121.34 t/s, tg192 27.62 t/s, 10.57s, draft 0/0, GPU 5841 MiB
+tg-host-pages-A2 original #1: pp69 60.44 t/s, tg192 26.17 t/s, 8.47s, draft 0/0, GPU 5863 MiB
+tg-host-pages-A2 sampling #1: pp69 59.80 t/s, tg192 27.21 t/s, 8.19s, draft 0/0, GPU 5863 MiB

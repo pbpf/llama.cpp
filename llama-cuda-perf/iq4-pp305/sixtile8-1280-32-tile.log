@@ -1,0 +1,5 @@
+sixtile8-1280-32-tile ready in 4.2s, GPU 5676 MiB
+sixtile8-1280-32-tile copy #1: pp440 263.45 t/s, tg192 39.06 t/s, 6.58s, draft 0/0, GPU 5774 MiB
+sixtile8-1280-32-tile original #1: pp69 75.28 t/s, tg192 38.51 t/s, 5.90s, draft 0/0, GPU 5800 MiB
+sixtile8-1280-32-tile sampling #1: pp69 57.05 t/s, tg192 39.62 t/s, 6.05s, draft 0/0, GPU 5826 MiB
+sixtile8-1280-32-tile long16384 #1: pp16384 276.60 t/s, tg192 35.97 t/s, 64.57s, draft 0/0, GPU 5826 MiB

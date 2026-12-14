@@ -1,0 +1,2 @@
+six1-1280-32-sparse
+six1-1280-32-guard

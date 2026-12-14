@@ -1,0 +1,698 @@
+{
+  "brief": {
+    "core_pass": "可见答案给出了正确的核心结论或展示了正确程序行为。",
+    "full_pass": "核心结论通过，推导无实质错误和自相矛盾，满足明确输出格式。",
+    "length_stop": "总生成 token 达到设置上限。若此前核心结论与要求齐备，仍可通过。"
+  },
+  "settings": {
+    "model": "Qwen4-35B-A3B-text-think",
+    "context": 131072,
+    "reasoning_budget": 384,
+    "max_completion_tokens": 1024,
+    "backup": "b1b770d, backup ngram-mod preset",
+    "cuda": "7de1119 plus local CUDA patches, 896 MiB MoE cache",
+    "sampling": "Both used host sampling. Candidate server disabled backend sampling when reasoning budget was applied."
+  },
+  "summary": {
+    "backup": {
+      "num_requests": 26,
+      "core_pass": 25,
+      "full_pass": 23,
+      "length_stops": 5,
+      "greedy_full_pass": 18,
+      "sampled_full_pass": 5,
+      "by_category": {
+        "技术": {
+          "num_requests": 3,
+          "full_pass": 2
+        },
+        "推理": {
+          "num_requests": 8,
+          "full_pass": 6
+        },
+        "代码": {
+          "num_requests": 5,
+          "full_pass": 5
+        },
+        "遵循与事实": {
+          "num_requests": 6,
+          "full_pass": 6
+        },
+        "写作": {
+          "num_requests": 3,
+          "full_pass": 3
+        },
+        "长上下文": {
+          "num_requests": 1,
+          "full_pass": 1
+        }
+      }
+    },
+    "cuda": {
+      "num_requests": 26,
+      "core_pass": 25,
+      "full_pass": 22,
+      "length_stops": 5,
+      "greedy_full_pass": 17,
+      "sampled_full_pass": 5,
+      "by_category": {
+        "技术": {
+          "num_requests": 3,
+          "full_pass": 2
+        },
+        "推理": {
+          "num_requests": 8,
+          "full_pass": 6
+        },
+        "代码": {
+          "num_requests": 5,
+          "full_pass": 5
+        },
+        "遵循与事实": {
+          "num_requests": 6,
+          "full_pass": 5
+        },
+        "写作": {
+          "num_requests": 3,
+          "full_pass": 3
+        },
+        "长上下文": {
+          "num_requests": 1,
+          "full_pass": 1
+        }
+      }
+    }
+  },
+  "scores": [
+    {
+      "case": "matrix-index",
+      "category": "技术",
+      "variant": "backup",
+      "temperature": 0.0,
+      "finish": "stop",
+      "prompt_tokens": 65,
+      "core_pass": false,
+      "full_pass": false,
+      "note": "核心错误。把 A(5) 写成 6，返回 [1 5 6]；正确结果 [1 5 3]。"
+    },
+    {
+      "case": "probability",
+      "category": "推理",
+      "variant": "backup",
+      "temperature": 0.0,
+      "finish": "length",
+      "prompt_tokens": 73,
+      "core_pass": true,
+      "full_pass": false,
+      "note": "给出正确分数 55/84，补集验算漏掉 3 个蓝球全选，得到矛盾的 56 种并在检查中截断。"
+    },
+    {
+      "case": "probability",
+      "category": "推理",
+      "variant": "backup",
+      "temperature": 0.7,
+      "finish": "stop",
+      "prompt_tokens": 73,
+      "core_pass": true,
+      "full_pass": false,
+      "note": "给出正确分数 55/84，补集验算漏掉 3 个蓝球全选，并写成 84−4−24=56−1=55。"
+    },
+    {
+      "case": "job-schedule",
+      "category": "推理",
+      "variant": "backup",
+      "temperature": 0.0,
+      "finish": "stop",
+      "prompt_tokens": 87,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "conditional",
+      "category": "推理",
+      "variant": "backup",
+      "temperature": 0.0,
+      "finish": "stop",
+      "prompt_tokens": 77,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "conditional",
+      "category": "推理",
+      "variant": "backup",
+      "temperature": 0.7,
+      "finish": "stop",
+      "prompt_tokens": 77,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "modular",
+      "category": "推理",
+      "variant": "backup",
+      "temperature": 0.0,
+      "finish": "length",
+      "prompt_tokens": 52,
+      "core_pass": true,
+      "full_pass": true,
+      "note": "达到长度上限，但截断前可见答案已给出所要求的正确结论和关键依据。"
+    },
+    {
+      "case": "route",
+      "category": "推理",
+      "variant": "backup",
+      "temperature": 0.0,
+      "finish": "stop",
+      "prompt_tokens": 89,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "simplex",
+      "category": "推理",
+      "variant": "backup",
+      "temperature": 0.0,
+      "finish": "length",
+      "prompt_tokens": 62,
+      "core_pass": true,
+      "full_pass": true,
+      "note": "达到长度上限，但截断前可见答案已给出所要求的正确结论和关键依据。"
+    },
+    {
+      "case": "euler-stability",
+      "category": "技术",
+      "variant": "backup",
+      "temperature": 0.0,
+      "finish": "length",
+      "prompt_tokens": 83,
+      "core_pass": true,
+      "full_pass": true,
+      "note": "达到长度上限，但截断前可见答案已给出所要求的正确结论和关键依据。"
+    },
+    {
+      "case": "euler-stability",
+      "category": "技术",
+      "variant": "backup",
+      "temperature": 0.7,
+      "finish": "length",
+      "prompt_tokens": 83,
+      "core_pass": true,
+      "full_pass": true,
+      "note": "达到长度上限，但截断前可见答案已给出所要求的正确结论和关键依据。"
+    },
+    {
+      "case": "python-alias",
+      "category": "代码",
+      "variant": "backup",
+      "temperature": 0.0,
+      "finish": "stop",
+      "prompt_tokens": 103,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "sql-null",
+      "category": "代码",
+      "variant": "backup",
+      "temperature": 0.0,
+      "finish": "stop",
+      "prompt_tokens": 110,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "interval-code",
+      "category": "代码",
+      "variant": "backup",
+      "temperature": 0.0,
+      "finish": "stop",
+      "prompt_tokens": 83,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "bfs-code",
+      "category": "代码",
+      "variant": "backup",
+      "temperature": 0.0,
+      "finish": "stop",
+      "prompt_tokens": 77,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "bfs-code",
+      "category": "代码",
+      "variant": "backup",
+      "temperature": 0.7,
+      "finish": "stop",
+      "prompt_tokens": 77,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "json-sum",
+      "category": "遵循与事实",
+      "variant": "backup",
+      "temperature": 0.0,
+      "finish": "stop",
+      "prompt_tokens": 91,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "missing-evidence",
+      "category": "遵循与事实",
+      "variant": "backup",
+      "temperature": 0.0,
+      "finish": "stop",
+      "prompt_tokens": 116,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "missing-evidence",
+      "category": "遵循与事实",
+      "variant": "backup",
+      "temperature": 0.7,
+      "finish": "stop",
+      "prompt_tokens": 116,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "translate",
+      "category": "遵循与事实",
+      "variant": "backup",
+      "temperature": 0.0,
+      "finish": "stop",
+      "prompt_tokens": 70,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "table-constraint",
+      "category": "遵循与事实",
+      "variant": "backup",
+      "temperature": 0.0,
+      "finish": "stop",
+      "prompt_tokens": 93,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "quotation",
+      "category": "遵循与事实",
+      "variant": "backup",
+      "temperature": 0.0,
+      "finish": "stop",
+      "prompt_tokens": 76,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "rewrite-email",
+      "category": "写作",
+      "variant": "backup",
+      "temperature": 0.0,
+      "finish": "stop",
+      "prompt_tokens": 95,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "rewrite-email",
+      "category": "写作",
+      "variant": "backup",
+      "temperature": 0.7,
+      "finish": "stop",
+      "prompt_tokens": 95,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "synthesis",
+      "category": "写作",
+      "variant": "backup",
+      "temperature": 0.0,
+      "finish": "stop",
+      "prompt_tokens": 90,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "long-records",
+      "category": "长上下文",
+      "variant": "backup",
+      "temperature": 0.0,
+      "finish": "stop",
+      "prompt_tokens": 19173,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "matrix-index",
+      "category": "技术",
+      "variant": "cuda",
+      "temperature": 0.0,
+      "finish": "stop",
+      "prompt_tokens": 65,
+      "core_pass": false,
+      "full_pass": false,
+      "note": "核心错误。把 A(5) 写成 6，返回 [1 5 6]；正确结果 [1 5 3]。"
+    },
+    {
+      "case": "probability",
+      "category": "推理",
+      "variant": "cuda",
+      "temperature": 0.0,
+      "finish": "stop",
+      "prompt_tokens": 73,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "probability",
+      "category": "推理",
+      "variant": "cuda",
+      "temperature": 0.7,
+      "finish": "stop",
+      "prompt_tokens": 73,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "job-schedule",
+      "category": "推理",
+      "variant": "cuda",
+      "temperature": 0.0,
+      "finish": "length",
+      "prompt_tokens": 87,
+      "core_pass": true,
+      "full_pass": true,
+      "note": "达到长度上限，但截断前可见答案已给出所要求的正确结论和关键依据。"
+    },
+    {
+      "case": "conditional",
+      "category": "推理",
+      "variant": "cuda",
+      "temperature": 0.0,
+      "finish": "stop",
+      "prompt_tokens": 77,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "conditional",
+      "category": "推理",
+      "variant": "cuda",
+      "temperature": 0.7,
+      "finish": "stop",
+      "prompt_tokens": 77,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "modular",
+      "category": "推理",
+      "variant": "cuda",
+      "temperature": 0.0,
+      "finish": "length",
+      "prompt_tokens": 52,
+      "core_pass": true,
+      "full_pass": true,
+      "note": "达到长度上限，但截断前可见答案已给出所要求的正确结论和关键依据。"
+    },
+    {
+      "case": "route",
+      "category": "推理",
+      "variant": "cuda",
+      "temperature": 0.0,
+      "finish": "stop",
+      "prompt_tokens": 89,
+      "core_pass": true,
+      "full_pass": false,
+      "note": "给出正确最短路径及最小代价 8。备选 S→B→T 应为 2+12=14，回答的推导和表格写成 12。"
+    },
+    {
+      "case": "simplex",
+      "category": "推理",
+      "variant": "cuda",
+      "temperature": 0.0,
+      "finish": "length",
+      "prompt_tokens": 62,
+      "core_pass": true,
+      "full_pass": false,
+      "note": "给出正确最优点、最优值与激活约束。顶点表把 (0,4) 与 (2.5,0) 的非负边界编号对调。"
+    },
+    {
+      "case": "euler-stability",
+      "category": "技术",
+      "variant": "cuda",
+      "temperature": 0.0,
+      "finish": "length",
+      "prompt_tokens": 83,
+      "core_pass": true,
+      "full_pass": true,
+      "note": "达到长度上限，但截断前可见答案已给出所要求的正确结论和关键依据。"
+    },
+    {
+      "case": "euler-stability",
+      "category": "技术",
+      "variant": "cuda",
+      "temperature": 0.7,
+      "finish": "length",
+      "prompt_tokens": 83,
+      "core_pass": true,
+      "full_pass": true,
+      "note": "达到长度上限，但截断前可见答案已给出所要求的正确结论和关键依据。"
+    },
+    {
+      "case": "python-alias",
+      "category": "代码",
+      "variant": "cuda",
+      "temperature": 0.0,
+      "finish": "stop",
+      "prompt_tokens": 103,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "sql-null",
+      "category": "代码",
+      "variant": "cuda",
+      "temperature": 0.0,
+      "finish": "stop",
+      "prompt_tokens": 110,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "interval-code",
+      "category": "代码",
+      "variant": "cuda",
+      "temperature": 0.0,
+      "finish": "stop",
+      "prompt_tokens": 83,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "bfs-code",
+      "category": "代码",
+      "variant": "cuda",
+      "temperature": 0.0,
+      "finish": "stop",
+      "prompt_tokens": 77,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "bfs-code",
+      "category": "代码",
+      "variant": "cuda",
+      "temperature": 0.7,
+      "finish": "stop",
+      "prompt_tokens": 77,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "json-sum",
+      "category": "遵循与事实",
+      "variant": "cuda",
+      "temperature": 0.0,
+      "finish": "stop",
+      "prompt_tokens": 91,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "missing-evidence",
+      "category": "遵循与事实",
+      "variant": "cuda",
+      "temperature": 0.0,
+      "finish": "stop",
+      "prompt_tokens": 116,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "missing-evidence",
+      "category": "遵循与事实",
+      "variant": "cuda",
+      "temperature": 0.7,
+      "finish": "stop",
+      "prompt_tokens": 116,
+      "core_pass": true,
+      "full_pass": false,
+      "note": "三项事实正确，但两处空行使输出成为 5 行，未满足严格三行。"
+    },
+    {
+      "case": "translate",
+      "category": "遵循与事实",
+      "variant": "cuda",
+      "temperature": 0.0,
+      "finish": "stop",
+      "prompt_tokens": 70,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "table-constraint",
+      "category": "遵循与事实",
+      "variant": "cuda",
+      "temperature": 0.0,
+      "finish": "stop",
+      "prompt_tokens": 93,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "quotation",
+      "category": "遵循与事实",
+      "variant": "cuda",
+      "temperature": 0.0,
+      "finish": "stop",
+      "prompt_tokens": 76,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "rewrite-email",
+      "category": "写作",
+      "variant": "cuda",
+      "temperature": 0.0,
+      "finish": "stop",
+      "prompt_tokens": 95,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "rewrite-email",
+      "category": "写作",
+      "variant": "cuda",
+      "temperature": 0.7,
+      "finish": "stop",
+      "prompt_tokens": 95,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "synthesis",
+      "category": "写作",
+      "variant": "cuda",
+      "temperature": 0.0,
+      "finish": "stop",
+      "prompt_tokens": 90,
+      "core_pass": true,
+      "full_pass": true
+    },
+    {
+      "case": "long-records",
+      "category": "长上下文",
+      "variant": "cuda",
+      "temperature": 0.0,
+      "finish": "stop",
+      "prompt_tokens": 19173,
+      "core_pass": true,
+      "full_pass": true
+    }
+  ],
+  "wider_retest": {
+    "temperature": 0,
+    "seed": 42,
+    "reasoning_budget": 1024,
+    "max_completion_tokens": 1664,
+    "results": [
+      {
+        "case": "probability",
+        "variant": "backup",
+        "core_pass": true,
+        "full_pass": true,
+        "note": "概率 55/84，直接计数与补集验算一致。"
+      },
+      {
+        "case": "route",
+        "variant": "backup",
+        "core_pass": true,
+        "full_pass": true,
+        "note": "最短路正确，备选 S→B→T 总代价正确写为 14。"
+      },
+      {
+        "case": "probability",
+        "variant": "cuda",
+        "core_pass": true,
+        "full_pass": true,
+        "note": "概率 55/84，直接计数与补集验算一致。"
+      },
+      {
+        "case": "route",
+        "variant": "cuda",
+        "core_pass": true,
+        "full_pass": true,
+        "note": "最短路正确，备选 S→B→T 总代价正确写为 14。"
+      }
+    ]
+  },
+  "preset_sampling_check": {
+    "temperature": 0.7,
+    "seed": 17,
+    "reasoning_budget": -1,
+    "results": [
+      {
+        "case": "bfs-code",
+        "variant": "backup",
+        "core_pass": true,
+        "full_pass": true,
+        "finish": "stop",
+        "note": "7 项函数测试全部通过。"
+      },
+      {
+        "case": "missing-evidence",
+        "variant": "backup",
+        "core_pass": true,
+        "full_pass": true,
+        "finish": "stop",
+        "note": "三项事实均正确，且严格输出三行。"
+      },
+      {
+        "case": "bfs-code",
+        "variant": "cuda",
+        "core_pass": true,
+        "full_pass": true,
+        "finish": "stop",
+        "note": "7 项函数测试全部通过。"
+      },
+      {
+        "case": "missing-evidence",
+        "variant": "cuda",
+        "core_pass": true,
+        "full_pass": true,
+        "finish": "stop",
+        "note": "三项事实均正确，且严格输出三行。"
+      }
+    ]
+  }
+}

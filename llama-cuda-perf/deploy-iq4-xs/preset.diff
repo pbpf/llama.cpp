@@ -1,0 +1,49 @@
+--- model.ini (Q4_K_M)
++++ model.ini (IQ4_XS)
+@@ -80,20 +80,12 @@
+ cache-ram = 16384
+ 
+ 
+-; Qwen4-35B-A3B：35B-A3B + 20B n-gram embedding(Engram) + 2B MTP，Q4_K_M 32.8GiB
+-; 6GB 显存实测（GTX 1660 Ti）：
+-;   - 权重必须 --cpu-moe（全放显存需 21.6GiB，必 OOM）
+-;   - ctx 128k + q8_0 KV 峰值 4.99GiB；262k 需 q5_1 且 ubatch=128（5.77GiB，太挤且 pp 变慢）
+-;   - 线程 8 比 6 快约 5%（tg 22.8→24.0 t/s），12 线程反而掉到 16 t/s
+-;   - ngram 参数：默认 24/64/48 只 22% 接受率，实测 20.5 t/s（比不开投机还低 11%）；
+-;     16/8/0 为 66 draft / 92% 接受率，tg 26.3~27.1 t/s；12/6/0 也有 27.1。
+-;     131k ctx、440 token 提示、192 token 生成的实测见 ~/Download/llama-111/autoresearch.md
+-;   - MTP 头（mtp-Qwen4-35B-A3B-Q8_0.gguf，1.87GiB）实测：n-max=1 时接受率 70%，
+-;     tg 20.7→22.8(32k)/23.3→24.5(64k) t/s，仅 +5~10%；但多占 1.77GiB 显存，
+-;     96k 起 MTP 上下文创建失败，所以 MTP 版只能配 64k ctx（见下一个 preset）
+-; CUDA 13.0 / 7de1119：128k、q8_0、单槽、896 MiB GPU 专家缓存，32 MiB 预取，poll 1、GPU 采样。
++; Qwen4-35B-A3B UD-IQ4_XS（两片共 29.84 GiB）。沿用 text-think 名称和默认采样。
++; GTX 1660 Ti 6 GiB，131072 上下文、Q8_0 KV、896 MiB 专家缓存、32 MiB 预取。
++; 当前预设显式开启思考，关闭投机解码，思考与正文共用 16384 token 输出上限。
+ [Qwen4-35B-A3B-text-think]
+-model = /opt/llama/models/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf
++model = /opt/llama/lib/llama.cpp/models/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf
++reasoning = on
+ flash-attn = on
+ cache-type-k = q8_0
+ cache-type-v = q8_0
+@@ -119,7 +111,19 @@
+ n-predict = 16384
+ cache-ram = 16384
+ 
+-; 速度优先版：64k ctx + MTP 投机解码（+5~10%），显存 5.66GiB，余量仅 ~480MiB
++; 以下为旧 Q4_K_M 的实测记录和未启用的 64k MTP 预设。
++; Qwen4-35B-A3B：35B-A3B + 20B n-gram embedding(Engram) + 2B MTP，Q4_K_M 32.8GiB
++; 6GB 显存实测（GTX 1660 Ti）：
++;   - 权重必须 --cpu-moe（全放显存需 21.6GiB，必 OOM）
++;   - ctx 128k + q8_0 KV 峰值 4.99GiB；262k 需 q5_1 且 ubatch=128（5.77GiB，太挤且 pp 变慢）
++;   - 线程 8 比 6 快约 5%（tg 22.8→24.0 t/s），12 线程反而掉到 16 t/s
++;   - ngram 参数：默认 24/64/48 只 22% 接受率，实测 20.5 t/s（比不开投机还低 11%）；
++;     16/8/0 为 66 draft / 92% 接受率，tg 26.3~27.1 t/s；12/6/0 也有 27.1。
++;     131k ctx、440 token 提示、192 token 生成的实测见 ~/Download/llama-111/autoresearch.md
++;   - MTP 头（mtp-Qwen4-35B-A3B-Q8_0.gguf，1.87GiB）实测：n-max=1 时接受率 70%，
++;     tg 20.7→22.8(32k)/23.3→24.5(64k) t/s，仅 +5~10%；但多占 1.77GiB 显存，
++;     96k 起 MTP 上下文创建失败，所以 MTP 版只能配 64k ctx（见下一个 preset）
++; CUDA 13.0 / 7de1119：128k、q8_0、单槽、896 MiB GPU 专家缓存，32 MiB 预取，poll 1、GPU 采样。
+ ; [Qwen4-35B-A3B-text-think-mtp]
+ ; model = /opt/llama/models/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf
+ ; spec-draft-model = /opt/llama/models/mtp-Qwen4-35B-A3B-Q8_0.gguf

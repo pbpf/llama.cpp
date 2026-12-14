@@ -1,0 +1,22 @@
+tg-early-cpu-screen
+B6
+  copy     PP +5.25%; TG +3.85%; output True
+  original PP +7.49%; TG +5.29%; output True
+  sampling PP +12.73%; TG -2.22%; output True
+B5
+  copy     PP +0.65%; TG -4.01%; output True
+  original PP +3.81%; TG +3.94%; output True
+  sampling PP +7.10%; TG -3.81%; output True
+tg-early-select
+up5
+  copy     PP +1.02%; TG +0.52%; output True
+  original PP +2.20%; TG -3.39%; output True
+  sampling PP -0.25%; TG -0.61%; output True
+no6
+  copy     PP +0.63%; TG -2.33%; output True
+  original PP +0.32%; TG -8.01%; output True
+  sampling PP +0.40%; TG -3.60%; output True
+up6
+  copy     PP +0.64%; TG -1.71%; output True
+  original PP +0.94%; TG -7.11%; output True
+  sampling PP -6.28%; TG -2.29%; output True

@@ -1,0 +1,60 @@
+upstream-cache512-sampling ready in 2.8s, GPU 5359 MiB
+upstream-cache512-sampling copy #1: pp440 134.92 t/s, tg192 24.49 t/s, 11.08s, draft 0/0, GPU 5465 MiB
+upstream-cache512-sampling original #1: pp69 42.93 t/s, tg192 26.16 t/s, 8.93s, draft 0/0, GPU 5495 MiB
+upstream-cache768-sampling ready in 2.7s, GPU 5613 MiB
+upstream-cache768-sampling copy #1: pp440 136.33 t/s, tg192 26.03 t/s, 10.58s, draft 0/0, GPU 5719 MiB
+upstream-cache768-sampling original #1: pp69 43.22 t/s, tg192 26.98 t/s, 8.70s, draft 0/0, GPU 5749 MiB
+upstream-cache256-mtp1 ready in 3.1s, GPU 5557 MiB
+upstream-cache256-mtp1 copy #1: pp440 123.80 t/s, tg192 24.87 t/s, 11.26s, draft 89/102, GPU 5675 MiB
+upstream-cache256-mtp1 original #1: pp69 39.90 t/s, tg192 23.66 t/s, 9.83s, draft 83/107, GPU 5705 MiB
+upstream-cache384-mtp1 ready in 3.0s, GPU 5681 MiB
+upstream-cache384-mtp1 copy #1: pp440 124.52 t/s, tg192 26.67 t/s, 10.72s, draft 92/98, GPU 5799 MiB
+upstream-cache384-mtp1 original #1: pp69 41.13 t/s, tg192 25.05 t/s, 9.33s, draft 84/107, GPU 5829 MiB
+upstream-cache512-mtp1 ready in 3.1s, GPU 5809 MiB
+upstream-cache512-mtp1 copy #1: pp440 126.83 t/s, tg192 26.90 t/s, 10.59s, draft 88/102, GPU 5925 MiB
+Traceback (most recent call last):
+  File "/home/benchmark/Download/llama-upstream-20261210/local-results/benchmark.py", line 222, in <module>
+    run(parser.parse_args())
+    ~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/benchmark/Download/llama-upstream-20261210/local-results/benchmark.py", line 180, in run
+    result = measure(port, name, args.n_predict)
+  File "/home/benchmark/Download/llama-upstream-20261210/local-results/benchmark.py", line 134, in measure
+    response = request(port, path, body)
+  File "/home/benchmark/Download/llama-upstream-20261210/local-results/benchmark.py", line 39, in request
+    with OPENER.open(query, timeout=timeout) as response:
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/urllib/request.py", line 489, in open
+    response = self._open(req, data)
+  File "/usr/lib/python3.13/urllib/request.py", line 506, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "/usr/lib/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.13/urllib/request.py", line 1348, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/urllib/request.py", line 1323, in do_open
+    r = h.getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1459, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 305, in _read_status
+    raise RemoteDisconnected("Remote end closed connection without"
+                             " response")
+http.client.RemoteDisconnected: Remote end closed connection without response
+Test failed: upstream-cache512-mtp1
+#12 0x00007f2c1729055c in llama_context::decode(llama_batch_ext const&) () from /home/benchmark/Download/llama-upstream-20261210/build-sm75/bin/libllama.so.1
+#13 0x00007f2c187b9388 in std::_Function_handler<void (), server_context_impl::decode(int&, int)::{lambda()#1}>::_M_invoke(std::_Any_data const&) () from /home/benchmark/Download/llama-upstream-20261210/build-sm75/bin/libllama-server-impl.so
+#14 0x00007f2c1875e2c2 in server_queue::yield_to_queue(std::function<void ()>&&) () from /home/benchmark/Download/llama-upstream-20261210/build-sm75/bin/libllama-server-impl.so
+#15 0x00007f2c187d2582 in server_context_impl::decode(int&, int) () from /home/benchmark/Download/llama-upstream-20261210/build-sm75/bin/libllama-server-impl.so
+#16 0x00007f2c187d40c6 in server_context_impl::update_slots() () from /home/benchmark/Download/llama-upstream-20261210/build-sm75/bin/libllama-server-impl.so
+#17 0x00007f2c1875ed75 in server_queue::start_loop(long) () from /home/benchmark/Download/llama-upstream-20261210/build-sm75/bin/libllama-server-impl.so
+#18 0x00007f2c186f9af4 in server_run(common_params&, int, char**, server_role&, server_run_opts const&) () from /home/benchmark/Download/llama-upstream-20261210/build-sm75/bin/libllama-server-impl.so
+#19 0x00007f2c186fb13a in llama_server(int, char**) () from /home/benchmark/Download/llama-upstream-20261210/build-sm75/bin/libllama-server-impl.so
+#20 0x00007f2c18035ca8 in ?? () from /lib/x86_64-linux-gnu/libc.so.6
+#21 0x00007f2c18035d65 in __libc_start_main () from /lib/x86_64-linux-gnu/libc.so.6
+#22 0x000055e81708d1e1 in _start ()
+[Inferior 1 (process 125983) detached]

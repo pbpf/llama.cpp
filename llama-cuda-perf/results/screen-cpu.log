@@ -1,0 +1,9 @@
+screen-cpu ready in 2.8s, GPU 5743 MiB
+screen-cpu copy #1: pp440 203.74 t/s, tg192 28.76 t/s, 8.82s, draft 0/0, GPU 5849 MiB
+screen-cpu sampling #1: pp69 61.19 t/s, tg192 29.08 t/s, 7.72s, draft 0/0, GPU 5873 MiB
+screen-cpu-warp8 ready in 2.6s, GPU 5743 MiB
+screen-cpu-warp8 copy #1: pp440 206.90 t/s, tg192 28.63 t/s, 8.82s, draft 0/0, GPU 5849 MiB
+screen-cpu-warp8 sampling #1: pp69 61.31 t/s, tg192 30.22 t/s, 7.47s, draft 0/0, GPU 5873 MiB
+screen-cpu-poll0 ready in 2.6s, GPU 5743 MiB
+screen-cpu-poll0 copy #1: pp440 205.71 t/s, tg192 27.36 t/s, 9.14s, draft 0/0, GPU 5849 MiB
+screen-cpu-poll0 sampling #1: pp69 62.94 t/s, tg192 29.85 t/s, 7.52s, draft 0/0, GPU 5873 MiB

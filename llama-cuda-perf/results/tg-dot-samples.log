@@ -1,0 +1,4 @@
+tg-dot-samples ready in 2.7s, GPU 5743 MiB
+tg-dot-samples copy #1: pp440 202.45 t/s, tg192 28.69 t/s, 8.85s, draft 0/0, GPU 5849 MiB
+tg-dot-samples original #1: pp69 59.92 t/s, tg192 30.80 t/s, 7.37s, draft 0/0, GPU 5871 MiB
+tg-dot-samples sampling #1: pp69 62.30 t/s, tg192 32.15 t/s, 7.07s, draft 0/0, GPU 5871 MiB

@@ -1,0 +1,29 @@
+Router initially {'Qwen4-35B-A3B-text-think': 'loaded'}
+2026-12-14T10:00:00 qk1
+qk1 ready in 3.9s, GPU 5721 MiB
+qk1 copy #1: pp440 246.14 t/s, tg192 34.02 t/s, 7.42s, draft 0/0, GPU 5819 MiB
+qk1 original #1: pp69 68.70 t/s, tg192 34.09 t/s, 6.64s, draft 0/0, GPU 5843 MiB
+qk1 sampling #1: pp69 73.01 t/s, tg192 34.82 t/s, 6.46s, draft 0/0, GPU 5843 MiB
+qk1 long16384 #1: pp16384 263.22 t/s, tg192 28.17 t/s, 69.05s, draft 0/0, GPU 5843 MiB
+2026-12-14T10:01:35 iq1
+iq1 ready in 58.7s, GPU 5291 MiB
+iq1 copy #1: pp440 185.66 t/s, tg192 27.48 t/s, 9.36s, draft 0/0, GPU 5389 MiB
+iq1 original #1: pp69 47.45 t/s, tg192 30.05 t/s, 7.83s, draft 0/0, GPU 5415 MiB
+iq1 sampling #1: pp69 71.45 t/s, tg192 35.71 t/s, 6.34s, draft 0/0, GPU 5415 MiB
+iq1 long16384 #1: pp16384 275.64 t/s, tg192 25.04 t/s, 67.09s, draft 0/0, GPU 5415 MiB
+2026-12-14T10:04:07 iq2
+iq2 ready in 4.3s, GPU 5291 MiB
+iq2 copy #1: pp440 263.34 t/s, tg192 36.97 t/s, 6.86s, draft 0/0, GPU 5389 MiB
+iq2 original #1: pp69 68.73 t/s, tg192 34.72 t/s, 6.53s, draft 0/0, GPU 5415 MiB
+iq2 sampling #1: pp69 67.99 t/s, tg192 38.06 t/s, 6.07s, draft 0/0, GPU 5415 MiB
+iq2 long16384 #1: pp16384 281.77 t/s, tg192 30.75 t/s, 64.39s, draft 0/0, GPU 5415 MiB
+2026-12-14T10:05:37 qk2
+qk2 ready in 16.8s, GPU 5721 MiB
+qk2 copy #1: pp440 225.36 t/s, tg192 25.76 t/s, 9.40s, draft 0/0, GPU 5819 MiB
+qk2 original #1: pp69 65.34 t/s, tg192 31.73 t/s, 7.10s, draft 0/0, GPU 5843 MiB
+qk2 sampling #1: pp69 63.37 t/s, tg192 31.81 t/s, 7.11s, draft 0/0, GPU 5843 MiB
+qk2 long16384 #1: pp16384 262.98 t/s, tg192 27.63 t/s, 69.25s, draft 0/0, GPU 5843 MiB
+Restoring idle Q4_K_M on router
+{'success': True}
+Router end {'Qwen4-35B-A3B-text-think': 'loaded'} {'status': 'ok'}
+Deployment, model files and service PID unchanged

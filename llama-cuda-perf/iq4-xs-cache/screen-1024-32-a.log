@@ -1,0 +1,5 @@
+screen-1024-32-a ready in 4.2s, GPU 5420 MiB
+screen-1024-32-a copy #1: pp440 265.04 t/s, tg192 33.82 t/s, 7.32s, draft 0/0, GPU 5518 MiB
+screen-1024-32-a original #1: pp69 66.30 t/s, tg192 37.37 t/s, 6.17s, draft 0/0, GPU 5544 MiB
+screen-1024-32-a sampling #1: pp69 61.62 t/s, tg192 35.38 t/s, 6.54s, draft 0/0, GPU 5544 MiB
+screen-1024-32-a long16384 #1: pp16384 287.71 t/s, tg192 32.75 t/s, 62.81s, draft 0/0, GPU 5544 MiB

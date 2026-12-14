@@ -1,0 +1,4 @@
+u256 ready in 4.2s, GPU 5769 MiB
+u256 copy #1: pp440 169.60 t/s, tg192 30.71 t/s, 8.83s, draft 0/0, GPU 5875 MiB
+u256 original #1: pp69 66.37 t/s, tg192 32.86 t/s, 6.88s, draft 0/0, GPU 5897 MiB
+u256 sampling #1: pp69 66.86 t/s, tg192 32.75 t/s, 6.89s, draft 0/0, GPU 5897 MiB

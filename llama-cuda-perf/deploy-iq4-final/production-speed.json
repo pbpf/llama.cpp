@@ -1,0 +1,66 @@
+[
+  {
+    "case": "copy",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 440,
+      "prompt_ms": 1580.829,
+      "prompt_per_token_ms": 3.5927931818181817,
+      "prompt_per_second": 278.33497487710565,
+      "predicted_n": 192,
+      "predicted_ms": 4738.227,
+      "predicted_per_token_ms": 24.80747120418848,
+      "predicted_per_second": 40.31043679418483
+    },
+    "output_sha256": "f9ba97180c03a9202d3e03f8765e954d696ed1d7e80fd986f7d98db8e4902cba",
+    "same_as_private": true
+  },
+  {
+    "case": "original",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 69,
+      "prompt_ms": 886.028,
+      "prompt_per_token_ms": 12.840985507246376,
+      "prompt_per_second": 77.87564275621087,
+      "predicted_n": 192,
+      "predicted_ms": 4779.851,
+      "predicted_per_token_ms": 25.02539790575916,
+      "predicted_per_second": 39.95940459231888
+    },
+    "output_sha256": "cf18060e8b53f35f343e2babff885ea9430c6725c68f6c1ddd08be57962fe5cf",
+    "same_as_private": true
+  },
+  {
+    "case": "sampling",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 69,
+      "prompt_ms": 859.063,
+      "prompt_per_token_ms": 12.450188405797102,
+      "prompt_per_second": 80.3200696572894,
+      "predicted_n": 192,
+      "predicted_ms": 4893.316,
+      "predicted_per_token_ms": 25.619455497382198,
+      "predicted_per_second": 39.03283581113502
+    },
+    "output_sha256": "fd025338a53ed9987f9930d3bab5e1858ab112aaf809d2ad23d0c9f426eb27db",
+    "same_as_private": true
+  },
+  {
+    "case": "long16384",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 16384,
+      "prompt_ms": 53175.688,
+      "prompt_per_token_ms": 3.24558642578125,
+      "prompt_per_second": 308.1107290986061,
+      "predicted_n": 192,
+      "predicted_ms": 5263.547,
+      "predicted_per_token_ms": 27.557837696335078,
+      "predicted_per_second": 36.287317278633594
+    },
+    "output_sha256": "ff11086b41919055be4516be2cf8c94c9f363d257c8f169cf5fe6b3a83a2010c",
+    "same_as_private": true
+  }
+]

@@ -1,0 +1,10 @@
+tg35-k-scales-long
+  CPU MoE 14.906 ms/token; expert reads 355.051 MB/token; effective 23.82 GB/s.
+  Zero routed CPU expert graph median 8.8 us; 21 observations.
+  Small (<= 64 KiB) host transfers total device time 0.396 ms/token.
+  Weighted median CPU graph change when a large H2D overlaps, matched by weight bytes: -0.1% from 3365 overlapping observations (18 size buckets).
+tg35-dma-long-profile
+  CPU MoE 16.163 ms/token; expert reads 355.051 MB/token; effective 21.97 GB/s.
+  Zero routed CPU expert graph median 8.9 us; 21 observations.
+  Small (<= 64 KiB) host transfers total device time 0.402 ms/token.
+  Weighted median CPU graph change when a large H2D overlaps, matched by weight bytes: +9.2% from 3756 overlapping observations (18 size buckets).

@@ -1,0 +1,59 @@
+[1/58] Provisioning UI assets
+CMake Warning at /home/benchmark/Download/llama-upstream-20261210/scripts/ui-assets.cmake:686 (message):
+  UI: no assets available - building without an embedded UI.  In a
+  disconnected environment, download the pre-built UI from a llama.cpp
+  release at https://github.com/ggml-org/llama.cpp/releases and extract to
+  ui/apps/chat/dist.
+
+
+-- UI: assets unchanged, skipping embedding
+[2/51] Building CXX object tools/batched-bench/CMakeFiles/llama-batched-bench.dir/main.cpp.o
+[3/51] Building CXX object tools/completion/CMakeFiles/llama-completion.dir/main.cpp.o
+[4/51] Building CXX object tools/perplexity/CMakeFiles/llama-perplexity.dir/main.cpp.o
+[5/51] Building CXX object tools/quantize/CMakeFiles/llama-quantize.dir/main.cpp.o
+[6/51] Building CXX object tools/mtmd/CMakeFiles/llama-llava-cli.dir/deprecation-warning.cpp.o
+[7/51] Building CXX object tools/mtmd/CMakeFiles/llama-gemma3-cli.dir/deprecation-warning.cpp.o
+[8/51] Building CXX object tools/mtmd/CMakeFiles/llama-minicpmv-cli.dir/deprecation-warning.cpp.o
+[9/51] Building CXX object tools/mtmd/CMakeFiles/llama-qwen2vl-cli.dir/deprecation-warning.cpp.o
+[10/51] Building CXX object tools/gguf-split/CMakeFiles/llama-gguf-split.dir/gguf-split.cpp.o
+[11/51] Building CXX object tools/batched-bench/CMakeFiles/llama-batched-bench-impl.dir/batched-bench.cpp.o
+[12/51] Linking CXX shared library bin/libllama-batched-bench-impl.so
+[13/51] Building CXX object tools/tokenize/CMakeFiles/llama-tokenize.dir/tokenize.cpp.o
+[14/51] Building CXX object tools/fit-params/CMakeFiles/llama-fit-params-impl.dir/fit-params.cpp.o
+[15/51] Linking CXX shared library bin/libllama-fit-params-impl.so
+[16/51] Building CXX object tools/fit-params/CMakeFiles/llama-fit-params.dir/main.cpp.o
+[17/51] Building CXX object tools/tts/CMakeFiles/llama-tts.dir/tts.cpp.o
+[18/51] Building CXX object tools/quantize/CMakeFiles/llama-quantize-impl.dir/quantize.cpp.o
+[19/51] Linking CXX shared library bin/libllama-quantize-impl.so
+[20/51] Building CXX object app/CMakeFiles/llama-app.dir/llama.cpp.o
+[21/51] Building CXX object app/CMakeFiles/llama-app.dir/__/license.cpp.o
+[22/51] Linking CXX executable bin/llama-batched-bench
+[23/51] Linking CXX executable bin/llama-gguf-split
+[24/51] Building CXX object tools/mtmd/CMakeFiles/llama-mtmd-debug.dir/debug/mtmd-debug.cpp.o
+[25/51] Linking CXX executable bin/llama-quantize
+[26/51] Building CXX object tools/results/CMakeFiles/llama-results.dir/results.cpp.o
+[27/51] Linking CXX executable bin/llama-llava-cli
+[28/51] Linking CXX executable bin/llama-tokenize
+[29/51] Linking CXX executable bin/llama-gemma3-cli
+[30/51] Linking CXX executable bin/llama-tts
+[31/51] Linking CXX executable bin/llama-minicpmv-cli
+[32/51] Linking CXX executable bin/llama-qwen2vl-cli
+[33/51] Linking CXX executable bin/llama-mtmd-debug
+[34/51] Linking CXX executable bin/llama-fit-params
+[35/51] Linking CXX executable bin/llama-results
+[36/51] Building CXX object tools/export-lora/CMakeFiles/llama-export-lora.dir/export-lora.cpp.o
+[37/51] Linking CXX executable bin/llama-export-lora
+[38/51] Building CXX object tools/completion/CMakeFiles/llama-completion-impl.dir/completion.cpp.o
+[39/51] Linking CXX shared library bin/libllama-completion-impl.so
+[40/51] Building CXX object tools/cvector-generator/CMakeFiles/llama-cvector-generator.dir/cvector-generator.cpp.o
+[41/51] Linking CXX executable bin/llama-completion
+[42/51] Linking CXX executable bin/llama-cvector-generator
+[43/51] Building CXX object app/CMakeFiles/llama-app.dir/download.cpp.o
+[44/51] Building CXX object tools/mtmd/CMakeFiles/llama-mtmd-cli.dir/mtmd-cli.cpp.o
+[45/51] Linking CXX executable bin/llama-mtmd-cli
+[46/51] Building CXX object tools/perplexity/CMakeFiles/llama-perplexity-impl.dir/perplexity.cpp.o
+[47/51] Linking CXX shared library bin/libllama-perplexity-impl.so
+[48/51] Linking CXX executable bin/llama-perplexity
+[49/51] Linking CXX executable bin/llama
+[50/51] Building CXX object tools/imatrix/CMakeFiles/llama-imatrix.dir/imatrix.cpp.o
+[51/51] Linking CXX executable bin/llama-imatrix

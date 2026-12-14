@@ -1,0 +1,20 @@
+  77/77 tests passed
+  Backend CUDA0: [1;32mOK[0m
+Backend 2/3: BLAS
+  Skipping
+Backend 3/3: CPU
+  Skipping
+3/3 backends passed
+[1;32mOK[0m
+screen-baseline ready in 2.7s, GPU 5743 MiB
+screen-baseline copy #1: pp440 141.22 t/s, tg192 27.27 t/s, 10.14s, draft 0/0, GPU 5849 MiB
+screen-baseline sampling #1: pp69 45.75 t/s, tg192 28.18 t/s, 8.31s, draft 0/0, GPU 5875 MiB
+screen-dp4a-warp4 ready in 2.7s, GPU 5743 MiB
+screen-dp4a-warp4 copy #1: pp440 198.37 t/s, tg192 25.08 t/s, 9.85s, draft 0/0, GPU 5849 MiB
+screen-dp4a-warp4 sampling #1: pp69 45.49 t/s, tg192 26.69 t/s, 8.70s, draft 0/0, GPU 5873 MiB
+screen-dp4a-warp8 ready in 2.7s, GPU 5743 MiB
+screen-dp4a-warp8 copy #1: pp440 197.42 t/s, tg192 28.12 t/s, 9.04s, draft 0/0, GPU 5849 MiB
+screen-dp4a-warp8 sampling #1: pp69 49.54 t/s, tg192 29.93 t/s, 7.79s, draft 0/0, GPU 5873 MiB
+screen-dp4a-only ready in 2.7s, GPU 5743 MiB
+screen-dp4a-only copy #1: pp440 203.50 t/s, tg192 28.40 t/s, 8.92s, draft 0/0, GPU 5849 MiB
+screen-dp4a-only sampling #1: pp69 50.61 t/s, tg192 28.59 t/s, 8.06s, draft 0/0, GPU 5873 MiB

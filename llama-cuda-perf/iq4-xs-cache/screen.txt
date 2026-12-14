@@ -1,0 +1,6 @@
+screen-896-32-a
+screen-1152-32-a
+screen-1280-32-a
+screen-1024-32-a
+screen-1312-32-a
+screen-896-32-b

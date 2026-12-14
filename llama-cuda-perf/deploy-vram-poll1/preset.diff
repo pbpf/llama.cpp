@@ -1,0 +1,23 @@
+--- /home/benchmark/.local/state/llama.cpp/before-vram-poll1-20261214-093252/model.ini	2026-12-14 08:38:55.365479487 +0800
++++ /opt/llama/model.ini	2026-12-14 09:33:58.755049997 +0800
+@@ -91,7 +91,7 @@
+ ;   - MTP 头（mtp-Qwen4-35B-A3B-Q8_0.gguf，1.87GiB）实测：n-max=1 时接受率 70%，
+ ;     tg 20.7→22.8(32k)/23.3→24.5(64k) t/s，仅 +5~10%；但多占 1.77GiB 显存，
+ ;     96k 起 MTP 上下文创建失败，所以 MTP 版只能配 64k ctx（见下一个 preset）
+-; CUDA 13.0 / 7de1119：128k、q8_0、单槽、832 MiB GPU 专家缓存、GPU 采样。
++; CUDA 13.0 / 7de1119：128k、q8_0、单槽、896 MiB GPU 专家缓存，32 MiB 预取，poll 1、GPU 采样。
+ [Qwen4-35B-A3B-text-think]
+ model = /opt/llama/models/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf
+ flash-attn = on
+@@ -105,7 +105,10 @@
+ kv-unified = on
+ batch-size = 2048
+ ubatch-size = 512
+-moe-cache-mib = 832
++moe-cache-mib = 896
++threads-batch = 8
++poll = 1
++poll-batch = 1
+ moe-cache-cpu-share = 0.9
+ backend-sampling = on
+ cache-reuse = 256

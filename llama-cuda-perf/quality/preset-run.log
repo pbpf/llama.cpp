@@ -1,0 +1,11 @@
+backup ready with 2 requests and 5133 MiB
+backup bfs-code temp=0.7 stop 77+253 tokens 13.4s
+backup missing-evidence temp=0.7 stop 116+288 tokens 15.8s
+cuda ready with 2 requests and 5743 MiB
+cuda bfs-code temp=0.7 stop 77+411 tokens 15.2s
+cuda missing-evidence temp=0.7 stop 116+497 tokens 19.9s
+MainPID=131044
+ActiveState=active
+SubState=running
+ActiveEnterTimestamp=Thu 2026-12-10 23:25:56 CST
+{"status":"ok"}9 MiB

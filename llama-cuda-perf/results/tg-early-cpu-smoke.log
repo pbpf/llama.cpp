@@ -1,0 +1,7 @@
+tg-early-cpu-smoke-B ready in 3.1s, GPU 5743 MiB
+tg-early-cpu-smoke-B copy #1: pp440 204.54 t/s, tg32 27.98 t/s, 3.28s, draft 0/0, GPU 5849 MiB
+ggml_backend_sched_free: submitted 2 CPU MoE splits before GPU uploads
+ggml_backend_sched_free: submitted 1835 CPU MoE splits before GPU uploads
+tg-early-cpu-smoke-A ready in 2.7s, GPU 5743 MiB
+tg-early-cpu-smoke-A copy #1: pp440 202.51 t/s, tg32 28.81 t/s, 3.27s, draft 0/0, GPU 5849 MiB
+Both 32-token output hashes match.

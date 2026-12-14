@@ -1,0 +1,79 @@
+--- a/src/llama-moe-cache.cpp
++++ b/src/llama-moe-cache.cpp
+@@ -71,6 +71,7 @@
+     int32_t head[n_class];
+     int32_t tail[n_class];
+     std::vector<int8_t>  list_of; // [n_slots] class list of the slot
++    bool adaptive = false;
+     int32_t n_filled = 0;         // slots that hold an expert
+ 
+     std::vector<float>   crf;      // [n_layer*n_expert]
+@@ -156,10 +157,16 @@
+         return std::exp2(-d/crf_half_life);
+     }
+ 
++    // Track changes in decode traffic faster than the default host/device policy.
++    static float decode_decay(int64_t age) {
++        return std::exp2(-age/48.0f);
++    }
++
+     // an unused key gets 1 because crf[key] is 0 prior to first use
+     // fma rounds the same on the host and on the device, a separate multiply and add may or may not be contracted
+     void use(int32_t il, int32_t key) {
+-        crf[key]      = std::fma(crf[key], decay(clock[il] - last_use[key]), 1.0f);
++        const int64_t age = clock[il] - last_use[key];
++        crf[key]      = std::fma(crf[key], adaptive ? decode_decay(age) : decay(age), 1.0f);
+         last_use[key] = clock[il];
+     }
+ 
+@@ -232,6 +239,27 @@
+         return res;
+     }
+ 
++    // One transfer fits under the CPU work of a large miss set. For smaller sets, require a reuse advantage.
++    bool decode_upload(int32_t il) const {
++        const size_t count = misses.size();
++        if (count >= 5) {
++            return true;
++        }
++        if (count < 2) {
++            return false;
++        }
++        const int32_t key = key_of[victim(il)];
++        GGML_ASSERT(key >= 0);
++        const float prior = crf[key]*decode_decay(clock[key_layer(key)] - last_use[key]);
++        const float threshold = 0.9f*(5 - count)*prior;
++        for (int32_t e : misses) {
++            if (crf[make_key(il, e)] >= threshold) {
++                return true;
++            }
++        }
++        return false;
++    }
++
+     struct fill {
+         int32_t expert;
+         int32_t slot;
+@@ -282,6 +310,9 @@
+         // the misses with the lowest CRF are left to the CPU, a miss that keeps being used gains CRF and enters the cache
+         // all misses are used at the same clock, so their CRF compare without decay
+         size_t n_c = std::min(n_cpu(misses.size()), misses.size());
++        if (adaptive && n_tokens == 1 && n_used == 8 && n_zero >= n_used && n_filled == n_slots && admission_crf == 0.0f) {
++            n_c = misses.size() - size_t(decode_upload(il));
++        }
+         const bool filter_admission = admission_crf > 0.0f && n_tokens == 1 && n_c < misses.size();
+         if (n_c > 0 || filter_admission) {
+             std::sort(misses.begin(), misses.end(), [&](int32_t a, int32_t b) {
+@@ -1937,6 +1968,12 @@
+             return std::isfinite(value) && value > 0.0f ? value : 0.0f;
+         }();
+         const float admission_crf = share_q > 0 ? admission_min : 0.0f;
++        static const bool adaptive = [] {
++            const char * value = std::getenv("LLAMA_MOE_CACHE_ADAPTIVE");
++            return value && std::strcmp(value, "1") == 0;
++        }();
++        g.lru.adaptive = adaptive && has_cpu && g.lru.n_expert == 256 && n_used == 8 &&
++                         cpu_share_q > 0 && cpu_share_q < 65536 && admission_min == 0.0f;
+         if (!g.lru.plan(il, ids.data(), ids.size(), n_tokens, n_used, n_zero, n_cpu, fills, cpu, n_hit, admission_crf)) {
+             GGML_ABORT("the MoE cache is too small for the experts selected in layer %d", il);
+         }

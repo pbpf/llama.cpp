@@ -1,0 +1,3 @@
+fattn.cu
+template-instances/fattn-mma-f16-instance-f16-f16-ncols1_4-ncols2_8.cu
+sparse 592d700d74568d9726f2f3a757ef5b15357589127ffba37d92b67998a00e17a3

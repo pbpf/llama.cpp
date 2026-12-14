@@ -1,0 +1,26 @@
+1 control 37.653 ns/row
+1 simd 38.517 ns/row
+1 simd 42.802 ns/row
+1 control 39.032 ns/row
+1 control 36.581 ns/row
+1 simd 36.338 ns/row
+1 simd 35.759 ns/row
+1 control 38.839 ns/row
+1 control 35.859 ns/row
+1 simd 35.139 ns/row
+1 simd 36.734 ns/row
+1 control 40.719 ns/row
+Candidate matched all 131072 model rows bit for bit.
+6 control 15.685 ns/row
+6 simd 14.217 ns/row
+6 simd 14.430 ns/row
+6 control 15.125 ns/row
+6 control 15.328 ns/row
+6 simd 14.301 ns/row
+6 simd 14.228 ns/row
+6 control 15.271 ns/row
+6 control 15.046 ns/row
+6 simd 14.444 ns/row
+6 simd 14.599 ns/row
+6 control 14.798 ns/row
+Candidate matched all 131072 model rows bit for bit.

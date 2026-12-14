@@ -1,0 +1,28 @@
+tg-verify-1-A ready in 2.8s, GPU 5743 MiB
+tg-verify-1-A copy #1: pp440 195.91 t/s, tg192 27.65 t/s, 9.17s, draft 0/0, GPU 5849 MiB
+tg-verify-1-A original #1: pp69 52.62 t/s, tg192 29.32 t/s, 7.84s, draft 0/0, GPU 5871 MiB
+tg-verify-1-A sampling #1: pp69 63.17 t/s, tg192 31.38 t/s, 7.20s, draft 0/0, GPU 5871 MiB
+tg-verify-1-B ready in 2.6s, GPU 5743 MiB
+tg-verify-1-B copy #1: pp440 201.52 t/s, tg192 29.89 t/s, 8.59s, draft 0/0, GPU 5849 MiB
+tg-verify-1-B original #1: pp69 62.27 t/s, tg192 29.60 t/s, 7.58s, draft 0/0, GPU 5871 MiB
+tg-verify-1-B sampling #1: pp69 61.56 t/s, tg192 32.14 t/s, 7.08s, draft 0/0, GPU 5871 MiB
+tg-verify-2-B ready in 2.6s, GPU 5743 MiB
+tg-verify-2-B copy #1: pp440 200.93 t/s, tg192 28.75 t/s, 8.85s, draft 0/0, GPU 5849 MiB
+tg-verify-2-B original #1: pp69 53.94 t/s, tg192 29.50 t/s, 7.78s, draft 0/0, GPU 5871 MiB
+tg-verify-2-B sampling #1: pp69 60.16 t/s, tg192 31.09 t/s, 7.31s, draft 0/0, GPU 5871 MiB
+tg-verify-2-A ready in 2.7s, GPU 5743 MiB
+tg-verify-2-A copy #1: pp440 199.03 t/s, tg192 27.64 t/s, 9.14s, draft 0/0, GPU 5849 MiB
+tg-verify-2-A original #1: pp69 57.68 t/s, tg192 28.11 t/s, 8.01s, draft 0/0, GPU 5871 MiB
+tg-verify-2-A sampling #1: pp69 60.24 t/s, tg192 30.83 t/s, 7.36s, draft 0/0, GPU 5871 MiB
+tg-verify-3-A ready in 2.7s, GPU 5743 MiB
+tg-verify-3-A copy #1: pp440 196.16 t/s, tg192 25.78 t/s, 9.67s, draft 0/0, GPU 5849 MiB
+tg-verify-3-A original #1: pp69 58.64 t/s, tg192 27.87 t/s, 8.05s, draft 0/0, GPU 5871 MiB
+tg-verify-3-A sampling #1: pp69 59.39 t/s, tg192 29.65 t/s, 7.63s, draft 0/0, GPU 5871 MiB
+tg-verify-3-B ready in 2.7s, GPU 5743 MiB
+tg-verify-3-B copy #1: pp440 195.59 t/s, tg192 29.01 t/s, 8.85s, draft 0/0, GPU 5849 MiB
+tg-verify-3-B original #1: pp69 59.45 t/s, tg192 29.72 t/s, 7.61s, draft 0/0, GPU 5871 MiB
+tg-verify-3-B sampling #1: pp69 59.10 t/s, tg192 31.25 t/s, 7.30s, draft 0/0, GPU 5871 MiB
+tg-verify-long-A ready in 2.7s, GPU 5743 MiB
+tg-verify-long-A long16384 #1: pp16384 222.29 t/s, tg192 25.27 t/s, 81.29s, draft 0/0, GPU 5851 MiB
+tg-verify-long-B ready in 2.7s, GPU 5743 MiB
+tg-verify-long-B long16384 #1: pp16384 223.65 t/s, tg192 26.25 t/s, 80.56s, draft 0/0, GPU 5851 MiB

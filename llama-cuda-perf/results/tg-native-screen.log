@@ -1,0 +1,27 @@
+1 threads repetition 1 19.50 GB/s
+1 threads repetition 2 19.00 GB/s
+1 threads repetition 3 18.91 GB/s
+2 threads repetition 1 24.27 GB/s
+2 threads repetition 2 25.51 GB/s
+2 threads repetition 3 22.70 GB/s
+4 threads repetition 1 26.09 GB/s
+4 threads repetition 2 27.01 GB/s
+4 threads repetition 3 26.36 GB/s
+6 threads repetition 1 33.26 GB/s
+6 threads repetition 2 32.30 GB/s
+6 threads repetition 3 29.88 GB/s
+8 threads repetition 1 28.02 GB/s
+8 threads repetition 2 33.61 GB/s
+8 threads repetition 3 34.44 GB/s
+tg-native-A1 ready in 2.7s, GPU 5743 MiB
+tg-native-A1 copy #1: pp440 204.72 t/s, tg192 27.46 t/s, 9.12s, draft 0/0, GPU 5849 MiB
+tg-native-A1 original #1: pp69 63.22 t/s, tg192 29.28 t/s, 7.64s, draft 0/0, GPU 5871 MiB
+tg-native-A1 sampling #1: pp69 63.39 t/s, tg192 30.87 t/s, 7.29s, draft 0/0, GPU 5871 MiB
+tg-native-B1 ready in 3.4s, GPU 5743 MiB
+tg-native-B1 copy #1: pp440 201.50 t/s, tg192 28.99 t/s, 8.79s, draft 0/0, GPU 5849 MiB
+tg-native-B1 original #1: pp69 60.72 t/s, tg192 29.58 t/s, 7.61s, draft 0/0, GPU 5871 MiB
+tg-native-B1 sampling #1: pp69 62.29 t/s, tg192 29.54 t/s, 7.59s, draft 0/0, GPU 5871 MiB
+PP copy | 2217.02 ms elapsed
+GPU active 1732.75 ms (78.2%)
+TG copy | 7363.62 ms elapsed
+GPU active 4112.64 ms (55.9%)

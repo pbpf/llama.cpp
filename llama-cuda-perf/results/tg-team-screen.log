@@ -1,0 +1,20 @@
+tg-team-A1 ready in 2.8s, GPU 5743 MiB
+tg-team-A1 copy #1: pp440 198.65 t/s, tg192 27.84 t/s, 9.09s, draft 0/0, GPU 5849 MiB
+tg-team-A1 original #1: pp69 60.78 t/s, tg192 29.06 t/s, 7.73s, draft 0/0, GPU 5871 MiB
+tg-team-A1 sampling #1: pp69 62.28 t/s, tg192 30.67 t/s, 7.36s, draft 0/0, GPU 5871 MiB
+tg-team-8 ready in 2.7s, GPU 5743 MiB
+tg-team-8 copy #1: pp440 198.43 t/s, tg192 27.47 t/s, 9.19s, draft 0/0, GPU 5849 MiB
+tg-team-8 original #1: pp69 60.71 t/s, tg192 27.92 t/s, 8.00s, draft 0/0, GPU 5871 MiB
+tg-team-8 sampling #1: pp69 62.08 t/s, tg192 32.08 t/s, 7.08s, draft 0/0, GPU 5871 MiB
+tg-team-6 ready in 2.6s, GPU 5743 MiB
+tg-team-6 copy #1: pp440 200.51 t/s, tg192 27.85 t/s, 9.07s, draft 0/0, GPU 5849 MiB
+tg-team-6 original #1: pp69 61.67 t/s, tg192 29.28 t/s, 7.66s, draft 0/0, GPU 5871 MiB
+tg-team-6 sampling #1: pp69 62.89 t/s, tg192 31.15 t/s, 7.25s, draft 0/0, GPU 5871 MiB
+tg-team-4 ready in 2.7s, GPU 5743 MiB
+tg-team-4 copy #1: pp440 206.20 t/s, tg192 28.09 t/s, 8.95s, draft 0/0, GPU 5849 MiB
+tg-team-4 original #1: pp69 62.05 t/s, tg192 27.91 t/s, 7.98s, draft 0/0, GPU 5871 MiB
+tg-team-4 sampling #1: pp69 59.04 t/s, tg192 30.11 t/s, 7.53s, draft 0/0, GPU 5871 MiB
+tg-team-A2 ready in 2.8s, GPU 5743 MiB
+tg-team-A2 copy #1: pp440 193.31 t/s, tg192 26.12 t/s, 9.61s, draft 0/0, GPU 5849 MiB
+tg-team-A2 original #1: pp69 57.09 t/s, tg192 29.15 t/s, 7.78s, draft 0/0, GPU 5871 MiB
+tg-team-A2 sampling #1: pp69 59.52 t/s, tg192 31.23 t/s, 7.29s, draft 0/0, GPU 5871 MiB

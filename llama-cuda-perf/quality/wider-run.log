@@ -1,0 +1,11 @@
+backup ready with 2 requests and 5133 MiB
+backup probability temp=0 stop 73+1110 tokens 53.3s
+backup route temp=0 stop 89+554 tokens 27.0s
+cuda ready with 2 requests and 5743 MiB
+cuda probability temp=0 stop 73+788 tokens 29.5s
+cuda route temp=0 stop 89+566 tokens 22.3s
+MainPID=131044
+ActiveState=active
+SubState=running
+ActiveEnterTimestamp=Thu 2026-12-10 23:25:56 CST
+{"status":"ok"}9 MiB

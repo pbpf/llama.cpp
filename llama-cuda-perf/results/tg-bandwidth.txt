@@ -1,0 +1,13 @@
+CPU streaming read 1 workers: median 19.00 GB/s
+CPU streaming read 2 workers: median 24.27 GB/s
+CPU streaming read 4 workers: median 26.36 GB/s
+CPU streaming read 6 workers: median 32.30 GB/s
+CPU streaming read 8 workers: median 33.61 GB/s
+tg-host-traffic-copy: CPU expert logical weight reads 62.487 GB in 2.656 s across 7640 splits (23.53 effective GB/s, not physical DRAM counters)
+  H2D Pageable: 6.958 GB, 0.700 s accumulated device time
+  H2D Pinned: 0.505 GB, 0.056 s accumulated device time
+  Output projection: 191 calls, 1.940 ms mean, 540344320 logical weight bytes per call, 278.51 effective GB/s
+tg-pin-trace: CPU expert logical weight reads 62.487 GB in 2.945 s across 7640 splits (21.22 effective GB/s, not physical DRAM counters)
+  H2D Pageable: 0.008 GB, 0.002 s accumulated device time
+  H2D Pinned: 7.454 GB, 0.922 s accumulated device time
+  Output projection: 191 calls, 1.940 ms mean, 540344320 logical weight bytes per call, 278.52 effective GB/s

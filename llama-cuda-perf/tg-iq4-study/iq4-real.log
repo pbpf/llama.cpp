@@ -1,0 +1,26 @@
+1 control 109.345 ns/row
+1 blend 98.175 ns/row
+1 packed 111.036 ns/row
+1 packed 112.512 ns/row
+1 control 107.036 ns/row
+1 blend 105.926 ns/row
+1 blend 99.493 ns/row
+1 packed 104.718 ns/row
+1 control 106.249 ns/row
+1 control 107.863 ns/row
+1 packed 104.725 ns/row
+1 blend 103.211 ns/row
+Both candidates matched all 131072 model rows bit for bit.
+6 control 38.200 ns/row
+6 blend 41.256 ns/row
+6 packed 41.859 ns/row
+6 packed 36.909 ns/row
+6 control 36.579 ns/row
+6 blend 35.919 ns/row
+6 blend 34.768 ns/row
+6 packed 35.833 ns/row
+6 control 36.734 ns/row
+6 control 37.096 ns/row
+6 packed 34.572 ns/row
+6 blend 35.483 ns/row
+Both candidates matched all 131072 model rows bit for bit.

@@ -1,0 +1,5 @@
+ten-1280-32-guard ready in 4.1s, GPU 5676 MiB
+ten-1280-32-guard copy #1: pp440 272.05 t/s, tg192 35.25 t/s, 7.05s, draft 0/0, GPU 5774 MiB
+ten-1280-32-guard original #1: pp69 76.63 t/s, tg192 39.88 t/s, 5.71s, draft 0/0, GPU 5800 MiB
+ten-1280-32-guard sampling #1: pp69 72.92 t/s, tg192 37.62 t/s, 6.04s, draft 0/0, GPU 5800 MiB
+ten-1280-32-guard long16384 #1: pp16384 288.97 t/s, tg192 32.85 t/s, 62.54s, draft 0/0, GPU 5800 MiB

@@ -1,0 +1,3 @@
+19 distinct private server PIDs, 76 requests. All commands, mappings, environments, input hashes, no prompt reuse, counts, timing formulas checked.
+Output hashes consistent within each cache budget across runs and prefetch sizes. Matched earlier iq4 and iqbig1 for their respective cache sizes. Long output hashes differ between 896 and 1280.
+Paired confirmation order matched. Service state, PID, binary and library hashes, unit configuration hashes, model.ini, and GGUF stat unchanged at end.

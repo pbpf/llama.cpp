@@ -1,0 +1,15 @@
+Instrumented TG 7567.18 ms. GPU active 4364.91 ms. CPU MoE 2847.08 ms.
+Overlap 678.81 ms. Outside both 1034.00 ms.
+Turing Q8_0 grid X, block Y, launches and total ms:
+   1536   8    5730   565.38
+  31040   8     191   370.52
+    256   8   15280   342.96
+   1024   8   17381   328.77
+     33   8   15280   181.10
+     64   8    3820    25.28
+     32   8     191     2.26
+Pageable H2D >=256 KiB: 11487 copies, 7.550 GB, 756.5 ms accumulated, 9.98 GB/s.
+tg-route-copy: 30 recorded warm-up tokens; replay H2D 0.0339 GiB/tok, CPU 0.3047 GiB/tok; offline future-aware ceiling 64.9% hits and 0.2056 GiB/tok missed
+tg-route-original: 30 recorded warm-up tokens; replay H2D 0.0303 GiB/tok, CPU 0.2723 GiB/tok; offline future-aware ceiling 72.2% hits and 0.1632 GiB/tok missed
+tg-route-sampling: 30 recorded warm-up tokens; replay H2D 0.0318 GiB/tok, CPU 0.2863 GiB/tok; offline future-aware ceiling 68.3% hits and 0.1861 GiB/tok missed
+tg35-k-scales-long: 30 recorded warm-up tokens; replay H2D 0.0368 GiB/tok, CPU 0.3307 GiB/tok; offline future-aware ceiling 62.7% hits and 0.2186 GiB/tok missed

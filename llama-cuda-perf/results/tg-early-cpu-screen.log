@@ -1,0 +1,16 @@
+tg-early-cpu-screen-A1 ready in 2.7s, GPU 5743 MiB
+tg-early-cpu-screen-A1 copy #1: pp440 202.71 t/s, tg192 28.18 t/s, 8.97s, draft 0/0, GPU 5849 MiB
+tg-early-cpu-screen-A1 original #1: pp69 57.88 t/s, tg192 27.27 t/s, 8.22s, draft 0/0, GPU 5871 MiB
+tg-early-cpu-screen-A1 sampling #1: pp69 51.23 t/s, tg192 31.53 t/s, 7.42s, draft 0/0, GPU 5871 MiB
+tg-early-cpu-screen-B6 ready in 2.7s, GPU 5743 MiB
+tg-early-cpu-screen-B6 copy #1: pp440 206.70 t/s, tg192 29.04 t/s, 8.72s, draft 0/0, GPU 5849 MiB
+tg-early-cpu-screen-B6 original #1: pp69 62.70 t/s, tg192 29.11 t/s, 7.68s, draft 0/0, GPU 5871 MiB
+tg-early-cpu-screen-B6 sampling #1: pp69 61.86 t/s, tg192 30.19 t/s, 7.46s, draft 0/0, GPU 5871 MiB
+tg-early-cpu-screen-B5 ready in 2.7s, GPU 5743 MiB
+tg-early-cpu-screen-B5 copy #1: pp440 197.67 t/s, tg192 26.84 t/s, 9.36s, draft 0/0, GPU 5849 MiB
+tg-early-cpu-screen-B5 original #1: pp69 60.55 t/s, tg192 28.74 t/s, 7.80s, draft 0/0, GPU 5871 MiB
+tg-early-cpu-screen-B5 sampling #1: pp69 58.77 t/s, tg192 29.70 t/s, 7.62s, draft 0/0, GPU 5871 MiB
+tg-early-cpu-screen-A2 ready in 2.8s, GPU 5743 MiB
+tg-early-cpu-screen-A2 copy #1: pp440 190.09 t/s, tg192 27.76 t/s, 9.21s, draft 0/0, GPU 5849 MiB
+tg-early-cpu-screen-A2 original #1: pp69 58.78 t/s, tg192 28.02 t/s, 8.01s, draft 0/0, GPU 5871 MiB
+tg-early-cpu-screen-A2 sampling #1: pp69 58.51 t/s, tg192 30.22 t/s, 7.52s, draft 0/0, GPU 5871 MiB

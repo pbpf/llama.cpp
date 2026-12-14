@@ -1,0 +1,17 @@
+Router initially {'Qwen4-35B-A3B-text-think': 'loaded'}
+2026-12-14T10:41:20 iq
+2026-12-14T10:42:54 iq ready 94.15 s 4 requests
+2026-12-14T10:43:17 iq seed73 matrix-index stop 65+466 answer_chars 510 23.486 s
+2026-12-14T10:43:37 iq seed191 matrix-index stop 65+463 answer_chars 455 19.918 s
+2026-12-14T10:44:03 iq seed73 synthesis stop 90+717 answer_chars 288 25.512 s
+2026-12-14T10:44:19 iq seed191 synthesis stop 90+438 answer_chars 174 16.444 s
+2026-12-14T10:44:20 qk
+2026-12-14T10:44:31 qk ready 10.53 s 4 requests
+2026-12-14T10:44:50 qk seed73 matrix-index stop 65+537 answer_chars 422 19.016 s
+2026-12-14T10:45:10 qk seed191 matrix-index stop 65+588 answer_chars 481 19.803 s
+2026-12-14T10:45:36 qk seed73 synthesis stop 90+707 answer_chars 187 26.286 s
+2026-12-14T10:46:14 qk seed191 synthesis stop 90+858 answer_chars 306 38.207 s
+Restoring idle Q4_K_M on router
+{'success': True}
+Router end {'Qwen4-35B-A3B-text-think': 'loaded'} {'status': 'ok'}
+Deployment, model files and service PID unchanged

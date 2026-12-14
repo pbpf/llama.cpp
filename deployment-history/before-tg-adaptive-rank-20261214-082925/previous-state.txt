@@ -1,0 +1,4 @@
+MainPID=1433
+ActiveState=active
+FragmentPath=/home/benchmark/.config/systemd/user/llama-vision.service
+DropInPaths=/home/benchmark/.config/systemd/user/llama-vision.service.d/50-tg-shared.conf /home/benchmark/.config/systemd/user/llama-vision.service.d/60-tg-direct-dma.conf

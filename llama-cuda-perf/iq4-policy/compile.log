@@ -1,0 +1,12 @@
+push cd0b09e0719df3d53c7cdc1e1be0940e32a3cc1c6a521e4b69c7c9326d3c60cd patch 1832
+push 96000 plans, slots, collisions, repeated ids and complete hit sets checked
+
+lean 0f56c1bb18fd6f3a118899c85dafd2f9421d1e7c8cec05ea64b19503b788b47d patch 1832
+lean 96000 plans, slots, collisions, repeated ids and complete hit sets checked
+
+even d6d36533e29d9ccd786a4628a39e550bea0ea7e18b66bdf5b7e24aa07ac10457 patch 1833
+even 96000 plans, slots, collisions, repeated ids and complete hit sets checked
+
+hot 9a56c1f1ad559c1915d0e3b46db08c7315a1dea4a7f10d3d26d40316738045e8 patch 1832
+hot 96000 plans, slots, collisions, repeated ids and complete hit sets checked
+

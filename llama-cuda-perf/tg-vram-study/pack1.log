@@ -1,0 +1,5 @@
+pack1 ready in 4.0s, GPU 5689 MiB
+pack1 copy #1: pp440 227.04 t/s, tg192 32.17 t/s, 7.90s, draft 0/0, GPU 5787 MiB
+pack1 original #1: pp69 67.73 t/s, tg192 33.30 t/s, 6.78s, draft 0/0, GPU 5811 MiB
+pack1 sampling #1: pp69 65.76 t/s, tg192 31.95 t/s, 7.06s, draft 0/0, GPU 5811 MiB
+pack1 long16384 #1: pp16384 257.33 t/s, tg192 28.94 t/s, 70.30s, draft 0/0, GPU 5811 MiB

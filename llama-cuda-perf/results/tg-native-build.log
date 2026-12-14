@@ -1,0 +1,38 @@
+[1/30] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml.cpp.o
+[2/30] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml-alloc.c.o
+[3/30] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-threading.cpp.o
+[4/30] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-opt.cpp.o
+[5/30] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml.c.o
+[6/30] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-backend.cpp.o
+[7/30] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ggml-cpu.c.o
+[8/30] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ggml-cpu.cpp.o
+[9/30] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/hbm.cpp.o
+[10/30] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/ggml-backend-meta.cpp.o
+[11/30] Building CXX object ggml/src/CMakeFiles/ggml-base.dir/gguf.cpp.o
+[12/30] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/traits.cpp.o
+[13/30] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/quants.c.o
+[14/30] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/amx/amx.cpp.o
+[15/30] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/amx/mmq.cpp.o
+[16/30] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/tiled/tiled-kernel.cpp.o
+[17/30] Building C object ggml/src/CMakeFiles/ggml-base.dir/ggml-quants.c.o
+[18/30] Linking CXX shared library bin/libggml-base.so.1.2.0
+[19/30] Creating library symlink bin/libggml-base.so.1 bin/libggml-base.so
+[20/30] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/binary-ops.cpp.o
+[21/30] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/vec.cpp.o
+[22/30] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/unary-ops.cpp.o
+[23/30] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/tiled/tiled.cpp.o
+[24/30] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/repack.cpp.o
+[25/30] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/x86/quants.c.o
+[26/30] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/x86/repack.cpp.o
+[27/30] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/llamafile/sgemm.cpp.o
+[28/30] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ops.cpp.o
+[29/30] Linking CXX shared library bin/libggml-cpu.so.1.2.0
+[30/30] Creating library symlink bin/libggml-cpu.so.1 bin/libggml-cpu.so
+	linux-vdso.so.1 (0x00007f83bed1a000)
+	libggml-base.so.1 => /home/benchmark/Download/llama-cuda-perf/tg-native/lib/libggml-base.so.1 (0x00007f83bea65000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f83be600000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f83be952000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f83be925000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f83be40c000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f83bed1c000)
+	libgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x00007f83be8ce000)

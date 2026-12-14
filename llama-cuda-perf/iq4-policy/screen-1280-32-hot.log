@@ -1,0 +1,5 @@
+screen-1280-32-hot ready in 4.3s, GPU 5676 MiB
+screen-1280-32-hot copy #1: pp440 263.56 t/s, tg192 32.62 t/s, 7.54s, draft 0/0, GPU 5774 MiB
+screen-1280-32-hot original #1: pp69 68.77 t/s, tg192 35.18 t/s, 6.45s, draft 0/0, GPU 5800 MiB
+screen-1280-32-hot sampling #1: pp69 74.56 t/s, tg192 38.59 t/s, 5.89s, draft 0/0, GPU 5800 MiB
+screen-1280-32-hot long16384 #1: pp16384 288.26 t/s, tg192 33.58 t/s, 62.55s, draft 0/0, GPU 5800 MiB

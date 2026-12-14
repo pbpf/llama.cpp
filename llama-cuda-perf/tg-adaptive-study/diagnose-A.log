@@ -1,0 +1,5 @@
+diagnose-A ready in 8.4s, GPU 5781 MiB
+diagnose-A copy #1: pp440 238.26 t/s, tg192 32.29 t/s, 7.78s, draft 0/0, GPU 5887 MiB
+diagnose-A original #1: pp69 71.86 t/s, tg192 32.96 t/s, 6.77s, draft 0/0, GPU 5909 MiB
+diagnose-A sampling #1: pp69 72.82 t/s, tg192 15.26 t/s, 13.48s, draft 0/0, GPU 5909 MiB
+diagnose-A long16384 #1: pp16384 264.15 t/s, tg192 31.00 t/s, 68.22s, draft 0/0, GPU 5909 MiB

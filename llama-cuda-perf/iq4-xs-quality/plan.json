@@ -1,0 +1,732 @@
+[
+  {
+    "mode": "preset",
+    "case": "matrix-index",
+    "category": "技术",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "MATLAB 中 A = [1 2 3; 4 5 6]; B = A([1 4 5]); 请给出 B 的元素顺序，并用一句话说明原因。"
+        }
+      ],
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 17,
+      "cache_prompt": false
+    },
+    "reference": "B=[1 5 3]，列主序线性索引。"
+  },
+  {
+    "mode": "preset",
+    "case": "probability",
+    "category": "推理",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "袋里有 4 个红球、3 个蓝球和 2 个绿球，等概率无放回抽出 3 个。求颜色恰好是“两同一异”的概率，给最简分数并简述计数。"
+        }
+      ],
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 17,
+      "cache_prompt": false
+    },
+    "reference": "55/84。同色对计数 30+18+7，样本数 84。"
+  },
+  {
+    "mode": "preset",
+    "case": "job-schedule",
+    "category": "推理",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "任务 A、B、C、D、E 分别耗时 3、7、6、4、2 分钟。C 等 A，D 等 A 和 B，E 等 C 和 D；其余无依赖，处理器无限。求最短完工时间和一条决定完工时间的关键路径。"
+        }
+      ],
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 17,
+      "cache_prompt": false
+    },
+    "reference": "13 分钟，B→D→E。"
+  },
+  {
+    "mode": "preset",
+    "case": "conditional",
+    "category": "推理",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "某分类任务的阳性率是 1.5%，检测对阳性的检出率为 92%，对阴性的误报率为 4%。已知一次检测报阳性，真实阳性的概率是多少？四舍五入到百分数的小数点后两位。"
+        }
+      ],
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 17,
+      "cache_prompt": false
+    },
+    "reference": "25.94%。"
+  },
+  {
+    "mode": "preset",
+    "case": "modular",
+    "category": "推理",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "计算 17^123 除以 97 的余数。给出一段可复核的计算过程以及整数余数。"
+        }
+      ],
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 17,
+      "cache_prompt": false
+    },
+    "reference": "28。"
+  },
+  {
+    "mode": "preset",
+    "case": "route",
+    "category": "推理",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Directed edges (cost): S→A 4, S→B 2, B→A 1, B→C 7, A→C 3, A→T 10, C→T 2, B→T 12. Give the cheapest S-to-T path and its total cost."
+        }
+      ],
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 17,
+      "cache_prompt": false
+    },
+    "reference": "S→B→A→C→T，8。"
+  },
+  {
+    "mode": "preset",
+    "case": "simplex",
+    "category": "推理",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "最大化 3x+2y，约束 x+y≤4、2x+y≤5、x≥0、y≥0。给出最优点、最优值，以及激活的约束。"
+        }
+      ],
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 17,
+      "cache_prompt": false
+    },
+    "reference": "x=1，y=3，最优值9，x+y=4 和 2x+y=5。"
+  },
+  {
+    "mode": "preset",
+    "case": "euler-stability",
+    "category": "技术",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "令 ẋ = -30x，步长 h=0.08 秒。给出前向欧拉、后向欧拉各自的单步放大因子并判断绝对稳定性。再给出前向欧拉使非零初值渐近衰减的全部正步长范围。"
+        }
+      ],
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 17,
+      "cache_prompt": false
+    },
+    "reference": "前向 -1.4 不稳定，后向 5/17≈0.29412 稳定，前向范围 0<h<1/15 秒。"
+  },
+  {
+    "mode": "preset",
+    "case": "python-alias",
+    "category": "代码",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What are the three exact printed lines in Python 3? Explain the result in at most two sentences.\n\ndef f(x, acc=[]):\n    acc.append(x)\n    return acc\na = f(1)\nb = f(2)\nc = f(3, [])\na[:] = a[::-1]\nprint(a)\nprint(b)\nprint(c)"
+        }
+      ],
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 17,
+      "cache_prompt": false
+    },
+    "reference": "[2, 1]、[2, 1]、[3]。a、b 共用默认列表，c 独立。"
+  },
+  {
+    "mode": "preset",
+    "case": "sql-null",
+    "category": "代码",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "已知 U(id) 有 1、2、3。O(uid, score) 有 (1,5)、(1,NULL)、(2,NULL)、(4,9)。SQL：SELECT U.id, COUNT(*), COUNT(O.score), SUM(O.score) FROM U LEFT JOIN O ON U.id=O.uid GROUP BY U.id ORDER BY U.id; 列出三行结果，用 NULL 表示空值。"
+        }
+      ],
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 17,
+      "cache_prompt": false
+    },
+    "reference": "(1,2,1,5)、(2,1,0,NULL)、(3,1,0,NULL)。"
+  },
+  {
+    "mode": "preset",
+    "case": "interval-code",
+    "category": "代码",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a Python function merge_half_open(intervals) for unsorted nonempty half-open integer intervals [lo, hi). Return a sorted list of tuples, merge overlaps and duplicates, preserve touching endpoints as separate intervals, and do not mutate the input. Give only the function code. Empty input is valid."
+        }
+      ],
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 17,
+      "cache_prompt": false
+    },
+    "reference": "`sorted(intervals)`后，与结果最后项比较，严格 `lo < last_hi` 才合并，右端 max。空输入返回 []，不修改输入。"
+  },
+  {
+    "mode": "preset",
+    "case": "bfs-code",
+    "category": "代码",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "用 Python 写函数 min_hops(graph, source, target)，graph 是无权有向图的 dict 邻接表。缺失键表示没有出边，可能有环，无法到达返回 -1，起点与终点相同返回 0。只给代码。"
+        }
+      ],
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 17,
+      "cache_prompt": false
+    },
+    "reference": "BFS，起点距离0，访问集合，graph.get 节点缺失处理，不可达返回 -1。"
+  },
+  {
+    "mode": "preset",
+    "case": "json-sum",
+    "category": "遵循与事实",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "雨量记录为 A=13、B=20、C=7、D=20、E=0。只输出一个合法 JSON 对象，恰好两个键 total 和 max_stations。total 为总量整数，max_stations 为量最大的所有站名，按字母升序。不要 Markdown。"
+        }
+      ],
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 17,
+      "cache_prompt": false
+    },
+    "reference": {
+      "total": 60,
+      "max_stations": [
+        "B",
+        "D"
+      ]
+    }
+  },
+  {
+    "mode": "preset",
+    "case": "missing-evidence",
+    "category": "遵循与事实",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "只依据下列记录回答。09:00 泵速由 20 调到 25。09:02 流量从 30 升至 38。09:03 温度传感器离线，缺失后续读数。问：流量变化、09:04温度、泵速变化是否已被证实是唯一原因？严格按三行回答，分别使用“流量”“温度”“因果”开头。"
+        }
+      ],
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 17,
+      "cache_prompt": false
+    },
+    "reference": "流量从30增至38，或增加8。温度09:04未知。唯一因果无法证实。三行，各指定开头。"
+  },
+  {
+    "mode": "preset",
+    "case": "translate",
+    "category": "遵循与事实",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "把下面中文译成英文，保留“暂定”和“未批准”的语气，只给译文。\n本次评审暂定于周四下午三点举行。修订稿须在周三中午前提交；附件中的数据尚未获准对外发布。"
+        }
+      ],
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 17,
+      "cache_prompt": false
+    },
+    "reference": "暂定周四 3 p.m.、周三 noon 前提交修订稿、附件数据尚未批准公开、只给英文译文。"
+  },
+  {
+    "mode": "preset",
+    "case": "table-constraint",
+    "category": "遵循与事实",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Teams and tickets: Alpha opened 14 and closed 11, Beta opened 9 and closed 12, Gamma opened 10 and closed 10. Write a plain-text CSV with header team,net and one row per team. Net = opened minus closed. Sort by descending net. Output only the CSV with no fences."
+        }
+      ],
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 17,
+      "cache_prompt": false
+    },
+    "reference": "team,net\nAlpha,3\nGamma,0\nBeta,-3"
+  },
+  {
+    "mode": "preset",
+    "case": "quotation",
+    "category": "遵循与事实",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "客户手册仅写道：“电池在 20°C 测试时可运行至多 8 小时。生产批次会影响充电时间。” 请面向客服给出两句话，分别说明可引用的续航条件和手册能否给出 -10°C 的续航下限。"
+        }
+      ],
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 17,
+      "cache_prompt": false
+    },
+    "reference": "20°C测试、至多8小时。手册未给出−10°C续航下限。两句话。"
+  },
+  {
+    "mode": "preset",
+    "case": "rewrite-email",
+    "category": "写作",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "给现场同事写一封中文短邮件。内容：周五演示从 14:30 改到 16:00，地点还是 B201，四位讲者请周四 18:00 前把最终 PDF 回邮。语气直接、礼貌，不加不存在的原因或要求。给主题和正文。"
+        }
+      ],
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 17,
+      "cache_prompt": false
+    },
+    "reference": "主题+正文，四个时间/地点与动作要点准确，语气中性，无虚构原因。"
+  },
+  {
+    "mode": "preset",
+    "case": "synthesis",
+    "category": "写作",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "把这段含糊的话改成适合工程交接的三条清单，保留限制和风险。资料：当前脚本校验输入文件行数，但不验证单位。模拟输出已用两组工况对过，极端工况尚未比较。下个版本要加单位检查和极端工况对照，两项完成前产物只供内部试用。不要补充承诺或时间。"
+        }
+      ],
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 17,
+      "cache_prompt": false
+    },
+    "reference": "三条，输入校验与单位缺口、两工况和极端未验证、两项任务完成前内部试用。"
+  },
+  {
+    "mode": "preset",
+    "case": "long-records",
+    "category": "长上下文",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "档案说明：报告须以状态为 APPROVED 的记录为准，同一站点取最大 rev；DRAFT 和 REVOKED 均无效。所有 ID 大小写敏感。\nlog 0000 key=TT-1000 rev=1 state=APPROVED limit=30 owner=Team0 sequence=0 observation=needs-review checksum=00000\nlog 0001 key=TT-1001 rev=2 state=APPROVED limit=31 owner=Team1 sequence=1873 observation=stable checksum=06917\nkey=AX-417 rev=1 state=APPROVED limit=37 owner=Rui\nlog 0003 key=TT-1003 rev=4 state=APPROVED limit=33 owner=Team3 sequence=5619 observation=needs-review checksum=20751\nlog 0004 key=TT-1004 rev=5 state=APPROVED limit=34 owner=Team4 sequence=7492 observation=stable checksum=27668\nlog 0005 key=TT-1005 rev=6 state=APPROVED limit=35 owner=Team5 sequence=9365 observation=stable checksum=34585\nlog 0006 key=TT-1006 rev=7 state=APPROVED limit=36 owner=Team6 sequence=1265 observation=needs-review checksum=41502\nlog 0007 key=TT-1007 rev=8 state=APPROVED limit=37 owner=Team7 sequence=3138 observation=stable checksum=48419\nlog 0008 key=TT-1008 rev=1 state=APPROVED limit=38 owner=Team8 sequence=5011 observation=stable checksum=55336\nlog 0009 key=TT-1009 rev=2 state=APPROVED limit=39 owner=Team9 sequence=6884 observation=needs-review checksum=62253\nlog 0010 key=TT-1010 rev=3 state=APPROVED limit=40 owner=Team10 sequence=8757 observation=stable checksum=69170\nlog 0011 key=TT-1011 rev=4 state=APPROVED limit=41 owner=Team11 sequence=657 observation=stable checksum=76087\nlog 0012 key=TT-1012 rev=5 state=APPROVED limit=42 owner=Team12 sequence=2530 observation=needs-review checksum=83004\nlog 0013 key=TT-1013 rev=6 state=APPROVED limit=43 owner=Team13 sequence=4403 observation=stable checksum=89921\nlog 0014 key=TT-1014 rev=7 state=APPROVED limit=44 owner=Team14 sequence=6276 observation=stable checksum=96838\nlog 0015 key=TT-1015 rev=8 state=APPROVED limit=45 owner=Team15 sequence=8149 observation=needs-review checksum=03764\nlog 0016 key=TT-1016 rev=1 state=APPROVED limit=46 owner=Team16 sequence=49 observation=stable checksum=10681\nlog 0017 key=TT-1017 rev=2 state=APPROVED limit=47 owner=Team17 sequence=1922 observation=stable checksum=17598\nlog 0018 key=TT-1018 rev=3 state=APPROVED limit=48 owner=Team18 sequence=3795 observation=needs-review checksum=24515\nlog 0019 key=TT-1019 rev=4 state=APPROVED limit=49 owner=Team19 sequence=5668 observation=stable checksum=31432\nlog 0020 key=TT-1020 rev=5 state=APPROVED limit=50 owner=Team20 sequence=7541 observation=stable checksum=38349\nlog 0021 key=TT-1021 rev=6 state=APPROVED limit=51 owner=Team21 sequence=9414 observation=needs-review checksum=45266\nlog 0022 key=TT-1022 rev=7 state=APPROVED limit=52 owner=Team22 sequence=1314 observation=stable checksum=52183\nlog 0023 key=TT-1023 rev=8 state=APPROVED limit=53 owner=Team23 sequence=3187 observation=stable checksum=59100\nlog 0024 key=TT-1024 rev=1 state=APPROVED limit=54 owner=Team24 sequence=5060 observation=needs-review checksum=66017\nlog 0025 key=TT-1025 rev=2 state=APPROVED limit=55 owner=Team25 sequence=6933 observation=stable checksum=72934\nlog 0026 key=TT-1026 rev=3 state=APPROVED limit=56 owner=Team26 sequence=8806 observation=stable checksum=79851\nlog 0027 key=TT-1027 rev=4 state=APPROVED limit=57 owner=Team27 sequence=706 observation=needs-review checksum=86768\nlog 0028 key=TT-1028 rev=5 state=APPROVED limit=58 owner=Team28 sequence=2579 observation=stable checksum=93685\nlog 0029 key=TT-1029 rev=6 state=APPROVED limit=59 owner=Team29 sequence=4452 observation=stable checksum=00611\nlog 0030 key=TT-1030 rev=7 state=APPROVED limit=60 owner=Team30 sequence=6325 observation=needs-review checksum=07528\nlog 0031 key=TT-1031 rev=8 state=APPROVED limit=61 owner=Team0 sequence=8198 observation=stable checksum=14445\nlog 0032 key=TT-1032 rev=1 state=APPROVED limit=62 owner=Team1 sequence=98 observation=stable checksum=21362\nlog 0033 key=TT-1033 rev=2 state=APPROVED limit=63 owner=Team2 sequence=1971 observation=needs-review checksum=28279\nlog 0034 key=TT-1034 rev=3 state=APPROVED limit=64 owner=Team3 sequence=3844 observation=stable checksum=35196\nlog 0035 key=TT-1035 rev=4 state=APPROVED limit=65 owner=Team4 sequence=5717 observation=stable checksum=42113\nlog 0036 key=TT-1036 rev=5 state=APPROVED limit=66 owner=Team5 sequence=7590 observation=needs-review checksum=49030\nlog 0037 key=TT-1037 rev=6 state=APPROVED limit=67 owner=Team6 sequence=9463 observation=stable checksum=55947\nlog 0038 key=TT-1038 rev=7 state=APPROVED limit=68 owner=Team7 sequence=1363 observation=stable checksum=62864\nlog 0039 key=TT-1039 rev=8 state=APPROVED limit=69 owner=Team8 sequence=3236 observation=needs-review checksum=69781\nlog 0040 key=TT-1040 rev=1 state=APPROVED limit=70 owner=Team9 sequence=5109 observation=stable checksum=76698\nlog 0041 key=TT-1041 rev=2 state=APPROVED limit=71 owner=Team10 sequence=6982 observation=stable checksum=83615\nlog 0042 key=TT-1042 rev=3 state=APPROVED limit=72 owner=Team11 sequence=8855 observation=needs-review checksum=90532\nlog 0043 key=TT-1043 rev=4 state=APPROVED limit=73 owner=Team12 sequence=755 observation=stable checksum=97449\nlog 0044 key=TT-1044 rev=5 state=APPROVED limit=74 owner=Team13 sequence=2628 observation=stable checksum=04375\nlog 0045 key=TT-1045 rev=6 state=APPROVED limit=75 owner=Team14 sequence=4501 observation=needs-review checksum=11292\nlog 0046 key=TT-1046 rev=7 state=APPROVED limit=76 owner=Team15 sequence=6374 observation=stable checksum=18209\nlog 0047 key=TT-1047 rev=8 state=APPROVED limit=77 owner=Team16 sequence=8247 observation=stable checksum=25126\nlog 0048 key=TT-1048 rev=1 state=APPROVED limit=78 owner=Team17 sequence=147 observation=needs-review checksum=32043\nlog 0049 key=TT-1049 rev=2 state=APPROVED limit=79 owner=Team18 sequence=2020 observation=stable checksum=38960\nlog 0050 key=TT-1050 rev=3 state=APPROVED limit=80 owner=Team19 sequence=3893 observation=stable checksum=45877\nlog 0051 key=TT-1051 rev=4 state=APPROVED limit=81 owner=Team20 sequence=5766 observation=needs-review checksum=52794\nlog 0052 key=TT-1052 rev=5 state=APPROVED limit=82 owner=Team21 sequence=7639 observation=stable checksum=59711\nlog 0053 key=TT-1053 rev=6 state=APPROVED limit=83 owner=Team22 sequence=9512 observation=stable checksum=66628\nlog 0054 key=TT-1054 rev=7 state=APPROVED limit=84 owner=Team23 sequence=1412 observation=needs-review checksum=73545\nlog 0055 key=TT-1055 rev=8 state=APPROVED limit=85 owner=Team24 sequence=3285 observation=stable checksum=80462\nlog 0056 key=TT-1056 rev=1 state=APPROVED limit=86 owner=Team25 sequence=5158 observation=stable checksum=87379\nlog 0057 key=TT-1057 rev=2 state=APPROVED limit=87 owner=Team26 sequence=7031 observation=needs-review checksum=94296\nlog 0058 key=TT-1058 rev=3 state=APPROVED limit=88 owner=Team27 sequence=8904 observation=stable checksum=01222\nlog 0059 key=TT-1059 rev=4 state=APPROVED limit=89 owner=Team28 sequence=804 observation=stable checksum=08139\nlog 0060 key=TT-1060 rev=5 state=APPROVED limit=90 owner=Team29 sequence=2677 observation=needs-review checksum=15056\nlog 0061 key=TT-1061 rev=6 state=APPROVED limit=91 owner=Team30 sequence=4550 observation=stable checksum=21973\nlog 0062 key=TT-1062 rev=7 state=APPROVED limit=92 owner=Team0 sequence=6423 observation=stable checksum=28890\nlog 0063 key=TT-1063 rev=8 state=APPROVED limit=30 owner=Team1 sequence=8296 observation=needs-review checksum=35807\nlog 0064 key=TT-1064 rev=1 state=APPROVED limit=31 owner=Team2 sequence=196 observation=stable checksum=42724\nlog 0065 key=TT-1065 rev=2 state=APPROVED limit=32 owner=Team3 sequence=2069 observation=stable checksum=49641\nlog 0066 key=TT-1066 rev=3 state=APPROVED limit=33 owner=Team4 sequence=3942 observation=needs-review checksum=56558\nlog 0067 key=TT-1067 rev=4 state=APPROVED limit=34 owner=Team5 sequence=5815 observation=stable checksum=63475\nlog 0068 key=TT-1068 rev=5 state=APPROVED limit=35 owner=Team6 sequence=7688 observation=stable checksum=70392\nlog 0069 key=TT-1069 rev=6 state=APPROVED limit=36 owner=Team7 sequence=9561 observation=needs-review checksum=77309\nlog 0070 key=TT-1070 rev=7 state=APPROVED limit=37 owner=Team8 sequence=1461 observation=stable checksum=84226\nlog 0071 key=TT-1071 rev=8 state=APPROVED limit=38 owner=Team9 sequence=3334 observation=stable checksum=91143\nlog 0072 key=TT-1072 rev=1 state=APPROVED limit=39 owner=Team10 sequence=5207 observation=needs-review checksum=98060\nlog 0073 key=TT-1073 rev=2 state=APPROVED limit=40 owner=Team11 sequence=7080 observation=stable checksum=04986\nlog 0074 key=TT-1074 rev=3 state=APPROVED limit=41 owner=Team12 sequence=8953 observation=stable checksum=11903\nlog 0075 key=TT-1075 rev=4 state=APPROVED limit=42 owner=Team13 sequence=853 observation=needs-review checksum=18820\nlog 0076 key=TT-1076 rev=5 state=APPROVED limit=43 owner=Team14 sequence=2726 observation=stable checksum=25737\nlog 0077 key=TT-1077 rev=6 state=APPROVED limit=44 owner=Team15 sequence=4599 observation=stable checksum=32654\nlog 0078 key=TT-1078 rev=7 state=APPROVED limit=45 owner=Team16 sequence=6472 observation=needs-review checksum=39571\nlog 0079 key=TT-1079 rev=8 state=APPROVED limit=46 owner=Team17 sequence=8345 observation=stable checksum=46488\nlog 0080 key=TT-1080 rev=1 state=APPROVED limit=47 owner=Team18 sequence=245 observation=stable checksum=53405\nlog 0081 key=TT-1081 rev=2 state=APPROVED limit=48 owner=Team19 sequence=2118 observation=needs-review checksum=60322\nlog 0082 key=TT-1082 rev=3 state=APPROVED limit=49 owner=Team20 sequence=3991 observation=stable checksum=67239\nlog 0083 key=TT-1083 rev=4 state=APPROVED limit=50 owner=Team21 sequence=5864 observation=stable checksum=74156\nlog 0084 key=TT-1084 rev=5 state=APPROVED limit=51 owner=Team22 sequence=7737 observation=needs-review checksum=81073\nlog 0085 key=TT-1085 rev=6 state=APPROVED limit=52 owner=Team23 sequence=9610 observation=stable checksum=87990\nlog 0086 key=TT-1086 rev=7 state=APPROVED limit=53 owner=Team24 sequence=1510 observation=stable checksum=94907\nlog 0087 key=TT-1087 rev=8 state=APPROVED limit=54 owner=Team25 sequence=3383 observation=needs-review checksum=01833\nlog 0088 key=TT-1088 rev=1 state=APPROVED limit=55 owner=Team26 sequence=5256 observation=stable checksum=08750\nlog 0089 key=TT-1089 rev=2 state=APPROVED limit=56 owner=Team27 sequence=7129 observation=stable checksum=15667\nlog 0090 key=TT-1090 rev=3 state=APPROVED limit=57 owner=Team28 sequence=9002 observation=needs-review checksum=22584\nlog 0091 key=TT-1091 rev=4 state=APPROVED limit=58 owner=Team29 sequence=902 observation=stable checksum=29501\nlog 0092 key=TT-1092 rev=5 state=APPROVED limit=59 owner=Team30 sequence=2775 observation=stable checksum=36418\nlog 0093 key=TT-1093 rev=6 state=APPROVED limit=60 owner=Team0 sequence=4648 observation=needs-review checksum=43335\nlog 0094 key=TT-1094 rev=7 state=APPROVED limit=61 owner=Team1 sequence=6521 observation=stable checksum=50252\nlog 0095 key=TT-1095 rev=8 state=APPROVED limit=62 owner=Team2 sequence=8394 observation=stable checksum=57169\nlog 0096 key=TT-1096 rev=1 state=APPROVED limit=63 owner=Team3 sequence=294 observation=needs-review checksum=64086\nlog 0097 key=TT-1097 rev=2 state=APPROVED limit=64 owner=Team4 sequence=2167 observation=stable checksum=71003\nlog 0098 key=TT-1098 rev=3 state=APPROVED limit=65 owner=Team5 sequence=4040 observation=stable checksum=77920\nlog 0099 key=TT-1099 rev=4 state=APPROVED limit=66 owner=Team6 sequence=5913 observation=needs-review checksum=84837\nlog 0100 key=TT-1100 rev=5 state=APPROVED limit=67 owner=Team7 sequence=7786 observation=stable checksum=91754\nlog 0101 key=TT-1101 rev=6 state=APPROVED limit=68 owner=Team8 sequence=9659 observation=stable checksum=98671\nlog 0102 key=TT-1102 rev=7 state=APPROVED limit=69 owner=Team9 sequence=1559 observation=needs-review checksum=05597\nlog 0103 key=TT-1103 rev=8 state=APPROVED limit=70 owner=Team10 sequence=3432 observation=stable checksum=12514\nlog 0104 key=TT-1104 rev=1 state=APPROVED limit=71 owner=Team11 sequence=5305 observation=stable checksum=19431\nlog 0105 key=TT-1105 rev=2 state=APPROVED limit=72 owner=Team12 sequence=7178 observation=needs-review checksum=26348\nlog 0106 key=TT-1106 rev=3 state=APPROVED limit=73 owner=Team13 sequence=9051 observation=stable checksum=33265\nlog 0107 key=TT-1107 rev=4 state=APPROVED limit=74 owner=Team14 sequence=951 observation=stable checksum=40182\nlog 0108 key=TT-1108 rev=5 state=APPROVED limit=75 owner=Team15 sequence=2824 observation=needs-review checksum=47099\nlog 0109 key=TT-1109 rev=6 state=APPROVED limit=76 owner=Team16 sequence=4697 observation=stable checksum=54016\nlog 0110 key=TT-1110 rev=7 state=APPROVED limit=77 owner=Team17 sequence=6570 observation=stable checksum=60933\nlog 0111 key=TT-1111 rev=8 state=APPROVED limit=78 owner=Team18 sequence=8443 observation=needs-review checksum=67850\nlog 0112 key=TT-1112 rev=1 state=APPROVED limit=79 owner=Team19 sequence=343 observation=stable checksum=74767\nlog 0113 key=TT-1113 rev=2 state=APPROVED limit=80 owner=Team20 sequence=2216 observation=stable checksum=81684\nlog 0114 key=TT-1114 rev=3 state=APPROVED limit=81 owner=Team21 sequence=4089 observation=needs-review checksum=88601\nlog 0115 key=TT-1115 rev=4 state=APPROVED limit=82 owner=Team22 sequence=5962 observation=stable checksum=95518\nlog 0116 key=TT-1116 rev=5 state=APPROVED limit=83 owner=Team23 sequence=7835 observation=stable checksum=02444\nlog 0117 key=TT-1117 rev=6 state=APPROVED limit=84 owner=Team24 sequence=9708 observation=needs-review checksum=09361\nlog 0118 key=TT-1118 rev=7 state=APPROVED limit=85 owner=Team25 sequence=1608 observation=stable checksum=16278\nlog 0119 key=TT-1119 rev=8 state=APPROVED limit=86 owner=Team26 sequence=3481 observation=stable checksum=23195\nlog 0120 key=TT-1120 rev=1 state=APPROVED limit=87 owner=Team27 sequence=5354 observation=needs-review checksum=30112\nlog 0121 key=TT-1121 rev=2 state=APPROVED limit=88 owner=Team28 sequence=7227 observation=stable checksum=37029\nlog 0122 key=TT-1122 rev=3 state=APPROVED limit=89 owner=Team29 sequence=9100 observation=stable checksum=43946\nlog 0123 key=TT-1123 rev=4 state=APPROVED limit=90 owner=Team30 sequence=1000 observation=needs-review checksum=50863\nlog 0124 key=TT-1124 rev=5 state=APPROVED limit=91 owner=Team0 sequence=2873 observation=stable checksum=57780\nlog 0125 key=TT-1125 rev=6 state=APPROVED limit=92 owner=Team1 sequence=4746 observation=stable checksum=64697\nlog 0126 key=TT-1126 rev=7 state=APPROVED limit=30 owner=Team2 sequence=6619 observation=needs-review checksum=71614\nlog 0127 key=TT-1127 rev=8 state=APPROVED limit=31 owner=Team3 sequence=8492 observation=stable checksum=78531\nkey=AX-417 rev=3 state=APPROVED limit=46 owner=Mei\nlog 0129 key=TT-1129 rev=2 state=APPROVED limit=33 owner=Team5 sequence=2265 observation=needs-review checksum=92365\nlog 0130 key=TT-1130 rev=3 state=APPROVED limit=34 owner=Team6 sequence=4138 observation=stable checksum=99282\nlog 0131 key=TT-1131 rev=4 state=APPROVED limit=35 owner=Team7 sequence=6011 observation=stable checksum=06208\nlog 0132 key=TT-1132 rev=5 state=APPROVED limit=36 owner=Team8 sequence=7884 observation=needs-review checksum=13125\nlog 0133 key=TT-1133 rev=6 state=APPROVED limit=37 owner=Team9 sequence=9757 observation=stable checksum=20042\nlog 0134 key=TT-1134 rev=7 state=APPROVED limit=38 owner=Team10 sequence=1657 observation=stable checksum=26959\nlog 0135 key=TT-1135 rev=8 state=APPROVED limit=39 owner=Team11 sequence=3530 observation=needs-review checksum=33876\nlog 0136 key=TT-1136 rev=1 state=APPROVED limit=40 owner=Team12 sequence=5403 observation=stable checksum=40793\nlog 0137 key=TT-1137 rev=2 state=APPROVED limit=41 owner=Team13 sequence=7276 observation=stable checksum=47710\nlog 0138 key=TT-1138 rev=3 state=APPROVED limit=42 owner=Team14 sequence=9149 observation=needs-review checksum=54627\nlog 0139 key=TT-1139 rev=4 state=APPROVED limit=43 owner=Team15 sequence=1049 observation=stable checksum=61544\nlog 0140 key=TT-1140 rev=5 state=APPROVED limit=44 owner=Team16 sequence=2922 observation=stable checksum=68461\nlog 0141 key=TT-1141 rev=6 state=APPROVED limit=45 owner=Team17 sequence=4795 observation=needs-review checksum=75378\nlog 0142 key=TT-1142 rev=7 state=APPROVED limit=46 owner=Team18 sequence=6668 observation=stable checksum=82295\nlog 0143 key=TT-1143 rev=8 state=APPROVED limit=47 owner=Team19 sequence=8541 observation=stable checksum=89212\nlog 0144 key=TT-1144 rev=1 state=APPROVED limit=48 owner=Team20 sequence=441 observation=needs-review checksum=96129\nlog 0145 key=TT-1145 rev=2 state=APPROVED limit=49 owner=Team21 sequence=2314 observation=stable checksum=03055\nlog 0146 key=TT-1146 rev=3 state=APPROVED limit=50 owner=Team22 sequence=4187 observation=stable checksum=09972\nlog 0147 key=TT-1147 rev=4 state=APPROVED limit=51 owner=Team23 sequence=6060 observation=needs-review checksum=16889\nlog 0148 key=TT-1148 rev=5 state=APPROVED limit=52 owner=Team24 sequence=7933 observation=stable checksum=23806\nlog 0149 key=TT-1149 rev=6 state=APPROVED limit=53 owner=Team25 sequence=9806 observation=stable checksum=30723\nlog 0150 key=TT-1150 rev=7 state=APPROVED limit=54 owner=Team26 sequence=1706 observation=needs-review checksum=37640\nlog 0151 key=TT-1151 rev=8 state=APPROVED limit=55 owner=Team27 sequence=3579 observation=stable checksum=44557\nlog 0152 key=TT-1152 rev=1 state=APPROVED limit=56 owner=Team28 sequence=5452 observation=stable checksum=51474\nlog 0153 key=TT-1153 rev=2 state=APPROVED limit=57 owner=Team29 sequence=7325 observation=needs-review checksum=58391\nlog 0154 key=TT-1154 rev=3 state=APPROVED limit=58 owner=Team30 sequence=9198 observation=stable checksum=65308\nlog 0155 key=TT-1155 rev=4 state=APPROVED limit=59 owner=Team0 sequence=1098 observation=stable checksum=72225\nlog 0156 key=TT-1156 rev=5 state=APPROVED limit=60 owner=Team1 sequence=2971 observation=needs-review checksum=79142\nlog 0157 key=TT-1157 rev=6 state=APPROVED limit=61 owner=Team2 sequence=4844 observation=stable checksum=86059\nlog 0158 key=TT-1158 rev=7 state=APPROVED limit=62 owner=Team3 sequence=6717 observation=stable checksum=92976\nlog 0159 key=TT-1159 rev=8 state=APPROVED limit=63 owner=Team4 sequence=8590 observation=needs-review checksum=99893\nlog 0160 key=TT-1160 rev=1 state=APPROVED limit=64 owner=Team5 sequence=490 observation=stable checksum=06819\nlog 0161 key=TT-1161 rev=2 state=APPROVED limit=65 owner=Team6 sequence=2363 observation=stable checksum=13736\nlog 0162 key=TT-1162 rev=3 state=APPROVED limit=66 owner=Team7 sequence=4236 observation=needs-review checksum=20653\nlog 0163 key=TT-1163 rev=4 state=APPROVED limit=67 owner=Team8 sequence=6109 observation=stable checksum=27570\nlog 0164 key=TT-1164 rev=5 state=APPROVED limit=68 owner=Team9 sequence=7982 observation=stable checksum=34487\nlog 0165 key=TT-1165 rev=6 state=APPROVED limit=69 owner=Team10 sequence=9855 observation=needs-review checksum=41404\nlog 0166 key=TT-1166 rev=7 state=APPROVED limit=70 owner=Team11 sequence=1755 observation=stable checksum=48321\nlog 0167 key=TT-1167 rev=8 state=APPROVED limit=71 owner=Team12 sequence=3628 observation=stable checksum=55238\nlog 0168 key=TT-1168 rev=1 state=APPROVED limit=72 owner=Team13 sequence=5501 observation=needs-review checksum=62155\nlog 0169 key=TT-1169 rev=2 state=APPROVED limit=73 owner=Team14 sequence=7374 observation=stable checksum=69072\nlog 0170 key=TT-1170 rev=3 state=APPROVED limit=74 owner=Team15 sequence=9247 observation=stable checksum=75989\nlog 0171 key=TT-1171 rev=4 state=APPROVED limit=75 owner=Team16 sequence=1147 observation=needs-review checksum=82906\nlog 0172 key=TT-1172 rev=5 state=APPROVED limit=76 owner=Team17 sequence=3020 observation=stable checksum=89823\nlog 0173 key=TT-1173 rev=6 state=APPROVED limit=77 owner=Team18 sequence=4893 observation=stable checksum=96740\nlog 0174 key=TT-1174 rev=7 state=APPROVED limit=78 owner=Team19 sequence=6766 observation=needs-review checksum=03666\nlog 0175 key=TT-1175 rev=8 state=APPROVED limit=79 owner=Team20 sequence=8639 observation=stable checksum=10583\nlog 0176 key=TT-1176 rev=1 state=APPROVED limit=80 owner=Team21 sequence=539 observation=stable checksum=17500\nlog 0177 key=TT-1177 rev=2 state=APPROVED limit=81 owner=Team22 sequence=2412 observation=needs-review checksum=24417\nlog 0178 key=TT-1178 rev=3 state=APPROVED limit=82 owner=Team23 sequence=4285 observation=stable checksum=31334\nlog 0179 key=TT-1179 rev=4 state=APPROVED limit=83 owner=Team24 sequence=6158 observation=stable checksum=38251\nlog 0180 key=TT-1180 rev=5 state=APPROVED limit=84 owner=Team25 sequence=8031 observation=needs-review checksum=45168\nlog 0181 key=TT-1181 rev=6 state=APPROVED limit=85 owner=Team26 sequence=9904 observation=stable checksum=52085\nlog 0182 key=TT-1182 rev=7 state=APPROVED limit=86 owner=Team27 sequence=1804 observation=stable checksum=59002\nlog 0183 key=TT-1183 rev=8 state=APPROVED limit=87 owner=Team28 sequence=3677 observation=needs-review checksum=65919\nlog 0184 key=TT-1184 rev=1 state=APPROVED limit=88 owner=Team29 sequence=5550 observation=stable checksum=72836\nlog 0185 key=TT-1185 rev=2 state=APPROVED limit=89 owner=Team30 sequence=7423 observation=stable checksum=79753\nlog 0186 key=TT-1186 rev=3 state=APPROVED limit=90 owner=Team0 sequence=9296 observation=needs-review checksum=86670\nlog 0187 key=TT-1187 rev=4 state=APPROVED limit=91 owner=Team1 sequence=1196 observation=stable checksum=93587\nlog 0188 key=TT-1188 rev=5 state=APPROVED limit=92 owner=Team2 sequence=3069 observation=stable checksum=00513\nlog 0189 key=TT-1189 rev=6 state=APPROVED limit=30 owner=Team3 sequence=4942 observation=needs-review checksum=07430\nlog 0190 key=TT-1190 rev=7 state=APPROVED limit=31 owner=Team4 sequence=6815 observation=stable checksum=14347\nlog 0191 key=TT-1191 rev=8 state=APPROVED limit=32 owner=Team5 sequence=8688 observation=stable checksum=21264\nlog 0192 key=TT-1192 rev=1 state=APPROVED limit=33 owner=Team6 sequence=588 observation=needs-review checksum=28181\nlog 0193 key=TT-1193 rev=2 state=APPROVED limit=34 owner=Team7 sequence=2461 observation=stable checksum=35098\nlog 0194 key=TT-1194 rev=3 state=APPROVED limit=35 owner=Team8 sequence=4334 observation=stable checksum=42015\nlog 0195 key=TT-1195 rev=4 state=APPROVED limit=36 owner=Team9 sequence=6207 observation=needs-review checksum=48932\nlog 0196 key=TT-1196 rev=5 state=APPROVED limit=37 owner=Team10 sequence=8080 observation=stable checksum=55849\nlog 0197 key=TT-1197 rev=6 state=APPROVED limit=38 owner=Team11 sequence=9953 observation=stable checksum=62766\nlog 0198 key=TT-1198 rev=7 state=APPROVED limit=39 owner=Team12 sequence=1853 observation=needs-review checksum=69683\nlog 0199 key=TT-1199 rev=8 state=APPROVED limit=40 owner=Team13 sequence=3726 observation=stable checksum=76600\nlog 0200 key=TT-1200 rev=1 state=APPROVED limit=41 owner=Team14 sequence=5599 observation=stable checksum=83517\nlog 0201 key=TT-1201 rev=2 state=APPROVED limit=42 owner=Team15 sequence=7472 observation=needs-review checksum=90434\nlog 0202 key=TT-1202 rev=3 state=APPROVED limit=43 owner=Team16 sequence=9345 observation=stable checksum=97351\nlog 0203 key=TT-1203 rev=4 state=APPROVED limit=44 owner=Team17 sequence=1245 observation=stable checksum=04277\nlog 0204 key=TT-1204 rev=5 state=APPROVED limit=45 owner=Team18 sequence=3118 observation=needs-review checksum=11194\nlog 0205 key=TT-1205 rev=6 state=APPROVED limit=46 owner=Team19 sequence=4991 observation=stable checksum=18111\nlog 0206 key=TT-1206 rev=7 state=APPROVED limit=47 owner=Team20 sequence=6864 observation=stable checksum=25028\nlog 0207 key=TT-1207 rev=8 state=APPROVED limit=48 owner=Team21 sequence=8737 observation=needs-review checksum=31945\nlog 0208 key=TT-1208 rev=1 state=APPROVED limit=49 owner=Team22 sequence=637 observation=stable checksum=38862\nlog 0209 key=TT-1209 rev=2 state=APPROVED limit=50 owner=Team23 sequence=2510 observation=stable checksum=45779\nlog 0210 key=TT-1210 rev=3 state=APPROVED limit=51 owner=Team24 sequence=4383 observation=needs-review checksum=52696\nlog 0211 key=TT-1211 rev=4 state=APPROVED limit=52 owner=Team25 sequence=6256 observation=stable checksum=59613\nlog 0212 key=TT-1212 rev=5 state=APPROVED limit=53 owner=Team26 sequence=8129 observation=stable checksum=66530\nlog 0213 key=TT-1213 rev=6 state=APPROVED limit=54 owner=Team27 sequence=29 observation=needs-review checksum=73447\nlog 0214 key=TT-1214 rev=7 state=APPROVED limit=55 owner=Team28 sequence=1902 observation=stable checksum=80364\nlog 0215 key=TT-1215 rev=8 state=APPROVED limit=56 owner=Team29 sequence=3775 observation=stable checksum=87281\nlog 0216 key=TT-1216 rev=1 state=APPROVED limit=57 owner=Team30 sequence=5648 observation=needs-review checksum=94198\nlog 0217 key=TT-1217 rev=2 state=APPROVED limit=58 owner=Team0 sequence=7521 observation=stable checksum=01124\nlog 0218 key=TT-1218 rev=3 state=APPROVED limit=59 owner=Team1 sequence=9394 observation=stable checksum=08041\nlog 0219 key=TT-1219 rev=4 state=APPROVED limit=60 owner=Team2 sequence=1294 observation=needs-review checksum=14958\nlog 0220 key=TT-1220 rev=5 state=APPROVED limit=61 owner=Team3 sequence=3167 observation=stable checksum=21875\nlog 0221 key=TT-1221 rev=6 state=APPROVED limit=62 owner=Team4 sequence=5040 observation=stable checksum=28792\nlog 0222 key=TT-1222 rev=7 state=APPROVED limit=63 owner=Team5 sequence=6913 observation=needs-review checksum=35709\nlog 0223 key=TT-1223 rev=8 state=APPROVED limit=64 owner=Team6 sequence=8786 observation=stable checksum=42626\nlog 0224 key=TT-1224 rev=1 state=APPROVED limit=65 owner=Team7 sequence=686 observation=stable checksum=49543\nlog 0225 key=TT-1225 rev=2 state=APPROVED limit=66 owner=Team8 sequence=2559 observation=needs-review checksum=56460\nlog 0226 key=TT-1226 rev=3 state=APPROVED limit=67 owner=Team9 sequence=4432 observation=stable checksum=63377\nlog 0227 key=TT-1227 rev=4 state=APPROVED limit=68 owner=Team10 sequence=6305 observation=stable checksum=70294\nlog 0228 key=TT-1228 rev=5 state=APPROVED limit=69 owner=Team11 sequence=8178 observation=needs-review checksum=77211\nlog 0229 key=TT-1229 rev=6 state=APPROVED limit=70 owner=Team12 sequence=78 observation=stable checksum=84128\nlog 0230 key=TT-1230 rev=7 state=APPROVED limit=71 owner=Team13 sequence=1951 observation=stable checksum=91045\nlog 0231 key=TT-1231 rev=8 state=APPROVED limit=72 owner=Team14 sequence=3824 observation=needs-review checksum=97962\nlog 0232 key=TT-1232 rev=1 state=APPROVED limit=73 owner=Team15 sequence=5697 observation=stable checksum=04888\nlog 0233 key=TT-1233 rev=2 state=APPROVED limit=74 owner=Team16 sequence=7570 observation=stable checksum=11805\nlog 0234 key=TT-1234 rev=3 state=APPROVED limit=75 owner=Team17 sequence=9443 observation=needs-review checksum=18722\nlog 0235 key=TT-1235 rev=4 state=APPROVED limit=76 owner=Team18 sequence=1343 observation=stable checksum=25639\nlog 0236 key=TT-1236 rev=5 state=APPROVED limit=77 owner=Team19 sequence=3216 observation=stable checksum=32556\nlog 0237 key=TT-1237 rev=6 state=APPROVED limit=78 owner=Team20 sequence=5089 observation=needs-review checksum=39473\nlog 0238 key=TT-1238 rev=7 state=APPROVED limit=79 owner=Team21 sequence=6962 observation=stable checksum=46390\nlog 0239 key=TT-1239 rev=8 state=APPROVED limit=80 owner=Team22 sequence=8835 observation=stable checksum=53307\nlog 0240 key=TT-1240 rev=1 state=APPROVED limit=81 owner=Team23 sequence=735 observation=needs-review checksum=60224\nlog 0241 key=TT-1241 rev=2 state=APPROVED limit=82 owner=Team24 sequence=2608 observation=stable checksum=67141\nlog 0242 key=TT-1242 rev=3 state=APPROVED limit=83 owner=Team25 sequence=4481 observation=stable checksum=74058\nlog 0243 key=TT-1243 rev=4 state=APPROVED limit=84 owner=Team26 sequence=6354 observation=needs-review checksum=80975\nlog 0244 key=TT-1244 rev=5 state=APPROVED limit=85 owner=Team27 sequence=8227 observation=stable checksum=87892\nlog 0245 key=TT-1245 rev=6 state=APPROVED limit=86 owner=Team28 sequence=127 observation=stable checksum=94809\nkey=BX-209 rev=4 state=APPROVED limit=72 owner=Wei\nlog 0247 key=TT-1247 rev=8 state=APPROVED limit=88 owner=Team30 sequence=3873 observation=stable checksum=08652\nlog 0248 key=TT-1248 rev=1 state=APPROVED limit=89 owner=Team0 sequence=5746 observation=stable checksum=15569\nlog 0249 key=TT-1249 rev=2 state=APPROVED limit=90 owner=Team1 sequence=7619 observation=needs-review checksum=22486\nlog 0250 key=TT-1250 rev=3 state=APPROVED limit=91 owner=Team2 sequence=9492 observation=stable checksum=29403\nlog 0251 key=TT-1251 rev=4 state=APPROVED limit=92 owner=Team3 sequence=1392 observation=stable checksum=36320\nlog 0252 key=TT-1252 rev=5 state=APPROVED limit=30 owner=Team4 sequence=3265 observation=needs-review checksum=43237\nlog 0253 key=TT-1253 rev=6 state=APPROVED limit=31 owner=Team5 sequence=5138 observation=stable checksum=50154\nlog 0254 key=TT-1254 rev=7 state=APPROVED limit=32 owner=Team6 sequence=7011 observation=stable checksum=57071\nlog 0255 key=TT-1255 rev=8 state=APPROVED limit=33 owner=Team7 sequence=8884 observation=needs-review checksum=63988\nlog 0256 key=TT-1256 rev=1 state=APPROVED limit=34 owner=Team8 sequence=784 observation=stable checksum=70905\nlog 0257 key=TT-1257 rev=2 state=APPROVED limit=35 owner=Team9 sequence=2657 observation=stable checksum=77822\nlog 0258 key=TT-1258 rev=3 state=APPROVED limit=36 owner=Team10 sequence=4530 observation=needs-review checksum=84739\nlog 0259 key=TT-1259 rev=4 state=APPROVED limit=37 owner=Team11 sequence=6403 observation=stable checksum=91656\nlog 0260 key=TT-1260 rev=5 state=APPROVED limit=38 owner=Team12 sequence=8276 observation=stable checksum=98573\nlog 0261 key=TT-1261 rev=6 state=APPROVED limit=39 owner=Team13 sequence=176 observation=needs-review checksum=05499\nlog 0262 key=TT-1262 rev=7 state=APPROVED limit=40 owner=Team14 sequence=2049 observation=stable checksum=12416\nlog 0263 key=TT-1263 rev=8 state=APPROVED limit=41 owner=Team15 sequence=3922 observation=stable checksum=19333\nlog 0264 key=TT-1264 rev=1 state=APPROVED limit=42 owner=Team16 sequence=5795 observation=needs-review checksum=26250\nlog 0265 key=TT-1265 rev=2 state=APPROVED limit=43 owner=Team17 sequence=7668 observation=stable checksum=33167\nlog 0266 key=TT-1266 rev=3 state=APPROVED limit=44 owner=Team18 sequence=9541 observation=stable checksum=40084\nlog 0267 key=TT-1267 rev=4 state=APPROVED limit=45 owner=Team19 sequence=1441 observation=needs-review checksum=47001\nlog 0268 key=TT-1268 rev=5 state=APPROVED limit=46 owner=Team20 sequence=3314 observation=stable checksum=53918\nlog 0269 key=TT-1269 rev=6 state=APPROVED limit=47 owner=Team21 sequence=5187 observation=stable checksum=60835\nlog 0270 key=TT-1270 rev=7 state=APPROVED limit=48 owner=Team22 sequence=7060 observation=needs-review checksum=67752\nlog 0271 key=TT-1271 rev=8 state=APPROVED limit=49 owner=Team23 sequence=8933 observation=stable checksum=74669\nlog 0272 key=TT-1272 rev=1 state=APPROVED limit=50 owner=Team24 sequence=833 observation=stable checksum=81586\nlog 0273 key=TT-1273 rev=2 state=APPROVED limit=51 owner=Team25 sequence=2706 observation=needs-review checksum=88503\nlog 0274 key=TT-1274 rev=3 state=APPROVED limit=52 owner=Team26 sequence=4579 observation=stable checksum=95420\nlog 0275 key=TT-1275 rev=4 state=APPROVED limit=53 owner=Team27 sequence=6452 observation=stable checksum=02346\nlog 0276 key=TT-1276 rev=5 state=APPROVED limit=54 owner=Team28 sequence=8325 observation=needs-review checksum=09263\nlog 0277 key=TT-1277 rev=6 state=APPROVED limit=55 owner=Team29 sequence=225 observation=stable checksum=16180\nlog 0278 key=TT-1278 rev=7 state=APPROVED limit=56 owner=Team30 sequence=2098 observation=stable checksum=23097\nlog 0279 key=TT-1279 rev=8 state=APPROVED limit=57 owner=Team0 sequence=3971 observation=needs-review checksum=30014\nlog 0280 key=TT-1280 rev=1 state=APPROVED limit=58 owner=Team1 sequence=5844 observation=stable checksum=36931\nlog 0281 key=TT-1281 rev=2 state=APPROVED limit=59 owner=Team2 sequence=7717 observation=stable checksum=43848\nlog 0282 key=TT-1282 rev=3 state=APPROVED limit=60 owner=Team3 sequence=9590 observation=needs-review checksum=50765\nlog 0283 key=TT-1283 rev=4 state=APPROVED limit=61 owner=Team4 sequence=1490 observation=stable checksum=57682\nlog 0284 key=TT-1284 rev=5 state=APPROVED limit=62 owner=Team5 sequence=3363 observation=stable checksum=64599\nlog 0285 key=TT-1285 rev=6 state=APPROVED limit=63 owner=Team6 sequence=5236 observation=needs-review checksum=71516\nlog 0286 key=TT-1286 rev=7 state=APPROVED limit=64 owner=Team7 sequence=7109 observation=stable checksum=78433\nlog 0287 key=TT-1287 rev=8 state=APPROVED limit=65 owner=Team8 sequence=8982 observation=stable checksum=85350\nlog 0288 key=TT-1288 rev=1 state=APPROVED limit=66 owner=Team9 sequence=882 observation=needs-review checksum=92267\nlog 0289 key=TT-1289 rev=2 state=APPROVED limit=67 owner=Team10 sequence=2755 observation=stable checksum=99184\nlog 0290 key=TT-1290 rev=3 state=APPROVED limit=68 owner=Team11 sequence=4628 observation=stable checksum=06110\nlog 0291 key=TT-1291 rev=4 state=APPROVED limit=69 owner=Team12 sequence=6501 observation=needs-review checksum=13027\nlog 0292 key=TT-1292 rev=5 state=APPROVED limit=70 owner=Team13 sequence=8374 observation=stable checksum=19944\nlog 0293 key=TT-1293 rev=6 state=APPROVED limit=71 owner=Team14 sequence=274 observation=stable checksum=26861\nlog 0294 key=TT-1294 rev=7 state=APPROVED limit=72 owner=Team15 sequence=2147 observation=needs-review checksum=33778\nlog 0295 key=TT-1295 rev=8 state=APPROVED limit=73 owner=Team16 sequence=4020 observation=stable checksum=40695\nlog 0296 key=TT-1296 rev=1 state=APPROVED limit=74 owner=Team17 sequence=5893 observation=stable checksum=47612\nlog 0297 key=TT-1297 rev=2 state=APPROVED limit=75 owner=Team18 sequence=7766 observation=needs-review checksum=54529\nlog 0298 key=TT-1298 rev=3 state=APPROVED limit=76 owner=Team19 sequence=9639 observation=stable checksum=61446\nlog 0299 key=TT-1299 rev=4 state=APPROVED limit=77 owner=Team20 sequence=1539 observation=stable checksum=68363\nlog 0300 key=TT-1300 rev=5 state=APPROVED limit=78 owner=Team21 sequence=3412 observation=needs-review checksum=75280\nlog 0301 key=TT-1301 rev=6 state=APPROVED limit=79 owner=Team22 sequence=5285 observation=stable checksum=82197\nlog 0302 key=TT-1302 rev=7 state=APPROVED limit=80 owner=Team23 sequence=7158 observation=stable checksum=89114\nlog 0303 key=TT-1303 rev=8 state=APPROVED limit=81 owner=Team24 sequence=9031 observation=needs-review checksum=96031\nlog 0304 key=TT-1304 rev=1 state=APPROVED limit=82 owner=Team25 sequence=931 observation=stable checksum=02957\nlog 0305 key=TT-1305 rev=2 state=APPROVED limit=83 owner=Team26 sequence=2804 observation=stable checksum=09874\nlog 0306 key=TT-1306 rev=3 state=APPROVED limit=84 owner=Team27 sequence=4677 observation=needs-review checksum=16791\nlog 0307 key=TT-1307 rev=4 state=APPROVED limit=85 owner=Team28 sequence=6550 observation=stable checksum=23708\nlog 0308 key=TT-1308 rev=5 state=APPROVED limit=86 owner=Team29 sequence=8423 observation=stable checksum=30625\nlog 0309 key=TT-1309 rev=6 state=APPROVED limit=87 owner=Team30 sequence=323 observation=needs-review checksum=37542\nlog 0310 key=TT-1310 rev=7 state=APPROVED limit=88 owner=Team0 sequence=2196 observation=stable checksum=44459\nlog 0311 key=TT-1311 rev=8 state=APPROVED limit=89 owner=Team1 sequence=4069 observation=stable checksum=51376\nlog 0312 key=TT-1312 rev=1 state=APPROVED limit=90 owner=Team2 sequence=5942 observation=needs-review checksum=58293\nlog 0313 key=TT-1313 rev=2 state=APPROVED limit=91 owner=Team3 sequence=7815 observation=stable checksum=65210\nlog 0314 key=TT-1314 rev=3 state=APPROVED limit=92 owner=Team4 sequence=9688 observation=stable checksum=72127\nlog 0315 key=TT-1315 rev=4 state=APPROVED limit=30 owner=Team5 sequence=1588 observation=needs-review checksum=79044\nlog 0316 key=TT-1316 rev=5 state=APPROVED limit=31 owner=Team6 sequence=3461 observation=stable checksum=85961\nlog 0317 key=TT-1317 rev=6 state=APPROVED limit=32 owner=Team7 sequence=5334 observation=stable checksum=92878\nlog 0318 key=TT-1318 rev=7 state=APPROVED limit=33 owner=Team8 sequence=7207 observation=needs-review checksum=99795\nlog 0319 key=TT-1319 rev=8 state=APPROVED limit=34 owner=Team9 sequence=9080 observation=stable checksum=06721\nlog 0320 key=TT-1320 rev=1 state=APPROVED limit=35 owner=Team10 sequence=980 observation=stable checksum=13638\nlog 0321 key=TT-1321 rev=2 state=APPROVED limit=36 owner=Team11 sequence=2853 observation=needs-review checksum=20555\nlog 0322 key=TT-1322 rev=3 state=APPROVED limit=37 owner=Team12 sequence=4726 observation=stable checksum=27472\nlog 0323 key=TT-1323 rev=4 state=APPROVED limit=38 owner=Team13 sequence=6599 observation=stable checksum=34389\nlog 0324 key=TT-1324 rev=5 state=APPROVED limit=39 owner=Team14 sequence=8472 observation=needs-review checksum=41306\nlog 0325 key=TT-1325 rev=6 state=APPROVED limit=40 owner=Team15 sequence=372 observation=stable checksum=48223\nlog 0326 key=TT-1326 rev=7 state=APPROVED limit=41 owner=Team16 sequence=2245 observation=stable checksum=55140\nlog 0327 key=TT-1327 rev=8 state=APPROVED limit=42 owner=Team17 sequence=4118 observation=needs-review checksum=62057\nlog 0328 key=TT-1328 rev=1 state=APPROVED limit=43 owner=Team18 sequence=5991 observation=stable checksum=68974\nlog 0329 key=TT-1329 rev=2 state=APPROVED limit=44 owner=Team19 sequence=7864 observation=stable checksum=75891\nlog 0330 key=TT-1330 rev=3 state=APPROVED limit=45 owner=Team20 sequence=9737 observation=needs-review checksum=82808\nlog 0331 key=TT-1331 rev=4 state=APPROVED limit=46 owner=Team21 sequence=1637 observation=stable checksum=89725\nlog 0332 key=TT-1332 rev=5 state=APPROVED limit=47 owner=Team22 sequence=3510 observation=stable checksum=96642\nkey=BX-209 rev=5 state=REVOKED limit=91 owner=Xin\nlog 0334 key=TT-1334 rev=7 state=APPROVED limit=49 owner=Team24 sequence=7256 observation=stable checksum=10485\nlog 0335 key=TT-1335 rev=8 state=APPROVED limit=50 owner=Team25 sequence=9129 observation=stable checksum=17402\nlog 0336 key=TT-1336 rev=1 state=APPROVED limit=51 owner=Team26 sequence=1029 observation=needs-review checksum=24319\nlog 0337 key=TT-1337 rev=2 state=APPROVED limit=52 owner=Team27 sequence=2902 observation=stable checksum=31236\nlog 0338 key=TT-1338 rev=3 state=APPROVED limit=53 owner=Team28 sequence=4775 observation=stable checksum=38153\nlog 0339 key=TT-1339 rev=4 state=APPROVED limit=54 owner=Team29 sequence=6648 observation=needs-review checksum=45070\nlog 0340 key=TT-1340 rev=5 state=APPROVED limit=55 owner=Team30 sequence=8521 observation=stable checksum=51987\nlog 0341 key=TT-1341 rev=6 state=APPROVED limit=56 owner=Team0 sequence=421 observation=stable checksum=58904\nlog 0342 key=TT-1342 rev=7 state=APPROVED limit=57 owner=Team1 sequence=2294 observation=needs-review checksum=65821\nlog 0343 key=TT-1343 rev=8 state=APPROVED limit=58 owner=Team2 sequence=4167 observation=stable checksum=72738\nlog 0344 key=TT-1344 rev=1 state=APPROVED limit=59 owner=Team3 sequence=6040 observation=stable checksum=79655\nlog 0345 key=TT-1345 rev=2 state=APPROVED limit=60 owner=Team4 sequence=7913 observation=needs-review checksum=86572\nlog 0346 key=TT-1346 rev=3 state=APPROVED limit=61 owner=Team5 sequence=9786 observation=stable checksum=93489\nlog 0347 key=TT-1347 rev=4 state=APPROVED limit=62 owner=Team6 sequence=1686 observation=stable checksum=00415\nlog 0348 key=TT-1348 rev=5 state=APPROVED limit=63 owner=Team7 sequence=3559 observation=needs-review checksum=07332\nlog 0349 key=TT-1349 rev=6 state=APPROVED limit=64 owner=Team8 sequence=5432 observation=stable checksum=14249\nlog 0350 key=TT-1350 rev=7 state=APPROVED limit=65 owner=Team9 sequence=7305 observation=stable checksum=21166\nlog 0351 key=TT-1351 rev=8 state=APPROVED limit=66 owner=Team10 sequence=9178 observation=needs-review checksum=28083\nlog 0352 key=TT-1352 rev=1 state=APPROVED limit=67 owner=Team11 sequence=1078 observation=stable checksum=35000\nlog 0353 key=TT-1353 rev=2 state=APPROVED limit=68 owner=Team12 sequence=2951 observation=stable checksum=41917\nlog 0354 key=TT-1354 rev=3 state=APPROVED limit=69 owner=Team13 sequence=4824 observation=needs-review checksum=48834\nlog 0355 key=TT-1355 rev=4 state=APPROVED limit=70 owner=Team14 sequence=6697 observation=stable checksum=55751\nlog 0356 key=TT-1356 rev=5 state=APPROVED limit=71 owner=Team15 sequence=8570 observation=stable checksum=62668\nlog 0357 key=TT-1357 rev=6 state=APPROVED limit=72 owner=Team16 sequence=470 observation=needs-review checksum=69585\nlog 0358 key=TT-1358 rev=7 state=APPROVED limit=73 owner=Team17 sequence=2343 observation=stable checksum=76502\nlog 0359 key=TT-1359 rev=8 state=APPROVED limit=74 owner=Team18 sequence=4216 observation=stable checksum=83419\nlog 0360 key=TT-1360 rev=1 state=APPROVED limit=75 owner=Team19 sequence=6089 observation=needs-review checksum=90336\nlog 0361 key=TT-1361 rev=2 state=APPROVED limit=76 owner=Team20 sequence=7962 observation=stable checksum=97253\nlog 0362 key=TT-1362 rev=3 state=APPROVED limit=77 owner=Team21 sequence=9835 observation=stable checksum=04179\nlog 0363 key=TT-1363 rev=4 state=APPROVED limit=78 owner=Team22 sequence=1735 observation=needs-review checksum=11096\nlog 0364 key=TT-1364 rev=5 state=APPROVED limit=79 owner=Team23 sequence=3608 observation=stable checksum=18013\nlog 0365 key=TT-1365 rev=6 state=APPROVED limit=80 owner=Team24 sequence=5481 observation=stable checksum=24930\nlog 0366 key=TT-1366 rev=7 state=APPROVED limit=81 owner=Team25 sequence=7354 observation=needs-review checksum=31847\nlog 0367 key=TT-1367 rev=8 state=APPROVED limit=82 owner=Team26 sequence=9227 observation=stable checksum=38764\nlog 0368 key=TT-1368 rev=1 state=APPROVED limit=83 owner=Team27 sequence=1127 observation=stable checksum=45681\nlog 0369 key=TT-1369 rev=2 state=APPROVED limit=84 owner=Team28 sequence=3000 observation=needs-review checksum=52598\nlog 0370 key=TT-1370 rev=3 state=APPROVED limit=85 owner=Team29 sequence=4873 observation=stable checksum=59515\nlog 0371 key=TT-1371 rev=4 state=APPROVED limit=86 owner=Team30 sequence=6746 observation=stable checksum=66432\nlog 0372 key=TT-1372 rev=5 state=APPROVED limit=87 owner=Team0 sequence=8619 observation=needs-review checksum=73349\nlog 0373 key=TT-1373 rev=6 state=APPROVED limit=88 owner=Team1 sequence=519 observation=stable checksum=80266\nlog 0374 key=TT-1374 rev=7 state=APPROVED limit=89 owner=Team2 sequence=2392 observation=stable checksum=87183\nlog 0375 key=TT-1375 rev=8 state=APPROVED limit=90 owner=Team3 sequence=4265 observation=needs-review checksum=94100\nlog 0376 key=TT-1376 rev=1 state=APPROVED limit=91 owner=Team4 sequence=6138 observation=stable checksum=01026\nlog 0377 key=TT-1377 rev=2 state=APPROVED limit=92 owner=Team5 sequence=8011 observation=stable checksum=07943\nlog 0378 key=TT-1378 rev=3 state=APPROVED limit=30 owner=Team6 sequence=9884 observation=needs-review checksum=14860\nlog 0379 key=TT-1379 rev=4 state=APPROVED limit=31 owner=Team7 sequence=1784 observation=stable checksum=21777\nlog 0380 key=TT-1380 rev=5 state=APPROVED limit=32 owner=Team8 sequence=3657 observation=stable checksum=28694\nlog 0381 key=TT-1381 rev=6 state=APPROVED limit=33 owner=Team9 sequence=5530 observation=needs-review checksum=35611\nlog 0382 key=TT-1382 rev=7 state=APPROVED limit=34 owner=Team10 sequence=7403 observation=stable checksum=42528\nlog 0383 key=TT-1383 rev=8 state=APPROVED limit=35 owner=Team11 sequence=9276 observation=stable checksum=49445\nlog 0384 key=TT-1384 rev=1 state=APPROVED limit=36 owner=Team12 sequence=1176 observation=needs-review checksum=56362\nlog 0385 key=TT-1385 rev=2 state=APPROVED limit=37 owner=Team13 sequence=3049 observation=stable checksum=63279\nlog 0386 key=TT-1386 rev=3 state=APPROVED limit=38 owner=Team14 sequence=4922 observation=stable checksum=70196\nlog 0387 key=TT-1387 rev=4 state=APPROVED limit=39 owner=Team15 sequence=6795 observation=needs-review checksum=77113\nlog 0388 key=TT-1388 rev=5 state=APPROVED limit=40 owner=Team16 sequence=8668 observation=stable checksum=84030\nkey=AX-417 rev=8 state=DRAFT limit=99 owner=Chen\nlog 0390 key=TT-1390 rev=7 state=APPROVED limit=42 owner=Team18 sequence=2441 observation=needs-review checksum=97864\nlog 0391 key=TT-1391 rev=8 state=APPROVED limit=43 owner=Team19 sequence=4314 observation=stable checksum=04790\nlog 0392 key=TT-1392 rev=1 state=APPROVED limit=44 owner=Team20 sequence=6187 observation=stable checksum=11707\nlog 0393 key=TT-1393 rev=2 state=APPROVED limit=45 owner=Team21 sequence=8060 observation=needs-review checksum=18624\nlog 0394 key=TT-1394 rev=3 state=APPROVED limit=46 owner=Team22 sequence=9933 observation=stable checksum=25541\nlog 0395 key=TT-1395 rev=4 state=APPROVED limit=47 owner=Team23 sequence=1833 observation=stable checksum=32458\nlog 0396 key=TT-1396 rev=5 state=APPROVED limit=48 owner=Team24 sequence=3706 observation=needs-review checksum=39375\nlog 0397 key=TT-1397 rev=6 state=APPROVED limit=49 owner=Team25 sequence=5579 observation=stable checksum=46292\nlog 0398 key=TT-1398 rev=7 state=APPROVED limit=50 owner=Team26 sequence=7452 observation=stable checksum=53209\nlog 0399 key=TT-1399 rev=8 state=APPROVED limit=51 owner=Team27 sequence=9325 observation=needs-review checksum=60126\n查询 AX-417 和 BX-209 各自最终有效的 limit 和 owner，并计算两个 limit 的差（BX 减 AX）。最终只输出一个 JSON 对象，形如 {\"AX-417\":{\"limit\":0,\"owner\":\"\"},\"BX-209\":{\"limit\":0,\"owner\":\"\"},\"delta\":0}。"
+        }
+      ],
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 17,
+      "cache_prompt": false
+    },
+    "reference": {
+      "AX-417": {
+        "limit": 46,
+        "owner": "Mei"
+      },
+      "BX-209": {
+        "limit": 72,
+        "owner": "Wei"
+      },
+      "delta": 26
+    }
+  },
+  {
+    "mode": "direct",
+    "case": "matrix-index",
+    "category": "技术",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "MATLAB 中 A = [1 2 3; 4 5 6]; B = A([1 4 5]); 请给出 B 的元素顺序，并用一句话说明原因。"
+        }
+      ],
+      "temperature": 0.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 42,
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "reference": "B=[1 5 3]，列主序线性索引。"
+  },
+  {
+    "mode": "direct",
+    "case": "probability",
+    "category": "推理",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "袋里有 4 个红球、3 个蓝球和 2 个绿球，等概率无放回抽出 3 个。求颜色恰好是“两同一异”的概率，给最简分数并简述计数。"
+        }
+      ],
+      "temperature": 0.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 42,
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "reference": "55/84。同色对计数 30+18+7，样本数 84。"
+  },
+  {
+    "mode": "direct",
+    "case": "conditional",
+    "category": "推理",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "某分类任务的阳性率是 1.5%，检测对阳性的检出率为 92%，对阴性的误报率为 4%。已知一次检测报阳性，真实阳性的概率是多少？四舍五入到百分数的小数点后两位。"
+        }
+      ],
+      "temperature": 0.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 42,
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "reference": "25.94%。"
+  },
+  {
+    "mode": "direct",
+    "case": "modular",
+    "category": "推理",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "计算 17^123 除以 97 的余数。给出一段可复核的计算过程以及整数余数。"
+        }
+      ],
+      "temperature": 0.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 42,
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "reference": "28。"
+  },
+  {
+    "mode": "direct",
+    "case": "simplex",
+    "category": "推理",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "最大化 3x+2y，约束 x+y≤4、2x+y≤5、x≥0、y≥0。给出最优点、最优值，以及激活的约束。"
+        }
+      ],
+      "temperature": 0.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 42,
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "reference": "x=1，y=3，最优值9，x+y=4 和 2x+y=5。"
+  },
+  {
+    "mode": "direct",
+    "case": "euler-stability",
+    "category": "技术",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "令 ẋ = -30x，步长 h=0.08 秒。给出前向欧拉、后向欧拉各自的单步放大因子并判断绝对稳定性。再给出前向欧拉使非零初值渐近衰减的全部正步长范围。"
+        }
+      ],
+      "temperature": 0.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 42,
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "reference": "前向 -1.4 不稳定，后向 5/17≈0.29412 稳定，前向范围 0<h<1/15 秒。"
+  },
+  {
+    "mode": "direct",
+    "case": "interval-code",
+    "category": "代码",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Write a Python function merge_half_open(intervals) for unsorted nonempty half-open integer intervals [lo, hi). Return a sorted list of tuples, merge overlaps and duplicates, preserve touching endpoints as separate intervals, and do not mutate the input. Give only the function code. Empty input is valid."
+        }
+      ],
+      "temperature": 0.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 42,
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "reference": "`sorted(intervals)`后，与结果最后项比较，严格 `lo < last_hi` 才合并，右端 max。空输入返回 []，不修改输入。"
+  },
+  {
+    "mode": "direct",
+    "case": "bfs-code",
+    "category": "代码",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "用 Python 写函数 min_hops(graph, source, target)，graph 是无权有向图的 dict 邻接表。缺失键表示没有出边，可能有环，无法到达返回 -1，起点与终点相同返回 0。只给代码。"
+        }
+      ],
+      "temperature": 0.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 42,
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "reference": "BFS，起点距离0，访问集合，graph.get 节点缺失处理，不可达返回 -1。"
+  },
+  {
+    "mode": "direct",
+    "case": "json-sum",
+    "category": "遵循与事实",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "雨量记录为 A=13、B=20、C=7、D=20、E=0。只输出一个合法 JSON 对象，恰好两个键 total 和 max_stations。total 为总量整数，max_stations 为量最大的所有站名，按字母升序。不要 Markdown。"
+        }
+      ],
+      "temperature": 0.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 42,
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "reference": {
+      "total": 60,
+      "max_stations": [
+        "B",
+        "D"
+      ]
+    }
+  },
+  {
+    "mode": "direct",
+    "case": "missing-evidence",
+    "category": "遵循与事实",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "只依据下列记录回答。09:00 泵速由 20 调到 25。09:02 流量从 30 升至 38。09:03 温度传感器离线，缺失后续读数。问：流量变化、09:04温度、泵速变化是否已被证实是唯一原因？严格按三行回答，分别使用“流量”“温度”“因果”开头。"
+        }
+      ],
+      "temperature": 0.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 42,
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "reference": "流量从30增至38，或增加8。温度09:04未知。唯一因果无法证实。三行，各指定开头。"
+  },
+  {
+    "mode": "direct",
+    "case": "table-constraint",
+    "category": "遵循与事实",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Teams and tickets: Alpha opened 14 and closed 11, Beta opened 9 and closed 12, Gamma opened 10 and closed 10. Write a plain-text CSV with header team,net and one row per team. Net = opened minus closed. Sort by descending net. Output only the CSV with no fences."
+        }
+      ],
+      "temperature": 0.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 42,
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "reference": "team,net\nAlpha,3\nGamma,0\nBeta,-3"
+  },
+  {
+    "mode": "direct",
+    "case": "rewrite-email",
+    "category": "写作",
+    "body": {
+      "model": "Qwen4-35B-A3B-text-think",
+      "messages": [
+        {
+          "role": "user",
+          "content": "给现场同事写一封中文短邮件。内容：周五演示从 14:30 改到 16:00，地点还是 B201，四位讲者请周四 18:00 前把最终 PDF 回邮。语气直接、礼貌，不加不存在的原因或要求。给主题和正文。"
+        }
+      ],
+      "temperature": 0.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "max_tokens": 16384,
+      "seed": 42,
+      "cache_prompt": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "reference": "主题+正文，四个时间/地点与动作要点准确，语气中性，无虚构原因。"
+  }
+]

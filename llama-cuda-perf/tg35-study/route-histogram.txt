@@ -1,0 +1,8 @@
+tg-route-copy: 7640 decode layers, CPU experts histogram {0: 73, 1: 338, 2: 826, 3: 1416, 4: 1732, 5: 1641, 6: 1106, 7: 467, 8: 41}
+  No CPU and no upload: 54 CPU with no upload: 4071
+tg-route-original: 7640 decode layers, CPU experts histogram {0: 262, 1: 777, 2: 1238, 3: 1314, 4: 1321, 5: 1173, 6: 927, 7: 560, 8: 68}
+  No CPU and no upload: 209 CPU with no upload: 4277
+tg-route-sampling: 7640 decode layers, CPU experts histogram {0: 183, 1: 675, 2: 1063, 3: 1341, 4: 1360, 5: 1311, 6: 1009, 7: 622, 8: 76}
+  No CPU and no upload: 153 CPU with no upload: 4174
+tg35-k-scales-long: 7640 decode layers, CPU experts histogram {0: 21, 1: 184, 2: 619, 3: 1172, 4: 1694, 5: 1857, 6: 1337, 7: 675, 8: 81}
+  No CPU and no upload: 14 CPU with no upload: 3797

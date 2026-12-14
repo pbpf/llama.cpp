@@ -1,0 +1,12 @@
+twin-C1 2026-12-14T08:17:20+08:00
+twin-C1 ready in 4.6s, GPU 5759 MiB
+twin-C1 copy #1: pp440 81.66 t/s, tg192 34.09 t/s, 11.01s, draft 91/100, GPU 5895 MiB
+twin-C1 original #1: pp69 66.59 t/s, tg192 33.03 t/s, 6.84s, draft 74/117, GPU 5895 MiB
+twin-C1 sampling #1: pp69 41.33 t/s, tg192 28.15 t/s, 8.47s, draft 76/115, GPU 5923 MiB
+twin-C1 long16384 #1: pp16384 71.34 t/s, tg192 30.67 t/s, 235.92s, draft 83/107, GPU 5923 MiB
+twin-A1 2026-12-14T08:21:49+08:00
+twin-A1 ready in 4.6s, GPU 5759 MiB
+twin-A1 copy #1: pp440 80.35 t/s, tg192 34.48 t/s, 11.03s, draft 92/98, GPU 5895 MiB
+twin-A1 original #1: pp69 64.52 t/s, tg192 31.08 t/s, 7.24s, draft 73/117, GPU 5895 MiB
+twin-A1 sampling #1: pp69 58.65 t/s, tg192 26.05 t/s, 8.53s, draft 76/114, GPU 5925 MiB
+twin-A1 long16384 #1: pp16384 71.92 t/s, tg192 30.06 t/s, 234.18s, draft 80/111, GPU 5925 MiB

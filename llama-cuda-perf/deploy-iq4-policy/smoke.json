@@ -1,0 +1,23 @@
+{
+  "mode": "preset",
+  "case": "json-sum",
+  "category": "遵循与事实",
+  "body": {
+    "model": "Qwen4-35B-A3B-text-think",
+    "messages": [
+      {
+        "role": "user",
+        "content": "雨量记录为 A=13、B=20、C=7、D=20、E=0。只输出一个合法 JSON 对象，恰好两个键 total 和 max_stations。total 为总量整数，max_stations 为量最大的所有站名，按字母升序。不要 Markdown。"
+      }
+    ],
+    "seed": 17,
+    "cache_prompt": false
+  },
+  "reference": {
+    "total": 60,
+    "max_stations": [
+      "B",
+      "D"
+    ]
+  }
+}

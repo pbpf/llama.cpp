@@ -1,0 +1,9 @@
+copy A1/A2 outputs match: True B output matches both: False
+  prompt_per_second: control 199.96, packed 197.90 (-1.03%)
+  predicted_per_second: control 29.53, packed 28.81 (-2.44%)
+original A1/A2 outputs match: True B output matches both: False
+  prompt_per_second: control 57.30, packed 62.12 (+8.40%)
+  predicted_per_second: control 30.05, packed 29.11 (-3.11%)
+sampling A1/A2 outputs match: True B output matches both: False
+  prompt_per_second: control 61.37, packed 59.23 (-3.48%)
+  predicted_per_second: control 31.53, packed 31.02 (-1.61%)

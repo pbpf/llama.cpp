@@ -1,0 +1,2 @@
+Release and backup entrypoints verified. Shard 2 metadata unchanged.
+Offline restore test passed for entrypoints, preset and adaptive override. Modified preset protected.

@@ -1,0 +1,7 @@
+[1/6] Building CXX object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/amx/mmq.cpp.o
+[2/6] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/arch/x86/quants.c.o
+[3/6] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/ggml-cpu.c.o
+[4/6] Building C object ggml/src/CMakeFiles/ggml-cpu.dir/ggml-cpu/quants.c.o
+[5/6] Linking CXX shared library bin/libggml-cpu.so.1.2.0
+[6/6] Creating library symlink bin/libggml-cpu.so.1 bin/libggml-cpu.so
+0000000000114450 T ggml_vec_dot_q5_K_q8_K_512_pair

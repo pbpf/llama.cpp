@@ -1,0 +1,7 @@
+pools=64 picks=64 block=4 top_k=1 outputs=exact graph_us=112.56
+pools=127 picks=127 block=4 top_k=1 outputs=exact graph_us=92.95
+pools=1024 picks=113 block=4 top_k=0 outputs=exact graph_us=84.81
+pools=1024 picks=129 block=4 top_k=0 outputs=exact graph_us=90.89
+pools=4096 picks=257 block=4 top_k=0 outputs=exact graph_us=111.47
+pools=4160 picks=512 block=4 top_k=0 outputs=exact graph_us=163.32
+pools=4160 picks=512 block=4 top_k=1 outputs=exact graph_us=289.82

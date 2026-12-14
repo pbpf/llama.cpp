@@ -1,0 +1,20 @@
+tg-sched-screen-A1 ready in 3.0s, GPU 5743 MiB
+tg-sched-screen-A1 copy #1: pp440 194.55 t/s, tg192 29.20 t/s, 8.82s, draft 0/0, GPU 5849 MiB
+tg-sched-screen-A1 original #1: pp69 49.51 t/s, tg192 30.91 t/s, 7.59s, draft 0/0, GPU 5871 MiB
+tg-sched-screen-A1 sampling #1: pp69 63.05 t/s, tg192 32.25 t/s, 7.04s, draft 0/0, GPU 5871 MiB
+tg-sched-screen-stage ready in 2.6s, GPU 5743 MiB
+tg-sched-screen-stage copy #1: pp440 204.68 t/s, tg192 28.20 t/s, 8.94s, draft 0/0, GPU 5849 MiB
+tg-sched-screen-stage original #1: pp69 58.96 t/s, tg192 30.24 t/s, 7.50s, draft 0/0, GPU 5871 MiB
+tg-sched-screen-stage sampling #1: pp69 60.71 t/s, tg192 30.36 t/s, 7.45s, draft 0/0, GPU 5871 MiB
+tg-sched-screen-ordered ready in 2.7s, GPU 5743 MiB
+tg-sched-screen-ordered copy #1: pp440 198.57 t/s, tg192 29.18 t/s, 8.78s, draft 0/0, GPU 5849 MiB
+tg-sched-screen-ordered original #1: pp69 55.87 t/s, tg192 29.52 t/s, 7.72s, draft 0/0, GPU 5871 MiB
+tg-sched-screen-ordered sampling #1: pp69 52.92 t/s, tg192 31.43 t/s, 7.40s, draft 0/0, GPU 5871 MiB
+tg-sched-screen-both ready in 2.6s, GPU 5743 MiB
+tg-sched-screen-both copy #1: pp440 198.83 t/s, tg192 29.26 t/s, 8.76s, draft 0/0, GPU 5849 MiB
+tg-sched-screen-both original #1: pp69 59.70 t/s, tg192 28.81 t/s, 7.80s, draft 0/0, GPU 5871 MiB
+tg-sched-screen-both sampling #1: pp69 60.22 t/s, tg192 31.29 t/s, 7.27s, draft 0/0, GPU 5871 MiB
+tg-sched-screen-A2 ready in 2.7s, GPU 5743 MiB
+tg-sched-screen-A2 copy #1: pp440 199.01 t/s, tg192 29.01 t/s, 8.81s, draft 0/0, GPU 5849 MiB
+tg-sched-screen-A2 original #1: pp69 59.38 t/s, tg192 28.72 t/s, 7.83s, draft 0/0, GPU 5871 MiB
+tg-sched-screen-A2 sampling #1: pp69 58.77 t/s, tg192 30.20 t/s, 7.52s, draft 0/0, GPU 5871 MiB

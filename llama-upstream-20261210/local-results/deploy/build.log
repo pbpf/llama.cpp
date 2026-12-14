@@ -1,0 +1,15 @@
+[1/10] Provisioning UI assets
+-- UI: downloading from latest: https://huggingface.co/buckets/ggml-org/llama-ui/resolve/latest/dist.tar.gz
+-- UI: archive verified and extracted
+-- UI: HF download succeeded, stamp updated (ggml-org/llama-ui|latest, resolved: latest)
+-- UI: gzip compression applied (/home/benchmark/Download/llama-upstream-20261210/build-sm75/ui/apps/chat/ui-gzip/_gzip)
+-- UI: embedded 302 assets
+[2/10] Building CXX object app/CMakeFiles/llama-app.dir/__/license.cpp.o
+[3/10] Building CXX object ui/apps/chat/CMakeFiles/llama-ui.dir/ui.cpp.o
+[4/10] Linking CXX static library ui/apps/chat/libllama-ui.a
+[5/10] Building CXX object tools/server/CMakeFiles/llama-server-impl.dir/server-http.cpp.o
+[6/10] Linking CXX shared library bin/libllama-server-impl.so
+[7/10] Linking CXX shared library bin/libllama-cli-impl.so
+[8/10] Linking CXX executable bin/llama-server
+[9/10] Linking CXX executable bin/llama
+[10/10] Linking CXX executable bin/llama-cli

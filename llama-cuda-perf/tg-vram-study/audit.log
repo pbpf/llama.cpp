@@ -1,0 +1,24 @@
+SHA256 bin/llama-server 7b05459503ca06a47636de1c6fc9eaf4c3a085bd9ff4a10cb92bc9a8288d832b
+SHA256 lib/libggml-base.so 374ea7069485e2e4117cd2ed4406afffb53238cc25bc48403544ca88d5ac98e4
+SHA256 lib/libllama.so 1f574f1e93aad9f0382dfde1c3545e73372f92c92016c17bf77b90a927600a9b
+SHA256 lib/libggml-cuda.so d1b36f34e8ecf55b46f44487a7db7ebc15da02252700896837926fd8c535abd4
+SHA256 lib/libggml-cpu.so 6e42e17d15e912c36fe49fe60256bcc3aa3a8f722afcc9c4a551f4c0091e6de6
+PASS nar1 tg-vram-narrow new 260.87 30.291 118 4
+PASS nar2 tg-vram-narrow new 256.066 29.82 118 4
+PASS nar3 tg-vram-narrow new 254.783 30.318 118 4
+PASS narold1 tg-vram-narrow old 258.321 28.475 118 4
+PASS pinold1 tg-vram-stream old 266.92 27.855 86 4
+PASS pinnew1 tg-vram-stream new 264.694 28.588 86 4
+PASS stream1 tg-vram-stream new 267.064 30.561 86 4
+PASS stream2 tg-vram-stream new 264.209 30.109 86 4
+PASS stream3 tg-vram-stream new 267.425 28.608 86 4
+PASS streamold1 tg-vram-stream old 266.117 27.437 86 4
+PASS streamold2 tg-vram-stream old 264.826 25.72 86 4
+PASS streamold3 tg-vram-stream old 266.686 30.188 86 4
+PASS spin30k-new1 tg-vram-stream new 264.886 29.299 86 4
+PASS spin6k-new1 tg-vram-stream new 264.381 28.793 86 4
+PASS poll1-new1 tg-vram-stream new 264.528 29.621 86 4
+PASS poll1-new2 tg-vram-stream new 264.475 30.41 86 4
+PASS poll1-new3 tg-vram-stream new 263.44 30.498 86 4
+PASS poll0-new1 tg-vram-stream new 265.484 26.065 86 4
+Live router healthy, PID, restart count, service, INI, installed binary and libraries, model metadata and source diff unchanged.

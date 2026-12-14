@@ -1,0 +1,12 @@
+0.00.005.934 W server tools, MCP servers or MCP proxy are enabled, using localhost as default CORS origin (change via --cors-origins)
+0.00.006.075 I srv  llama_server: initializing ...
+0.00.044.243 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.044.253 I srv  server_run_r: starting server in router mode. models will be automatically loaded on-demand
+0.00.403.941 I srv    operator(): Available models (4):
+0.00.403.944 I srv    operator():   [    preset] Gemma4-E4B-qat-image
+0.00.403.944 I srv    operator():   [    preset] Gemma4-E4B-uncensored
+0.00.403.945 I srv    operator():   [    preset] Qwen3.5-0.8B-image
+0.00.403.945 I srv    operator():   [    preset] Qwen4-35B-A3B-text-think
+0.00.404.104 W srv  server_setup: security: router mode, MCP proxy (experimental), server tools (experimental) enabled - do not expose to untrusted environments
+0.00.407.016 I srv  server_on_li: listening on http://127.0.0.1:51047
+0.00.544.837 I srv    operator(): operator(): cleaning up before exit...

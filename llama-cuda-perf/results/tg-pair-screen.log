@@ -1,0 +1,8 @@
+tg-pair-screen-A ready in 2.7s, GPU 5743 MiB
+tg-pair-screen-A copy #1: pp440 205.83 t/s, tg192 30.19 t/s, 8.48s, draft 0/0, GPU 5849 MiB
+tg-pair-screen-A original #1: pp69 55.66 t/s, tg192 31.76 t/s, 7.27s, draft 0/0, GPU 5871 MiB
+tg-pair-screen-A sampling #1: pp69 63.79 t/s, tg192 33.05 t/s, 6.88s, draft 0/0, GPU 5871 MiB
+tg-pair-screen-B ready in 2.7s, GPU 5743 MiB
+tg-pair-screen-B copy #1: pp440 203.88 t/s, tg192 30.85 t/s, 8.37s, draft 0/0, GPU 5849 MiB
+tg-pair-screen-B original #1: pp69 62.49 t/s, tg192 31.42 t/s, 7.20s, draft 0/0, GPU 5871 MiB
+tg-pair-screen-B sampling #1: pp69 63.71 t/s, tg192 32.50 t/s, 6.98s, draft 0/0, GPU 5871 MiB

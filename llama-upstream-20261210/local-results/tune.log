@@ -1,0 +1,18 @@
+installed-slot1 ready in 2.7s, GPU 4973 MiB
+installed-slot1 copy #1: pp440 135.11 t/s, tg192 23.64 t/s, 11.36s, draft 62/67, GPU 5053 MiB
+installed-slot1 original #1: pp69 42.00 t/s, tg192 20.83 t/s, 10.83s, draft 0/0, GPU 5081 MiB
+upstream-mtp1-slot1 ready in 3.0s, GPU 5391 MiB
+upstream-mtp1-slot1 copy #1: pp440 122.77 t/s, tg192 24.85 t/s, 11.29s, draft 91/99, GPU 5501 MiB
+upstream-mtp1-slot1 original #1: pp69 40.14 t/s, tg192 22.06 t/s, 10.40s, draft 79/112, GPU 5527 MiB
+upstream-mtp1-ngram8 ready in 3.0s, GPU 5391 MiB
+upstream-mtp1-ngram8 copy #1: pp440 123.88 t/s, tg192 17.94 t/s, 14.22s, draft 89/163, GPU 5501 MiB
+upstream-mtp1-ngram8 original #1: pp69 41.15 t/s, tg192 21.72 t/s, 10.50s, draft 78/119, GPU 5503 MiB
+upstream-mtp1-ngram12 ready in 3.0s, GPU 5391 MiB
+upstream-mtp1-ngram12 copy #1: pp440 123.04 t/s, tg192 24.16 t/s, 11.50s, draft 91/99, GPU 5501 MiB
+upstream-mtp1-ngram12 original #1: pp69 40.03 t/s, tg192 22.96 t/s, 10.06s, draft 79/112, GPU 5527 MiB
+upstream-mtp1-draft-q4 ready in 3.1s, GPU 5311 MiB
+upstream-mtp1-draft-q4 copy #1: pp440 123.47 t/s, tg192 24.71 t/s, 11.32s, draft 90/100, GPU 5421 MiB
+upstream-mtp1-draft-q4 original #1: pp69 40.77 t/s, tg192 23.04 t/s, 10.01s, draft 79/112, GPU 5447 MiB
+upstream-mtp1-threads6 ready in 3.1s, GPU 5391 MiB
+upstream-mtp1-threads6 copy #1: pp440 123.23 t/s, tg192 23.91 t/s, 11.58s, draft 91/99, GPU 5501 MiB
+upstream-mtp1-threads6 original #1: pp69 38.45 t/s, tg192 21.98 t/s, 10.51s, draft 79/112, GPU 5527 MiB

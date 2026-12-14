@@ -1,0 +1,4 @@
+checked 9 ELF files. Re-link control identical. guard, winblend: only libllama and libggml-cpu differ.
+all input digests identical per case across previous cache study and this experiment.
+verified runtime metadata for 35 private launches
+verified all suite start and end snapshots and current installation

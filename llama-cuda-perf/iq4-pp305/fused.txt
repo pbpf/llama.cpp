@@ -1,0 +1,4 @@
+six1-1280-32-parallel
+six1-1280-32-fused
+six1-1280-32-ptx
+six2-1280-32-guard

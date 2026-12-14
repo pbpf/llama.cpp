@@ -1,0 +1,5 @@
+iqbig1 ready in 4.6s, GPU 5675 MiB
+iqbig1 copy #1: pp440 259.20 t/s, tg192 36.15 t/s, 7.01s, draft 0/0, GPU 5773 MiB
+iqbig1 original #1: pp69 52.20 t/s, tg192 30.30 t/s, 7.65s, draft 0/0, GPU 5799 MiB
+iqbig1 sampling #1: pp69 63.30 t/s, tg192 32.58 t/s, 6.98s, draft 0/0, GPU 5799 MiB
+iqbig1 long16384 #1: pp16384 279.58 t/s, tg192 27.18 t/s, 65.66s, draft 0/0, GPU 5799 MiB

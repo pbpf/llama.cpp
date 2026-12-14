@@ -1,0 +1,2 @@
+Dec 14 07:32:34 benchmark-host kernel: PM: suspend entry (deep)
+Dec 14 08:06:40 benchmark-host kernel: PM: suspend exit

@@ -1,0 +1,5 @@
+narold1 ready in 113.1s, GPU 5689 MiB
+narold1 copy #1: pp440 210.36 t/s, tg192 27.37 t/s, 9.10s, draft 0/0, GPU 5787 MiB
+narold1 original #1: pp69 53.41 t/s, tg192 28.82 t/s, 7.94s, draft 0/0, GPU 5811 MiB
+narold1 sampling #1: pp69 59.87 t/s, tg192 30.86 t/s, 7.36s, draft 0/0, GPU 5811 MiB
+narold1 long16384 #1: pp16384 258.32 t/s, tg192 28.48 t/s, 70.16s, draft 0/0, GPU 5811 MiB

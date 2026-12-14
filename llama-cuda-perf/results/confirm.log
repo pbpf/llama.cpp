@@ -1,0 +1,28 @@
+confirm-1-A ready in 2.7s, GPU 5743 MiB
+confirm-1-A copy #1: pp440 140.19 t/s, tg192 28.62 t/s, 9.83s, draft 0/0, GPU 5849 MiB
+confirm-1-A original #1: pp69 44.88 t/s, tg192 28.65 t/s, 8.23s, draft 0/0, GPU 5879 MiB
+confirm-1-A sampling #1: pp69 46.02 t/s, tg192 29.15 t/s, 8.07s, draft 0/0, GPU 5879 MiB
+confirm-1-B ready in 2.7s, GPU 5743 MiB
+confirm-1-B copy #1: pp440 195.23 t/s, tg192 27.79 t/s, 9.15s, draft 0/0, GPU 5849 MiB
+confirm-1-B original #1: pp69 59.47 t/s, tg192 29.06 t/s, 7.75s, draft 0/0, GPU 5871 MiB
+confirm-1-B sampling #1: pp69 62.52 t/s, tg192 31.25 t/s, 7.23s, draft 0/0, GPU 5871 MiB
+confirm-2-B ready in 2.6s, GPU 5743 MiB
+confirm-2-B copy #1: pp440 206.02 t/s, tg192 26.34 t/s, 9.41s, draft 0/0, GPU 5849 MiB
+confirm-2-B original #1: pp69 59.78 t/s, tg192 28.59 t/s, 7.86s, draft 0/0, GPU 5871 MiB
+confirm-2-B sampling #1: pp69 59.83 t/s, tg192 29.90 t/s, 7.56s, draft 0/0, GPU 5871 MiB
+confirm-2-A ready in 2.6s, GPU 5743 MiB
+confirm-2-A copy #1: pp440 138.48 t/s, tg192 28.40 t/s, 9.92s, draft 0/0, GPU 5849 MiB
+confirm-2-A original #1: pp69 44.32 t/s, tg192 29.35 t/s, 8.09s, draft 0/0, GPU 5879 MiB
+confirm-2-A sampling #1: pp69 45.68 t/s, tg192 28.87 t/s, 8.15s, draft 0/0, GPU 5879 MiB
+confirm-3-A ready in 2.7s, GPU 5743 MiB
+confirm-3-A copy #1: pp440 138.99 t/s, tg192 27.90 t/s, 10.03s, draft 0/0, GPU 5849 MiB
+confirm-3-A original #1: pp69 45.26 t/s, tg192 28.65 t/s, 8.21s, draft 0/0, GPU 5879 MiB
+confirm-3-A sampling #1: pp69 45.29 t/s, tg192 29.45 t/s, 8.03s, draft 0/0, GPU 5879 MiB
+confirm-3-B ready in 2.7s, GPU 5743 MiB
+confirm-3-B copy #1: pp440 193.42 t/s, tg192 27.77 t/s, 9.17s, draft 0/0, GPU 5849 MiB
+confirm-3-B original #1: pp69 58.00 t/s, tg192 28.55 t/s, 7.90s, draft 0/0, GPU 5871 MiB
+confirm-3-B sampling #1: pp69 59.55 t/s, tg192 29.48 t/s, 7.66s, draft 0/0, GPU 5871 MiB
+confirm-long-A ready in 2.7s, GPU 5743 MiB
+confirm-long-A long16384 #1: pp16384 156.04 t/s, tg192 25.40 t/s, 112.54s, draft 0/0, GPU 5849 MiB
+confirm-long-B ready in 2.7s, GPU 5743 MiB
+confirm-long-B long16384 #1: pp16384 223.46 t/s, tg192 25.06 t/s, 80.96s, draft 0/0, GPU 5851 MiB

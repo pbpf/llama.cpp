@@ -1,0 +1,6 @@
+screen copy 34.130 36.653 TG +7.39% PP +2.50% hit 35.25 36.93 (+1.68 pp) cpu 304.22 287.63 pcie 33.85 51.50 accept 93.9 91.0
+screen original 30.603 33.130 TG +8.26% PP +25.73% hit 39.51 42.11 (+2.60 pp) cpu 325.57 293.43 pcie 36.20 50.54 accept 62.4 63.2
+screen sampling 31.381 30.118 TG -4.03% PP +5.01% hit 42.03 42.52 (+0.49 pp) cpu 304.27 286.80 pcie 33.77 49.24 accept 66.7 66.1
+screen all 31.968 33.087 TG +3.50% PP +6.11% hit 39.07 40.64 (+1.56 pp) cpu 311.35 289.29 pcie 34.61 50.43 accept 73.3 72.6
+screen pair1 29.617 31.480 TG +6.29% PP +8.68% hit 39.07 40.64 (+1.56 pp) cpu 311.35 289.29 pcie 34.61 50.43 accept 73.3 72.6
+screen pair2 34.725 34.867 TG +0.41% PP +3.60% hit 39.07 40.64 (+1.56 pp) cpu 311.35 289.29 pcie 34.61 50.43 accept 73.3 72.6

@@ -1,0 +1,12 @@
+repeats qk copy 1
+repeats qk original 1
+repeats qk sampling 1
+repeats qk long16384 1
+repeats iq copy 1
+repeats iq original 1
+repeats iq sampling 1
+repeats iq long16384 1
+ABBA pp 263.102 -> 278.672 (+5.92%) tg 27.899 -> 27.603 (-1.06%) elapsed 69.118 -> 65.713 (-4.93%)
+热加载 pp 263.483 -> 281.261 (+6.75%) tg 27.052 -> 31.265 (+15.57%) elapsed 69.243 -> 64.361 (-7.05%)
+全部 896 MiB pp 263.316 -> 278.033 (+5.59%) tg 27.243 -> 28.615 (+5.04%) elapsed 69.233 -> 65.603 (-5.24%)
+IQ4_XS 1280 MiB {'pp': 279.5778292870199, 'tg': 27.177137738002717, 'elapsed': 65.63061, 'wall': 65.66294466499676, 'pp_s': 58.602644, 'tg_s': 7.027966}

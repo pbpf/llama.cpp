@@ -1,0 +1,44 @@
+backup ready with 26 requests and 5133 MiB
+backup matrix-index temp=0 stop 65+374 tokens 18.8s
+backup probability temp=0 length 73+768 tokens 37.5s
+backup probability temp=0.7 length 73+768 tokens 39.6s
+backup job-schedule temp=0 length 87+512 tokens 25.7s
+backup conditional temp=0 length 77+640 tokens 31.8s
+Traceback (most recent call last):
+  File "/home/benchmark/Download/llama-cuda-perf/quality/compare.py", line 132, in <module>
+    group.add_argument('--greedy-only', action='store_true')
+    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/benchmark/Download/llama-cuda-perf/quality/compare.py", line 107, in run
+    result = measure(port, case, temp, args.reasoning_budget)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/benchmark/Download/llama-cuda-perf/quality/compare.py", line 57, in measure
+    message = choice['message']
+             ~~~~~~~^^^^^^^^^^^
+  File "/home/benchmark/Download/llama-cuda-perf/results/benchmark.py", line 41, in request
+    with OPENER.open(query, timeout=timeout) as response:
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/urllib/request.py", line 489, in open
+    response = self._open(req, data)
+  File "/usr/lib/python3.13/urllib/request.py", line 506, in _open
+    result = self._call_chain(self.handle_open, protocol, protocol +
+                              '_open', req)
+  File "/usr/lib/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.13/urllib/request.py", line 1348, in http_open
+    return self.do_open(http.client.HTTPConnection, req)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/urllib/request.py", line 1323, in do_open
+    r = h.getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1459, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 297, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+KeyboardInterrupt

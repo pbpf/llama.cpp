@@ -1,0 +1,80 @@
+--- a/src/llama-context.cpp
++++ b/src/llama-context.cpp
+@@ -3255,6 +3255,9 @@
+             }
+         }
+ 
++        if (lctx->moe_cache) {
++            lctx->moe_cache->trace_prefill_routes(src, ids, st.ids_data.data());
++        }
+         st.ids = ids;
+     }
+ 
+--- a/src/llama-moe-cache.h
++++ b/src/llama-moe-cache.h
+@@ -83,6 +83,7 @@
+ 
+     // issue the queued uploads, so that the reads of all of them are pipelined with their uploads
+     void flush_uploads(ggml_backend_t backend);
++    void trace_prefill_routes(const ggml_tensor * weights, const ggml_tensor * ids, const int32_t * data);
+ 
+     std::map<ggml_backend_buffer_type_t, size_t> memory_breakdown() const;
+ 
+--- a/src/llama-moe-cache.cpp
++++ b/src/llama-moe-cache.cpp
+@@ -1658,10 +1658,35 @@
+         }
+     }
+ 
+-    void write_trace(int32_t il, int32_t n_used) {
+-        const int32_t rec[3] = { il, n_used, (int32_t) ids.size() };
++    void write_trace(int32_t il, int32_t n_used, const int32_t * data, size_t count) {
++        const int32_t rec[3] = { il, n_used, (int32_t) count };
+         fwrite(rec, sizeof(int32_t), 3, trace);
+-        fwrite(ids.data(), sizeof(int32_t), ids.size(), trace);
++        fwrite(data, sizeof(int32_t), count, trace);
++    }
++
++    void trace_prefill_routes(const ggml_tensor * weights, const ggml_tensor * ids_tensor, const int32_t * data) {
++        if (!trace || ids_tensor->type != GGML_TYPE_I32 || ids_tensor->ne[1] <= 1 ||
++                ids_tensor->ne[2] != 1 || ids_tensor->ne[3] != 1) {
++            return;
++        }
++        const auto it = bindings.find(weights);
++        if (it == bindings.end()) {
++            return;
++        }
++        const int32_t used = (int32_t) ids_tensor->ne[0];
++        const size_t count = ggml_nelements(ids_tensor);
++        if (ggml_is_contiguous(ids_tensor)) {
++            write_trace(it->second.il, used, data, count);
++            return;
++        }
++        std::vector<int32_t> contiguous;
++        contiguous.reserve(count);
++        for (int64_t row = 0; row < ids_tensor->ne[1]; ++row) {
++            for (int64_t col = 0; col < used; ++col) {
++                contiguous.push_back(data[(row*ids_tensor->nb[1] + col*ids_tensor->nb[0])/sizeof(int32_t)]);
++            }
++        }
++        write_trace(it->second.il, used, contiguous.data(), count);
+     }
+ 
+     ~impl() {
+@@ -2017,7 +2042,7 @@
+         }
+ 
+         if (trace != nullptr) {
+-            write_trace(il, n_used);
++            write_trace(il, n_used, ids.data(), ids.size());
+         }
+ 
+         // part of the misses is computed on the CPU once the cache is full, the carry keeps the share right on average
+@@ -2361,3 +2386,7 @@
+     }
+     return res;
+ }
++
++void llama_moe_cache::trace_prefill_routes(const ggml_tensor * weights, const ggml_tensor * ids, const int32_t * data) {
++    pimpl->trace_prefill_routes(weights, ids, data);
++}

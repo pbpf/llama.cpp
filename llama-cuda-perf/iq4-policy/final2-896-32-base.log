@@ -1,0 +1,5 @@
+final2-896-32-base ready in 4.2s, GPU 5292 MiB
+final2-896-32-base copy #1: pp440 273.90 t/s, tg192 35.89 t/s, 6.95s, draft 0/0, GPU 5390 MiB
+final2-896-32-base original #1: pp69 73.28 t/s, tg192 37.15 t/s, 6.10s, draft 0/0, GPU 5416 MiB
+final2-896-32-base sampling #1: pp69 73.87 t/s, tg192 37.43 t/s, 6.06s, draft 0/0, GPU 5416 MiB
+final2-896-32-base long16384 #1: pp16384 283.47 t/s, tg192 33.87 t/s, 63.46s, draft 0/0, GPU 5416 MiB

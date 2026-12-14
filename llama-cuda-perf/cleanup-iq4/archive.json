@@ -1,0 +1,30 @@
+{
+  "llama-110": {
+    "ref": "refs/heads/archive/llama-110",
+    "sha": "ece5fbbdbce4bb1cce8b82a288c17ce1d12cd991",
+    "tree": "4a1a8eb4258fbef465c4c1000e344f2ca1df3921",
+    "parent": "b1b770d90d94cad9e9ea5b993bdbc383a522fb28",
+    "files": {
+      "common/speculative.cpp": "27f7640a3661d317a57f9b43eaca781e5287374f3babc9888f77bd79a4088d45"
+    }
+  },
+  "llama-111": {
+    "ref": "refs/heads/archive/llama-111",
+    "sha": "176bc7c57439473c29e31d3fb0a0e2b5b348b8c7",
+    "tree": "4ce25ca07c0e1791bc44cd07c25b2c83a327e66e",
+    "parent": "1579b02545274244eb159d204218d8dfab37baf0",
+    "files": {
+      "common/speculative.cpp": "8b0d15b213eb8178bdb7bc948664da4f7e8f972b470f116ddf202055e1fcc489",
+      "autoresearch-dashboard.md": "f3670fb32e6233cf1a49ea2b8c76b8cc9be1cb489ee865d70a04d13f82f9e1bf",
+      "autoresearch.jsonl": "64e422e6029bb7b42dea303d456bfadc49c8fed5f74adda09b1f31bc76cad771",
+      "autoresearch.md": "6121b5faca9e2956036b3fbdb2ce23d5ffb96ac9e188a000de1649e51f41d782",
+      "autoresearch.sh": "286c91b9b730af78ac1faef8f8443e87a8da7ed399c443de299985c4696c1ca1",
+      "bench-ab.sh": "599d7412156e12477c5d108ef0883e9493cd7dc2757f07e04404f2d64a2e1800",
+      "build.sh": "80f03eda28def2d4ef5dc765ec30fa461d60056cc1f5936076f18b7c300b1c8e",
+      "experiments/worklog.md": "c533ad623ac023100805e8e93006fbea351697facca27a7854a78b87614bf983",
+      "model.ini.bak-20261210": "c9b32c1faeaad5c566dbf18c1863daebb0600ef80d78d09270138cdf0ea59d59",
+      "speed-server.sh": "d2a0a5dd638854a2bd939e38957c3b052c3e7e16ec99a09e15e4a1bf493f7815",
+      "sweep.sh": "6b1be93106d3154a28f9b484139a16d6c156a436d2e6471c66030d3e7931df74"
+    }
+  }
+}

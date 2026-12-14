@@ -1,0 +1,5 @@
+trace-1280-32-base ready in 4.2s, GPU 5676 MiB
+trace-1280-32-base copy #1: pp440 253.02 t/s, tg192 39.29 t/s, 6.63s, draft 0/0, GPU 5774 MiB
+trace-1280-32-base original #1: pp69 74.90 t/s, tg192 39.33 t/s, 5.81s, draft 0/0, GPU 5800 MiB
+trace-1280-32-base sampling #1: pp69 69.48 t/s, tg192 39.89 t/s, 5.81s, draft 0/0, GPU 5826 MiB
+trace-1280-32-base long16384 #1: pp16384 288.47 t/s, tg192 34.25 t/s, 62.41s, draft 0/0, GPU 5826 MiB

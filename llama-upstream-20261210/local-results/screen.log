@@ -1,0 +1,33 @@
+installed-preset ready in 2.7s, GPU 5133 MiB
+installed-preset copy #1: pp440 132.30 t/s, tg192 23.75 t/s, 11.39s, draft 62/67, GPU 5213 MiB
+installed-preset original #1: pp69 41.42 t/s, tg192 21.27 t/s, 10.67s, draft 0/0, GPU 5241 MiB
+upstream-preset ready in 2.7s, GPU 5127 MiB
+upstream-preset copy #1: pp440 132.15 t/s, tg192 21.62 t/s, 12.18s, draft 20/24, GPU 5203 MiB
+upstream-preset original #1: pp69 39.97 t/s, tg192 21.75 t/s, 10.53s, draft 0/0, GPU 5231 MiB
+installed-nospec ready in 2.7s, GPU 5133 MiB
+installed-nospec copy #1: pp440 133.29 t/s, tg192 21.39 t/s, 12.25s, draft 0/0, GPU 5211 MiB
+installed-nospec original #1: pp69 42.32 t/s, tg192 20.89 t/s, 10.80s, draft 0/0, GPU 5237 MiB
+upstream-nospec ready in 2.7s, GPU 5127 MiB
+upstream-nospec copy #1: pp440 133.41 t/s, tg192 22.16 t/s, 11.94s, draft 0/0, GPU 5203 MiB
+upstream-nospec original #1: pp69 41.88 t/s, tg192 21.06 t/s, 10.74s, draft 0/0, GPU 5227 MiB
+upstream-ngram-simple ready in 2.7s, GPU 5127 MiB
+upstream-ngram-simple copy #1: pp440 132.42 t/s, tg128 21.42 t/s, 9.27s, draft 0/0, GPU 5203 MiB
+upstream-ngram-simple original #1: pp69 42.96 t/s, tg128 21.32 t/s, 7.58s, draft 0/0, GPU 5227 MiB
+upstream-mtp1 ready in 3.1s, GPU 5779 MiB
+upstream-mtp1 copy #1: pp440 124.16 t/s, tg128 24.04 t/s, 8.85s, draft 58/68, GPU 5889 MiB
+upstream-mtp1 original #1: pp69 39.57 t/s, tg128 23.66 t/s, 7.13s, draft 56/70, GPU 5915 MiB
+upstream-mtp2 ready in 3.0s, GPU 5787 MiB
+upstream-mtp2 copy #1: pp440 123.04 t/s, tg128 23.65 t/s, 8.97s, draft 75/103, GPU 5897 MiB
+upstream-mtp2 original #1: pp69 39.71 t/s, tg128 21.29 t/s, 7.73s, draft 68/118, GPU 5923 MiB
+upstream-mtp-combined ready in 3.0s, GPU 5787 MiB
+upstream-mtp-combined copy #1: pp440 116.77 t/s, tg128 24.57 t/s, 8.96s, draft 75/103, GPU 5897 MiB
+upstream-mtp-combined original #1: pp69 39.48 t/s, tg128 21.53 t/s, 7.67s, draft 68/118, GPU 5923 MiB
+upstream-threads6 ready in 2.7s, GPU 5127 MiB
+upstream-threads6 copy #1: pp440 124.36 t/s, tg128 19.60 t/s, 10.04s, draft 0/0, GPU 5203 MiB
+upstream-threads6 original #1: pp69 41.62 t/s, tg128 19.83 t/s, 8.08s, draft 0/0, GPU 5227 MiB
+upstream-nospec-gpu-sampling ready in 2.7s, GPU 5129 MiB
+upstream-nospec-gpu-sampling copy #1: pp440 132.42 t/s, tg128 22.87 t/s, 8.90s, draft 0/0, GPU 5223 MiB
+upstream-nospec-gpu-sampling original #1: pp69 42.09 t/s, tg128 22.70 t/s, 7.25s, draft 0/0, GPU 5249 MiB
+upstream-moe-cache ready in 2.7s, GPU 5647 MiB
+upstream-moe-cache copy #1: pp440 135.13 t/s, tg128 24.31 t/s, 8.50s, draft 0/0, GPU 5745 MiB
+upstream-moe-cache original #1: pp69 44.30 t/s, tg128 24.48 t/s, 6.77s, draft 0/0, GPU 5773 MiB

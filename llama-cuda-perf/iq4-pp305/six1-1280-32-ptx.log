@@ -1,0 +1,5 @@
+six1-1280-32-ptx ready in 4.1s, GPU 5676 MiB
+six1-1280-32-ptx copy #1: pp440 280.55 t/s, tg192 39.63 t/s, 6.40s, draft 0/0, GPU 5774 MiB
+six1-1280-32-ptx original #1: pp69 78.02 t/s, tg192 38.83 t/s, 5.82s, draft 0/0, GPU 5800 MiB
+six1-1280-32-ptx sampling #1: pp69 75.79 t/s, tg192 39.13 t/s, 5.81s, draft 0/0, GPU 5826 MiB
+six1-1280-32-ptx long16384 #1: pp16384 293.08 t/s, tg192 35.95 t/s, 61.24s, draft 0/0, GPU 5826 MiB

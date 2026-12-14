@@ -1,0 +1,5 @@
+six1-1280-48-pipe ready in 4.3s, GPU 5692 MiB
+six1-1280-48-pipe copy #1: pp440 245.28 t/s, tg192 35.23 t/s, 7.23s, draft 0/0, GPU 5790 MiB
+six1-1280-48-pipe original #1: pp69 71.14 t/s, tg192 35.72 t/s, 6.34s, draft 0/0, GPU 5816 MiB
+six1-1280-48-pipe sampling #1: pp69 69.87 t/s, tg192 34.31 t/s, 6.57s, draft 0/0, GPU 5816 MiB
+six1-1280-48-pipe long16384 #1: pp16384 289.84 t/s, tg192 30.59 t/s, 62.80s, draft 0/0, GPU 5816 MiB

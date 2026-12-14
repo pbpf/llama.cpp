@@ -1,0 +1,12 @@
+WARNING: packs converted yourself are significantly slower than the official .basalt files. Download them from https://huggingface.co/jesdga/Qwen3.8-Flash-Next-Basalt
+reading the source GGUFs ...
+note: blocks blk.40 are the GGUF's next-n draft layer (30 tensors): left out; the pack has 40 layers and takes its drafter from --sections-from, if given
+convert: blk.0.hc_attn_down.weight is Q8_0, but the engine requires BF16; use --compat-bf16
+blk.0.hc_attn_inject.weight is Q8_0, but the engine requires BF16; use --compat-bf16
+blk.0.hc_ffn_down.weight is Q8_0, but the engine requires BF16; use --compat-bf16
+blk.0.hc_ffn_inject.weight is Q8_0, but the engine requires BF16; use --compat-bf16
+blk.0.ssm_beta.weight is Q8_0, but the engine requires BF16; use --compat-bf16
+blk.0.ssm_alpha.weight is Q8_0, but the engine requires BF16; use --compat-bf16
+blk.1.hc_attn_down.weight is Q8_0, but the engine requires BF16; use --compat-bf16
+blk.1.hc_attn_inject.weight is Q8_0, but the engine requires BF16; use --compat-bf16
+... and 294 more

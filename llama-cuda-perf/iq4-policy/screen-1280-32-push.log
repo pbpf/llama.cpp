@@ -1,0 +1,5 @@
+screen-1280-32-push ready in 4.3s, GPU 5676 MiB
+screen-1280-32-push copy #1: pp440 271.69 t/s, tg192 38.36 t/s, 6.62s, draft 0/0, GPU 5774 MiB
+screen-1280-32-push original #1: pp69 78.75 t/s, tg192 37.02 t/s, 6.06s, draft 0/0, GPU 5800 MiB
+screen-1280-32-push sampling #1: pp69 57.20 t/s, tg192 36.19 t/s, 6.51s, draft 0/0, GPU 5800 MiB
+screen-1280-32-push long16384 #1: pp16384 282.50 t/s, tg192 32.88 t/s, 63.83s, draft 0/0, GPU 5800 MiB

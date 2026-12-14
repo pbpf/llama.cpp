@@ -1,0 +1,12 @@
+copy (440 prompt tokens), 2 pairs, 2 identical output hashes
+  PP 191.76 -> 205.01 t/s (+6.91%), paired +6.42%, +7.40%
+  TG 30.60 -> 31.20 t/s (+1.97%), paired +4.39%, -0.33%
+original (69 prompt tokens), 2 pairs, 2 identical output hashes
+  PP 62.93 -> 61.09 t/s (-2.92%), paired +5.52%, -11.00%
+  TG 31.01 -> 31.39 t/s (+1.22%), paired +1.91%, +0.52%
+sampling (69 prompt tokens), 2 pairs, 2 identical output hashes
+  PP 63.75 -> 63.50 t/s (-0.40%), paired +3.26%, -3.91%
+  TG 32.89 -> 33.18 t/s (+0.90%), paired +2.73%, -0.88%
+long16384 (16384 prompt tokens), 1 pairs, 1 identical output hashes
+  PP 221.68 -> 225.10 t/s (+1.55%), paired +1.55%
+  TG 27.49 -> 28.44 t/s (+3.45%), paired +3.45%

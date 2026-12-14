@@ -1,0 +1,4 @@
+screen-B1 ready in 5.7s, GPU 5729 MiB
+screen-B1 copy #1: pp440 85.31 t/s, tg192 33.69 t/s, 10.85s, draft 86/104, GPU 5865 MiB
+screen-B1 original #1: pp69 61.01 t/s, tg192 29.81 t/s, 7.57s, draft 79/112, GPU 5865 MiB
+screen-B1 sampling #1: pp69 64.30 t/s, tg192 33.87 t/s, 6.74s, draft 80/111, GPU 5893 MiB

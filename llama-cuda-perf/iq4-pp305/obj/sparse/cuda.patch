@@ -1,0 +1,43 @@
+--- a/ggml/src/ggml-cuda/fattn-mma-f16.cuh
++++ b/ggml/src/ggml-cuda/fattn-mma-f16.cuh
+@@ -1838,7 +1838,7 @@
+     return (DKQ == 512 && DV == 512 && ncols1 == 1 && ncols2 == 8) ||
+            (DKQ == 576 && DV == 512 && ncols1 == 1 && ncols2 == 16) ||
+            (DKQ == 256 && DV == 256 && ncols1 == 1 && ncols2 == 8) ||
+-           (DKQ == 256 && DV == 256 && ncols1 == 8 && ncols2 == 8);
++           (DKQ == 256 && DV == 256 && (ncols1 == 4 || ncols1 == 8) && ncols2 == 8);
+ }
+ 
+ template<int DKQ, int DV, int ncols1, int ncols2, bool use_logit_softcap, bool V_is_K_view, bool use_sparse, ggml_type type_K, ggml_type type_V>
+--- a/ggml/src/ggml-cuda/fattn.cu
++++ b/ggml/src/ggml-cuda/fattn.cu
+@@ -117,8 +117,10 @@
+     const dim3 block_dim(256, 1, 1);
+     const ggml_cuda_kernel_launch_params launch_params(blocks_num, block_dim, 0, stream);
+     // the last group of queries is partial only if ncols1 does not divide n_queries
+-    GGML_ASSERT(ncols1 == 1 || ncols1 == 8);
++    GGML_ASSERT(ncols1 == 1 || ncols1 == 4 || ncols1 == 8);
+     const auto kernel = ncols1 == 1       ? flash_attn_mask_to_sparse_indices<1, false> :
++                        ncols1 == 4 && n_queries % 4 != 0 ? flash_attn_mask_to_sparse_indices<4, true> :
++                        ncols1 == 4        ? flash_attn_mask_to_sparse_indices<4, false> :
+                         n_queries % 8 != 0 ? flash_attn_mask_to_sparse_indices<8, true>  :
+                                              flash_attn_mask_to_sparse_indices<8, false>;
+     ggml_cuda_kernel_launch(kernel, launch_params,
+@@ -213,6 +215,17 @@
+     }
+ 
+     const int32_t n_kv_max = ggml_get_op_params_i32(dst, 4);
++
++    // Turing dispatches 32 query/head pairs per tile. For bounded attention
++    // gather the union of the four queries and retain each individual mask.
++    // Only use this path for prompt batches. The device keeps capacity for
++    // the worst-case union even if adjacent queries have no shared keys.
++    if (ncols1 == 4 && ncols2 == 8) {
++        return cc == GGML_CUDA_CC_TURING && Q->ne[0] == 256 && V->ne[0] == 256 &&
++               Q->ne[1] >= 256 && dst->src[5] == nullptr && mask && n_kv_max > 0 &&
++               max_bias == 0.0f && logit_softcap == 0.0f && mask->ne[0] == K->ne[1] &&
++               mask->ne[1] >= Q->ne[1] && mask->ne[2] == 1 && K->ne[1] >= 3LL*n_kv_max;
++    }
+ 
+     // the dense kernel handles up to 64/ncols2 queries per K/V pass, the single-query gather has to beat that
+     const int64_t n_gather = (ncols1 == 1 ? std::min<int64_t>(Q->ne[1], 64/ncols2) : ncols1) * (int64_t) n_kv_max;

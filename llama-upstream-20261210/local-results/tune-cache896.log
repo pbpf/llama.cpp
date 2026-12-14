@@ -1,0 +1,4 @@
+upstream-cache896-sampling ready in 2.7s, GPU 5743 MiB
+upstream-cache896-sampling copy #1: pp440 144.45 t/s, tg192 28.95 t/s, 9.66s, draft 0/0, GPU 5849 MiB
+upstream-cache896-sampling original #1: pp69 46.92 t/s, tg192 30.47 t/s, 7.76s, draft 0/0, GPU 5879 MiB
+upstream-cache896-sampling sampling #1: pp69 48.14 t/s, tg192 30.71 t/s, 7.67s, draft 0/0, GPU 5879 MiB

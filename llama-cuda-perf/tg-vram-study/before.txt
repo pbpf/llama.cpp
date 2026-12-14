@@ -1,0 +1,29 @@
+MainPID=280587
+NRestarts=0
+ExecMainStartTimestamp=Mon 2026-12-14 08:38:55 CST
+ActiveState=active
+9c0d35bbc9ef2c88a4bfce3b1709f32780d6365583249c8c299b21e7096fd696  /opt/llama/model.ini
+87c3d255bada89435d1faf27b30fe5119c56b859de53385f7dd471226425eb39  /home/benchmark/.config/systemd/user/llama-vision.service
+1ee60a4868d70211d18c1cadb4b5f37280f0a31cc764ba7b682b5a68952ec449  /home/benchmark/.config/systemd/user/llama-vision.service.d/50-tg-shared.conf
+0db9c2da326da51bf1c1ef294b2172b9dde434ba8510c927990f0be97e181e57  /home/benchmark/.config/systemd/user/llama-vision.service.d/60-tg-direct-dma.conf
+29cdd0260b900cd38e82134088dd9e1db4e300e4cc9b01a3b5ef0e6cfe738f04  /home/benchmark/.config/systemd/user/llama-vision.service.d/70-tg-adaptive-rank.conf
+7b05459503ca06a47636de1c6fc9eaf4c3a085bd9ff4a10cb92bc9a8288d832b  /opt/llama/bin/llama-server
+84c39cb79130e021b53bfb5064e2dc13fd92629ea824143d22d2200fb02fcd30  /home/benchmark/.local/opt/llama.cpp/7de1119-tg-adaptive-rank/lib/libggml-base.so
+9861d67a679aca55fb9f1741bf4851660ec9f33b4301c767002986ca890efa1d  /home/benchmark/.local/opt/llama.cpp/7de1119-tg-adaptive-rank/lib/libggml-blas.so
+6e42e17d15e912c36fe49fe60256bcc3aa3a8f722afcc9c4a551f4c0091e6de6  /home/benchmark/.local/opt/llama.cpp/7de1119-tg-adaptive-rank/lib/libggml-cpu.so
+d1b36f34e8ecf55b46f44487a7db7ebc15da02252700896837926fd8c535abd4  /home/benchmark/.local/opt/llama.cpp/7de1119-tg-adaptive-rank/lib/libggml-cuda.so
+c3620548c3340ed166118d888129569d2440fa608560de31581b8fea837c8b9e  /home/benchmark/.local/opt/llama.cpp/7de1119-tg-adaptive-rank/lib/libggml.so
+50edf0e7edd45e309ae19e6cf51389738c68567acaf3f5c3fe815348bfbbc7c8  /home/benchmark/.local/opt/llama.cpp/7de1119-tg-adaptive-rank/lib/libllama-batched-bench-impl.so
+091ef123950fd6c98c41cc58ca7b4bbe3baa0966247461b8774cadcad0206442  /home/benchmark/.local/opt/llama.cpp/7de1119-tg-adaptive-rank/lib/libllama-bench-impl.so
+13ac4fb18d026b03283cc62d277f39142408e6d56c5b939f1fa786bc09e61e1c  /home/benchmark/.local/opt/llama.cpp/7de1119-tg-adaptive-rank/lib/libllama-cli-impl.so
+7dfd2d6c629c1fecfba5427f0fdf2a892095cd1937b6075e55e4de9bfacc71d3  /home/benchmark/.local/opt/llama.cpp/7de1119-tg-adaptive-rank/lib/libllama-common.so
+3fae81520f452a79ceaeda25c1c75d0b77e14fe2cfc286a794e4872e28557eed  /home/benchmark/.local/opt/llama.cpp/7de1119-tg-adaptive-rank/lib/libllama-completion-impl.so
+9f5de304ede797f013b2d052a5f4a23170dd53063692b0456bcb118d63bb99c6  /home/benchmark/.local/opt/llama.cpp/7de1119-tg-adaptive-rank/lib/libllama-fit-params-impl.so
+39a18503a9020e99de8602684d4b6444a397e7cb7cfa0deb726fe761a68037bd  /home/benchmark/.local/opt/llama.cpp/7de1119-tg-adaptive-rank/lib/libllama-perplexity-impl.so
+7839ab716c28239688cd80dc7682ecf1729ca1cac291a1033ba4a2316cb6f05d  /home/benchmark/.local/opt/llama.cpp/7de1119-tg-adaptive-rank/lib/libllama-quantize-impl.so
+73c66341fb1f3832e12f7746b51e0364245c5edee69444fe2704a33526ed1723  /home/benchmark/.local/opt/llama.cpp/7de1119-tg-adaptive-rank/lib/libllama-server-impl.so
+84102b81059c31dc3f9fa9ce341ca7441d52ff552af4f29e39824eae0061770c  /home/benchmark/.local/opt/llama.cpp/7de1119-tg-adaptive-rank/lib/libllama.so
+ef40f08a644f3390d9031de49daaad3d2cee247432a18ff6b46b60c77ad5a845  /home/benchmark/.local/opt/llama.cpp/7de1119-tg-adaptive-rank/lib/libmtmd.so
+/opt/llama/models/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf 3407993 23664328800 1797208418
+/opt/llama/models/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf 3407997 11520258240 1796522095
+79c8060d9aedc5b597810fa3f4d0e69b2cfe8cc94669403e6c05300efd75e18f  -

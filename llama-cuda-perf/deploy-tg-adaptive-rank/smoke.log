@@ -1,0 +1,6 @@
+Worker, models, CUDA, active policy and preset verified 280631
+copy PP 216.74 TG 30.16 matches rank output True
+original PP 62.82 TG 29.86 matches rank output True
+sampling PP 50.28 TG 31.37 matches rank output True
+long16384 PP 252.27 TG 29.46 matches rank output True
+{'Gemma4-E4B-qat-image': 'unloaded', 'Gemma4-E4B-uncensored': 'unloaded', 'Qwen3.5-0.8B-image': 'unloaded', 'Qwen4-35B-A3B-text-think': 'unloaded'}

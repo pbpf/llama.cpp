@@ -1,0 +1,5 @@
+screen-1216-32-a ready in 4.3s, GPU 5612 MiB
+screen-1216-32-a copy #1: pp440 262.19 t/s, tg192 36.52 t/s, 6.93s, draft 0/0, GPU 5710 MiB
+screen-1216-32-a original #1: pp69 68.90 t/s, tg192 37.49 t/s, 6.12s, draft 0/0, GPU 5736 MiB
+screen-1216-32-a sampling #1: pp69 69.45 t/s, tg192 37.41 t/s, 6.13s, draft 0/0, GPU 5736 MiB
+screen-1216-32-a long16384 #1: pp16384 281.48 t/s, tg192 32.99 t/s, 64.03s, draft 0/0, GPU 5736 MiB

@@ -1,0 +1,6 @@
+shared, max k 0: Four routes, two projections per route: d1da675c825b767e
+shared, max k 512: Four routes, two projections per route: d1da675c825b767e
+shared, max k 2048: Four routes, two projections per route: d1da675c825b767e
+per_expert, max k 0: Four routes, two projections per route: 6d6ebef8749074c6
+per_expert, max k 512: Four routes, two projections per route: 6d6ebef8749074c6
+per_expert, max k 2048: Four routes, two projections per route: 6d6ebef8749074c6

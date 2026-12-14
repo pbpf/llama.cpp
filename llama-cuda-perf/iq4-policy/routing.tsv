@@ -1,0 +1,7 @@
+label	policy	hit_pct	cpu_MB	host_upload_MB	uploads_per_token	runtime
+trace-896-32-base	base	43.21826	272.3532	37.25464	21.86387	verified
+trace-896-32-base	guard	43.27389	270.97043	38.3341	22.49738	
+trace-1280-32-base	base	46.70648	253.03896	37.54904	22.03665	verified
+trace-1280-32-base	guard	47.56054	247.65951	38.27165	22.46073	
+probe-1280-32-guard	base	52.4051	229.26414	30.25155	17.75393	
+probe-1280-32-guard	guard	52.13187	228.11332	32.89221	19.30366	verified

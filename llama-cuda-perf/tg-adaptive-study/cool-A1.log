@@ -1,0 +1,5 @@
+cool-A1 ready in 3.8s, GPU 5781 MiB
+cool-A1 copy #1: pp440 237.57 t/s, tg192 31.79 t/s, 7.89s, draft 0/0, GPU 5887 MiB
+cool-A1 original #1: pp69 68.43 t/s, tg192 33.75 t/s, 6.70s, draft 0/0, GPU 5909 MiB
+cool-A1 sampling #1: pp69 69.78 t/s, tg192 30.10 t/s, 7.36s, draft 0/0, GPU 5909 MiB
+cool-A1 long16384 #1: pp16384 263.54 t/s, tg192 27.25 t/s, 69.22s, draft 0/0, GPU 5909 MiB

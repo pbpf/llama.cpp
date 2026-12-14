@@ -1,0 +1,76 @@
+free-A1 2026-12-14T07:19:05+08:00
+free-A1 ready in 3.8s, GPU 5781 MiB
+free-A1 copy #1: pp440 239.52 t/s, tg192 31.12 t/s, 8.00s, draft 0/0, GPU 5887 MiB
+free-A1 original #1: pp69 67.47 t/s, tg192 31.52 t/s, 7.12s, draft 0/0, GPU 5909 MiB
+free-A1 sampling #1: pp69 63.68 t/s, tg192 32.85 t/s, 6.93s, draft 0/0, GPU 5909 MiB
+free-A1 long16384 #1: pp16384 264.81 t/s, tg192 29.76 t/s, 68.32s, draft 0/0, GPU 5909 MiB
+free-A1.routes 31551 Counter({0: 7640, 1: 7640, 2: 7640, 3: 7640, -1: 991})
+run              case           PP      TG    step      p95    max >60ms same MiB     hash
+free-A1          copy        239.52   31.12   32.63   38.48  186.4    2  192  5887   9ccb1c7a6a
+free-A1          original     67.47   31.52   32.47   40.10  117.6    1  192  5909   9682a6d3d5
+free-A1          sampling     63.68   32.85   33.88   39.00   49.4    0  192  5909   b06b5af2a2
+free-A1          long16384   264.81   29.76   30.87   37.45  177.3    1  192  5909   ba37a299a9
+free-B1 2026-12-14T07:20:41+08:00
+free-B1 ready in 3.6s, GPU 5781 MiB
+free-B1 copy #1: pp440 238.20 t/s, tg192 32.34 t/s, 7.78s, draft 0/0, GPU 5887 MiB
+free-B1 original #1: pp69 72.11 t/s, tg192 34.44 t/s, 6.53s, draft 0/0, GPU 5909 MiB
+free-B1 sampling #1: pp69 65.90 t/s, tg192 34.12 t/s, 6.68s, draft 0/0, GPU 5909 MiB
+free-B1 long16384 #1: pp16384 265.34 t/s, tg192 28.99 t/s, 68.37s, draft 0/0, GPU 5909 MiB
+free-B1.routes 31551 Counter({0: 7640, 1: 7640, 2: 7640, 3: 7640, -1: 991})
+run              case           PP      TG    step      p95    max >60ms same MiB     hash
+free-B1          copy        238.20   32.34   32.93   36.99   40.9    0   66  5887   5986b95e60
+free-B1          original     72.11   34.44   34.91   35.70   42.4    0   72  5909   7601191380
+free-B1          sampling     65.90   34.12   34.68   35.76   47.3    0   50  5909   4eb8a9030e
+free-B1          long16384   265.34   28.99   30.64   45.66   88.3    3    0  5909   6d7ee66ce3
+free-B2 2026-12-14T07:22:17+08:00
+free-B2 ready in 3.7s, GPU 5781 MiB
+free-B2 copy #1: pp440 233.50 t/s, tg192 31.28 t/s, 8.02s, draft 0/0, GPU 5887 MiB
+free-B2 original #1: pp69 61.51 t/s, tg192 35.06 t/s, 6.60s, draft 0/0, GPU 5909 MiB
+free-B2 sampling #1: pp69 66.87 t/s, tg192 33.76 t/s, 6.72s, draft 0/0, GPU 5909 MiB
+free-B2 long16384 #1: pp16384 263.86 t/s, tg192 30.45 t/s, 68.40s, draft 0/0, GPU 5909 MiB
+free-B2.routes 31551 Counter({0: 7640, 1: 7640, 2: 7640, 3: 7640, -1: 991})
+run              case           PP      TG    step      p95    max >60ms same MiB     hash
+free-B2          copy        233.50   31.28   32.11   38.83   56.1    0   66  5887   5986b95e60
+free-B2          original     61.51   35.06   35.71   33.93   51.1    0   72  5909   7601191380
+free-B2          sampling     66.87   33.76   34.88   38.72   70.6    1   50  5909   4eb8a9030e
+free-B2          long16384   263.86   30.45   31.36   37.13   70.5    1    0  5909   6d7ee66ce3
+free-A2 2026-12-14T07:23:53+08:00
+free-A2 ready in 3.6s, GPU 5781 MiB
+free-A2 copy #1: pp440 240.63 t/s, tg192 32.74 t/s, 7.68s, draft 0/0, GPU 5887 MiB
+free-A2 original #1: pp69 67.56 t/s, tg192 32.62 t/s, 6.91s, draft 0/0, GPU 5909 MiB
+free-A2 sampling #1: pp69 66.78 t/s, tg192 31.72 t/s, 7.08s, draft 0/0, GPU 5909 MiB
+free-A2 long16384 #1: pp16384 263.90 t/s, tg192 30.71 t/s, 68.34s, draft 0/0, GPU 5909 MiB
+free-A2.routes 31551 Counter({0: 7640, 1: 7640, 2: 7640, 3: 7640, -1: 991})
+run              case           PP      TG    step      p95    max >60ms same MiB     hash
+free-A2          copy        240.63   32.74   33.17   34.08   40.6    0  192  5887   9ccb1c7a6a
+free-A2          original     67.56   32.62   33.40   39.65   52.6    0  192  5909   9682a6d3d5
+free-A2          sampling     66.78   31.72   33.96   39.79  223.5    3  192  5909   b06b5af2a2
+free-A2          long16384   263.90   30.71   31.12   37.18   48.8    0  192  5909   ba37a299a9
+fixed-B1 2026-12-14T07:25:28+08:00
+fixed-B1 ready in 3.6s, GPU 5781 MiB
+fixed-B1 copy #1: pp440 239.33 t/s, tg192 32.74 t/s, 7.69s, draft 0/0, GPU 5887 MiB
+fixed-B1 original #1: pp69 70.90 t/s, tg192 34.45 t/s, 6.55s, draft 0/0, GPU 5909 MiB
+Traceback (most recent call last):
+  File "/home/benchmark/Download/llama-cuda-perf/tg-rank-study/benchmark.py", line 379, in <module>
+    run(args)
+    ~~~^^^^^^
+  File "/home/benchmark/Download/llama-cuda-perf/tg-rank-study/benchmark.py", line 279, in run
+    result = measure(port, name, args.n_predict)
+  File "/home/benchmark/Download/llama-cuda-perf/tg-rank-study/benchmark.py", line 154, in measure
+    response = request(port, path, body)
+  File "/home/benchmark/Download/llama-cuda-perf/tg-rank-study/benchmark.py", line 42, in request
+    with OPENER.open(query, timeout=timeout) as response:
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/urllib/request.py", line 495, in open
+    response = meth(req, response)
+  File "/usr/lib/python3.13/urllib/request.py", line 604, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/lib/python3.13/urllib/request.py", line 533, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.13/urllib/request.py", line 613, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 503: Service Unavailable

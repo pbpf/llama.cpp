@@ -1,0 +1,1354 @@
+diff --git a/ggml/src/ggml-backend.cpp b/ggml/src/ggml-backend.cpp
+index 815e645..26ccccb 100644
+--- a/ggml/src/ggml-backend.cpp
++++ b/ggml/src/ggml-backend.cpp
+@@ -1206,6 +1206,16 @@ struct ggml_backend_sched_split {
+     struct ggml_cgraph graph;
+ };
+ 
++struct ggml_backend_sched_host_stage {
++    static constexpr size_t slot_bytes = 128 * 1024;
++    static constexpr int slots = 4;
++    ggml_backend_buffer_t buffer;
++    ggml_backend_event_t events[slots];
++    bool busy[slots];
++    bool tried;
++    int next;
++};
++
+ struct ggml_backend_sched {
+     bool is_reset; // true if the scheduler has been reset since the last graph split
+     bool is_alloc;
+@@ -1277,6 +1287,9 @@ struct ggml_backend_sched {
+ 
+     // backends that take host inputs with set_tensor_async, see ggml_backend_dev_caps
+     bool fast_async_host_input[GGML_SCHED_MAX_BACKENDS];
++    bool stage_expert_output;
++    bool ordered_cache_copy;
++    ggml_backend_sched_host_stage host_stages[GGML_SCHED_MAX_BACKENDS];
+     struct ggml_tensor * prefetched[GGML_SCHED_MAX_SPLIT_INPUTS];
+     int n_prefetched;
+     int prefetch_split;     // the split that reads the prefetched inputs
+@@ -2223,6 +2236,55 @@ static bool ggml_backend_sched_alloc_splits(ggml_backend_sched_t sched) {
+     return true;
+ }
+ 
++static bool ggml_backend_sched_stage_expert_output(ggml_backend_sched_t sched, int backend_id,
++                                                    const ggml_tensor * input, ggml_tensor * dst, size_t bytes) {
++    using stage_t = ggml_backend_sched_host_stage;
++    if (!sched->stage_expert_output || sched->n_copies != 1 || bytes > stage_t::slot_bytes ||
++            input->ne[2] != 1 || strncmp(input->name, "ffn_moe_down-", sizeof("ffn_moe_down-") - 1) != 0 ||
++            !ggml_is_contiguous(input)) {
++        return false;
++    }
++
++    auto & stage = sched->host_stages[backend_id];
++    ggml_backend_t backend = sched->backends[backend_id];
++    if (!stage.tried) {
++        stage.tried = true;
++        ggml_backend_dev_t dev = ggml_backend_get_device(backend);
++        ggml_backend_buffer_type_t buft = ggml_backend_dev_host_buffer_type(dev);
++        if (buft == nullptr) {
++            return false;
++        }
++        ggml_backend_buffer_t buffer = ggml_backend_buft_alloc_buffer(buft, stage_t::slot_bytes * stage_t::slots);
++        if (buffer == nullptr || ggml_backend_buffer_get_type(buffer) != buft) {
++            ggml_backend_buffer_free(buffer);
++            return false;
++        }
++        for (int i = 0; i < stage_t::slots; ++i) {
++            stage.events[i] = ggml_backend_event_new(dev);
++            if (stage.events[i] == nullptr) {
++                ggml_backend_buffer_free(buffer);
++                return false;
++            }
++        }
++        stage.buffer = buffer;
++    }
++    if (stage.buffer == nullptr) {
++        return false;
++    }
++
++    const int slot = stage.next;
++    if (stage.busy[slot]) {
++        ggml_backend_event_synchronize(stage.events[slot]);
++    }
++    char * data = (char *) ggml_backend_buffer_get_base(stage.buffer) + slot * stage_t::slot_bytes;
++    memcpy(data, input->data, bytes);
++    ggml_backend_tensor_set_async(backend, dst, data, 0, bytes);
++    ggml_backend_event_record(stage.events[slot], backend);
++    stage.busy[slot] = true;
++    stage.next = (slot + 1) % stage_t::slots;
++    return true;
++}
++
+ // returns true if the copy is reading asynchronously from host memory, to safely write to the memory a synchronization on the split backend is then needed
+ static bool ggml_backend_sched_copy_input(ggml_backend_sched_t sched, struct ggml_backend_sched_split * split, int input_id) {
+     const int split_backend_id = split->backend_id;
+@@ -2246,6 +2308,9 @@ static bool ggml_backend_sched_copy_input(ggml_backend_sched_t sched, struct ggm
+     if (sched->fast_async_host_input[split_backend_id] && sched->events[split_backend_id][sched->cur_copy] == NULL &&
+             ggml_backend_dev_type(ggml_backend_get_device(input_backend)) == GGML_BACKEND_DEVICE_TYPE_CPU &&
+             ggml_backend_buffer_is_host(input_buf) && !ggml_backend_sched_is_host_weight(input) && ggml_nbytes(input) > 0) {
++        if (ggml_backend_sched_stage_expert_output(sched, split_backend_id, input, input_cpy, ggml_nbytes(input))) {
++            return false;
++        }
+         ggml_backend_tensor_set_async(split_backend, input_cpy, input->data, 0, ggml_nbytes(input));
+         return true;
+     }
+@@ -2261,6 +2326,16 @@ static bool ggml_backend_sched_copy_input(ggml_backend_sched_t sched, struct ggm
+         return false;
+     }
+ 
++    // The cache callback enqueues the route read on the destination stream, then waits for it.
++    // With a single copy slot the route wait also orders the previous accesses to the slot map.
++    const bool ordered_cache = sched->ordered_cache_copy && sched->n_copies == 1 &&
++        sched->fast_async_host_input[split_backend_id] && sched->callback_copy != NULL &&
++        ggml_backend_sched_is_host_weight(input) &&
++        strncmp(input->name, "moe_cache.slot_map", sizeof("moe_cache.slot_map") - 1) == 0;
++    if (ordered_cache && sched->callback_copy(split_backend, input, input_cpy, &split->graph, sched->callback_copy_user_data)) {
++        return false;
++    }
++
+     // wait for the split backend to finish using the input before overwriting it
+     if (sched->events[split_backend_id][sched->cur_copy] != NULL) {
+         ggml_backend_event_wait(split_backend, sched->events[split_backend_id][sched->cur_copy]);
+@@ -2268,7 +2343,7 @@ static bool ggml_backend_sched_copy_input(ggml_backend_sched_t sched, struct ggm
+         ggml_backend_synchronize(split_backend);
+     }
+ 
+-    if (sched->callback_copy != NULL && ggml_backend_sched_is_host_weight(input) &&
++    if (!ordered_cache && sched->callback_copy != NULL && ggml_backend_sched_is_host_weight(input) &&
+         sched->callback_copy(split_backend, input, input_cpy, &split->graph, sched->callback_copy_user_data)) {
+         return false;
+     }
+@@ -2457,6 +2532,10 @@ ggml_backend_sched_t ggml_backend_sched_new(
+ 
+     const char * GGML_SCHED_DEBUG = getenv("GGML_SCHED_DEBUG");
+     sched->debug = GGML_SCHED_DEBUG ? atoi(GGML_SCHED_DEBUG) : 0;
++    const char * stage_expert = getenv("GGML_SCHED_STAGE_EXPERT_OUTPUT");
++    sched->stage_expert_output = stage_expert != NULL && atoi(stage_expert) != 0;
++    const char * ordered = getenv("GGML_SCHED_ORDERED_CACHE_COPY");
++    sched->ordered_cache_copy = ordered != NULL && atoi(ordered) != 0;
+ 
+     sched->debug_realloc = 0;
+ #ifdef GGML_SCHED_NO_REALLOC
+@@ -2528,6 +2607,14 @@ void ggml_backend_sched_free(ggml_backend_sched_t sched) {
+             ggml_backend_event_free(sched->events[b][c]);
+         }
+         ggml_backend_event_free(sched->prefetch_events[b]);
++        auto & stage = sched->host_stages[b];
++        for (int i = 0; i < ggml_backend_sched_host_stage::slots; ++i) {
++            if (stage.busy[i]) {
++                ggml_backend_event_synchronize(stage.events[i]);
++            }
++            ggml_backend_event_free(stage.events[i]);
++        }
++        ggml_backend_buffer_free(stage.buffer);
+     }
+     ggml_gallocr_free(sched->galloc);
+     ggml_free(sched->ctx);
+diff --git a/ggml/src/ggml-cpu/arch/x86/quants.c b/ggml/src/ggml-cpu/arch/x86/quants.c
+index 72a7519..b13696c 100644
+--- a/ggml/src/ggml-cpu/arch/x86/quants.c
++++ b/ggml/src/ggml-cpu/arch/x86/quants.c
+@@ -2342,6 +2342,144 @@ void ggml_vec_dot_q4_K_q8_K(int n, float * GGML_RESTRICT s, size_t bs, const voi
+ #endif
+ }
+ 
++#if defined(__AVX2__)
++static inline __m256i q5_K_high_bit(__m256i bits, int bit) {
++    // Move the chosen bit to bit 4 of every byte. The final mask also removes
++    // bits that cross the byte boundary of the 16-bit shifts.
++    const __m256i shifted = bit <= 4 ? _mm256_slli_epi16(bits, 4 - bit) : _mm256_srli_epi16(bits, bit - 4);
++    return _mm256_and_si256(shifted, _mm256_set1_epi8(0x10));
++}
++
++static inline __m256i q4q5_K_unpack_scales(const uint8_t * scales) {
++    uint32_t packed[4];
++    memcpy(packed, scales, 12);
++    packed[3] = ((packed[2] >> 4) & 0x0f0f0f0fu) | (((packed[1] >> 6) & 0x03030303u) << 4);
++    const uint32_t min_lo = packed[1] & 0x3f3f3f3fu;
++    packed[1] = (packed[2] & 0x0f0f0f0fu) | (((packed[0] >> 6) & 0x03030303u) << 4);
++    packed[2] = min_lo;
++    packed[0] &= 0x3f3f3f3fu;
++
++    return _mm256_cvtepu8_epi16(_mm_set_epi32(packed[3], packed[2], packed[1], packed[0]));
++}
++
++static inline __m256i q5_K_pair_scales(const block_q5_K * x, __m128i q8_sums, float y_scale, float * correction) {
++    const __m256i mins_and_scales = q4q5_K_unpack_scales(x->scales);
++    const __m128i prod = _mm_madd_epi16(_mm256_extracti128_si256(mins_and_scales, 1), q8_sums);
++    const __m128i zero = _mm_setzero_si128();
++    const int sum = _mm_extract_epi32(_mm_hadd_epi32(_mm_hadd_epi32(prod, zero), zero), 0);
++    *correction += (-y_scale * GGML_CPU_FP16_TO_FP32(x->dmin)) * sum;
++
++    const __m128i scale = _mm256_castsi256_si128(mins_and_scales);
++    return MM256_SET_M128I(scale, scale);
++}
++
++static inline __m256i q5_K_pair_group(const block_q5_K * x, __m256i high, __m256i scales,
++                                     int group, __m256i y_lo, __m256i y_hi) {
++    const __m256i low_mask = _mm256_set1_epi8(0x0f);
++    const __m256i q5 = _mm256_loadu_si256((const __m256i *)(x->qs + 32*group));
++    const int bit = 2*group;
++    const __m256i lo = _mm256_or_si256(_mm256_and_si256(q5, low_mask), q5_K_high_bit(high, bit));
++    const __m256i hi = _mm256_or_si256(_mm256_and_si256(_mm256_srli_epi16(q5, 4), low_mask), q5_K_high_bit(high, bit + 1));
++    const __m256i scale_lo = _mm256_shuffle_epi8(scales, get_scale_shuffle_k4(bit));
++    const __m256i scale_hi = _mm256_shuffle_epi8(scales, get_scale_shuffle_k4(bit + 1));
++    return _mm256_add_epi32(_mm256_madd_epi16(scale_lo, _mm256_maddubs_epi16(lo, y_lo)),
++                            _mm256_madd_epi16(scale_hi, _mm256_maddubs_epi16(hi, y_hi)));
++}
++
++void ggml_vec_dot_q5_K_q8_K_512_pair(float * result, const void * first, const void * second, const void * activation) {
++    const block_q5_K * x0 = first;
++    const block_q5_K * x1 = second;
++    const block_q8_K * y = activation;
++    __m256 acc0 = _mm256_setzero_ps();
++    __m256 acc1 = _mm256_setzero_ps();
++    float correction0 = 0.0f;
++    float correction1 = 0.0f;
++
++    for (int i = 0; i < 512 / QK_K; ++i) {
++        const __m256i sums = _mm256_loadu_si256((const __m256i *)y[i].bsums);
++        const __m128i y_sums = _mm_hadd_epi16(_mm256_castsi256_si128(sums), _mm256_extracti128_si256(sums, 1));
++        const __m256i scales0 = q5_K_pair_scales(x0 + i, y_sums, y[i].d, &correction0);
++        const __m256i scales1 = q5_K_pair_scales(x1 + i, y_sums, y[i].d, &correction1);
++        const __m256i high0 = _mm256_loadu_si256((const __m256i *)x0[i].qh);
++        const __m256i high1 = _mm256_loadu_si256((const __m256i *)x1[i].qh);
++        __m256i dot0 = _mm256_setzero_si256();
++        __m256i dot1 = _mm256_setzero_si256();
++
++#if defined(__GNUC__) && !defined(__clang__)
++#pragma GCC unroll 4
++#endif
++        for (int j = 0; j < QK_K / 64; ++j) {
++            const __m256i y_lo = _mm256_loadu_si256((const __m256i *)(y[i].qs + 64*j));
++            const __m256i y_hi = _mm256_loadu_si256((const __m256i *)(y[i].qs + 64*j + 32));
++            dot0 = _mm256_add_epi32(dot0, q5_K_pair_group(x0 + i, high0, scales0, j, y_lo, y_hi));
++            dot1 = _mm256_add_epi32(dot1, q5_K_pair_group(x1 + i, high1, scales1, j, y_lo, y_hi));
++        }
++
++        acc0 = _mm256_fmadd_ps(_mm256_set1_ps(y[i].d * GGML_CPU_FP16_TO_FP32(x0[i].d)), _mm256_cvtepi32_ps(dot0), acc0);
++        acc1 = _mm256_fmadd_ps(_mm256_set1_ps(y[i].d * GGML_CPU_FP16_TO_FP32(x1[i].d)), _mm256_cvtepi32_ps(dot1), acc1);
++    }
++
++    result[0] = hsum_float_8(acc0) + correction0;
++    result[1] = hsum_float_8(acc1) + correction1;
++}
++
++static inline __m256i q4_K_pair_group(const block_q4_K * x, __m256i scales, int group, __m256i y_lo, __m256i y_hi) {
++    const __m256i low_mask = _mm256_set1_epi8(0x0f);
++    const __m256i q4 = _mm256_loadu_si256((const __m256i *)(x->qs + 32*group));
++    const __m256i lo = _mm256_and_si256(q4, low_mask);
++    const __m256i hi = _mm256_and_si256(_mm256_srli_epi16(q4, 4), low_mask);
++    const __m256i scale_lo = _mm256_shuffle_epi8(scales, get_scale_shuffle_k4(2*group));
++    const __m256i scale_hi = _mm256_shuffle_epi8(scales, get_scale_shuffle_k4(2*group + 1));
++    return _mm256_add_epi32(_mm256_madd_epi16(scale_lo, _mm256_maddubs_epi16(lo, y_lo)),
++                            _mm256_madd_epi16(scale_hi, _mm256_maddubs_epi16(hi, y_hi)));
++}
++
++void ggml_vec_dot_q4_K_q8_K_2048_pair(float * result, const void * first, const void * second, const void * activation) {
++    const block_q4_K * x0 = first;
++    const block_q4_K * x1 = second;
++    const block_q8_K * y = activation;
++    __m256 acc0 = _mm256_setzero_ps();
++    __m256 acc1 = _mm256_setzero_ps();
++    __m128 correction0 = _mm_setzero_ps();
++    __m128 correction1 = _mm_setzero_ps();
++
++    for (int i = 0; i < 2048 / QK_K; ++i) {
++        const __m256i sums = _mm256_loadu_si256((const __m256i *)y[i].bsums);
++        const __m128i y_sums = _mm_hadd_epi16(_mm256_castsi256_si128(sums), _mm256_extracti128_si256(sums, 1));
++        const __m256i packed0 = q4q5_K_unpack_scales(x0[i].scales);
++        const __m256i packed1 = q4q5_K_unpack_scales(x1[i].scales);
++        const __m128i scale0 = _mm256_castsi256_si128(packed0);
++        const __m128i scale1 = _mm256_castsi256_si128(packed1);
++        const __m256i scales0 = MM256_SET_M128I(scale0, scale0);
++        const __m256i scales1 = MM256_SET_M128I(scale1, scale1);
++        const __m128i min0 = _mm_madd_epi16(_mm256_extracti128_si256(packed0, 1), y_sums);
++        const __m128i min1 = _mm_madd_epi16(_mm256_extracti128_si256(packed1, 1), y_sums);
++        correction0 = _mm_fmadd_ps(_mm_set1_ps(-y[i].d * GGML_CPU_FP16_TO_FP32(x0[i].dmin)), _mm_cvtepi32_ps(min0), correction0);
++        correction1 = _mm_fmadd_ps(_mm_set1_ps(-y[i].d * GGML_CPU_FP16_TO_FP32(x1[i].dmin)), _mm_cvtepi32_ps(min1), correction1);
++        __m256i dot0 = _mm256_setzero_si256();
++        __m256i dot1 = _mm256_setzero_si256();
++
++#if defined(__GNUC__) && !defined(__clang__)
++#pragma GCC unroll 4
++#endif
++        for (int j = 0; j < QK_K / 64; ++j) {
++            const __m256i y_lo = _mm256_loadu_si256((const __m256i *)(y[i].qs + 64*j));
++            const __m256i y_hi = _mm256_loadu_si256((const __m256i *)(y[i].qs + 64*j + 32));
++            dot0 = _mm256_add_epi32(dot0, q4_K_pair_group(x0 + i, scales0, j, y_lo, y_hi));
++            dot1 = _mm256_add_epi32(dot1, q4_K_pair_group(x1 + i, scales1, j, y_lo, y_hi));
++        }
++
++        acc0 = _mm256_fmadd_ps(_mm256_set1_ps(y[i].d * GGML_CPU_FP16_TO_FP32(x0[i].d)), _mm256_cvtepi32_ps(dot0), acc0);
++        acc1 = _mm256_fmadd_ps(_mm256_set1_ps(y[i].d * GGML_CPU_FP16_TO_FP32(x1[i].d)), _mm256_cvtepi32_ps(dot1), acc1);
++    }
++
++    correction0 = _mm_add_ps(correction0, _mm_movehl_ps(correction0, correction0));
++    correction1 = _mm_add_ps(correction1, _mm_movehl_ps(correction1, correction1));
++    result[0] = hsum_float_8(acc0) + _mm_cvtss_f32(_mm_add_ss(correction0, _mm_movehdup_ps(correction0)));
++    result[1] = hsum_float_8(acc1) + _mm_cvtss_f32(_mm_add_ss(correction1, _mm_movehdup_ps(correction1)));
++}
++#endif
++
+ void ggml_vec_dot_q5_K_q8_K(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, size_t bx, const void * GGML_RESTRICT vy,  size_t by, int nrc) {
+     assert(n % QK_K == 0);
+     assert(nrc == 1);
+diff --git a/ggml/src/ggml-cpu/ggml-cpu.c b/ggml/src/ggml-cpu/ggml-cpu.c
+index 2dcb345..b04af10 100644
+--- a/ggml/src/ggml-cpu/ggml-cpu.c
++++ b/ggml/src/ggml-cpu/ggml-cpu.c
+@@ -1690,6 +1690,164 @@ static void ggml_compute_forward_mul_mat_id_scale(
+     }
+ }
+ 
++static int ggml_cpu_expert_prefetch_rows = 0;
++static int ggml_cpu_expert_prefetch_locality = 1;
++static size_t ggml_cpu_expert_prefetch_stride = 128;
++static int ggml_cpu_expert_private_q8_max_k = 0;
++#if defined(__AVX2__) && (defined(__i386__) || defined(__x86_64__) || defined(_M_IX86) || defined(_M_X64))
++static bool ggml_cpu_q5_k_pair = false;
++static bool ggml_cpu_q4_k_pair = false;
++#endif
++
++static inline void ggml_cpu_prefetch_expert_row(const char * weights, int64_t row, int64_t end, size_t stride) {
++#if defined(__GNUC__) || defined(__clang__)
++    const int ahead = ggml_cpu_expert_prefetch_rows;
++    if (ahead > 0 && row + ahead < end) {
++        const char * next = weights + (row + ahead)*stride;
++        for (size_t byte = 0; byte < stride; byte += ggml_cpu_expert_prefetch_stride) {
++            switch (ggml_cpu_expert_prefetch_locality) {
++                case 3: __builtin_prefetch(next + byte, 0, 3); break;
++                case 2: __builtin_prefetch(next + byte, 0, 2); break;
++                default: __builtin_prefetch(next + byte, 0, 1); break;
++            }
++        }
++    }
++#else
++    GGML_UNUSED_VARS(weights, row, end, stride);
++#endif
++}
++
++static void ggml_cpu_compute_expert_rows(const struct ggml_tensor * tensor, const char * weights, const char * vec,
++                                         float * output, int64_t start, int64_t end) {
++    const ggml_vec_dot_t dot = type_traits_cpu[tensor->type].vec_dot;
++    const size_t stride = tensor->nb[1];
++    int64_t row = start;
++#if defined(__AVX2__) && (defined(__i386__) || defined(__x86_64__) || defined(_M_IX86) || defined(_M_X64))
++    if (ggml_cpu_q4_k_pair && tensor->type == GGML_TYPE_Q4_K && tensor->ne[0] == 2048) {
++        for (; row + 1 < end; row += 2) {
++            ggml_cpu_prefetch_expert_row(weights, row, end, stride);
++            ggml_cpu_prefetch_expert_row(weights, row + 1, end, stride);
++            ggml_vec_dot_q4_K_q8_K_2048_pair(output + row, weights + row*stride, weights + (row + 1)*stride, vec);
++        }
++    }
++    if (ggml_cpu_q5_k_pair && tensor->type == GGML_TYPE_Q5_K && tensor->ne[0] == 512) {
++        for (; row + 1 < end; row += 2) {
++            ggml_cpu_prefetch_expert_row(weights, row, end, stride);
++            ggml_cpu_prefetch_expert_row(weights, row + 1, end, stride);
++            ggml_vec_dot_q5_K_q8_K_512_pair(output + row, weights + row*stride, weights + (row + 1)*stride, vec);
++        }
++    }
++#endif
++    for (; row < end; ++row) {
++        ggml_cpu_prefetch_expert_row(weights, row, end, stride);
++        dot(tensor->ne[0], output + row, 0, weights + row*stride, 0, vec, 0, 1);
++    }
++}
++
++// A one-token expert has one output column, so split rows directly across
++// workers and leave inactive experts out of the work distribution.
++static void ggml_compute_forward_mul_mat_id_one_token(
++        const struct ggml_compute_params * params, struct ggml_tensor * dst, struct ggml_tensor * second) {
++    const struct ggml_tensor * src0 = dst->src[0];
++    const struct ggml_tensor * src1 = dst->src[1];
++    const struct ggml_tensor * ids = dst->src[2];
++    const int nth = params->nth;
++    const int ith = params->ith;
++    const int n_slots = (int) ids->ne[0];
++    const int64_t rows = dst->ne[0];
++    const int64_t k = src0->ne[0];
++    const enum ggml_type vec_type = type_traits_cpu[src0->type].vec_dot_type;
++    const bool convert = src1->type != vec_type;
++    const size_t vec_bytes = ggml_row_size(vec_type, k);
++    const ggml_from_float_t quantize = type_traits_cpu[vec_type].from_float;
++    block_q8_K private_q8[2048 / QK_K];
++    const bool use_private_q8 = src1->type == GGML_TYPE_F32 && vec_type == GGML_TYPE_Q8_K &&
++        k <= ggml_cpu_expert_private_q8_max_k;
++    int64_t private_vec_row = -1;
++
++    int active_slots[32];
++    int32_t experts[32];
++    int count = 0;
++    for (int slot = 0; slot < n_slots; ++slot) {
++        const int32_t expert = *(const int32_t *) ((const char *) ids->data + slot*ids->nb[0]);
++        GGML_ASSERT(expert == -1 || (expert >= 0 && expert < src0->ne[2]));
++        experts[slot] = expert;
++        if (expert != -1) {
++            active_slots[count++] = slot;
++        } else if (slot % nth == ith) {
++            memset((char *) dst->data + slot*dst->nb[1], 0, rows*sizeof(float));
++            if (second) {
++                memset((char *) second->data + slot*second->nb[1], 0, rows*sizeof(float));
++            }
++        }
++    }
++
++    if (convert && !use_private_q8 && count > 0) {
++        const int64_t block = ggml_blck_size(vec_type);
++        const int64_t start = ((ith * (k/block))/nth)*block;
++        const int64_t end = (((ith + 1) * (k/block))/nth)*block;
++        const size_t off = (start/block)*ggml_type_size(vec_type);
++        for (int64_t row = 0; row < src1->ne[1]; ++row) {
++            if (src1->ne[1] != 1 && experts[row] < 0) {
++                continue;
++            }
++            const char * input = (const char *) src1->data + row*src1->nb[1] + start*src1->nb[0];
++            char * output = (char *) params->wdata + row*vec_bytes + off;
++            if (src1->type == GGML_TYPE_BF16) {
++                ggml_cpu_bf16_to_vec_dot_type((const ggml_bf16_t *) input, output, end - start, vec_type);
++            } else {
++                quantize((const float *) input, output, end - start);
++            }
++        }
++        ggml_barrier(params->threadpool);
++    }
++
++    const int64_t work = rows*count;
++    const int64_t end = (ith + 1)*work/nth;
++    for (int64_t i = ith*work/nth; i < end;) {
++        const int slot = active_slots[i/rows];
++        const int64_t start_row = i % rows;
++        const int64_t end_row = MIN(rows, start_row + end - i);
++        const char * weights = (const char *) src0->data + experts[slot]*src0->nb[2];
++        const int64_t vec_row = src1->ne[1] == 1 ? 0 : slot;
++        const char * input = (const char *) src1->data + vec_row*src1->nb[1];
++        const char * vec = input;
++        if (use_private_q8) {
++            // A worker needs only the activations for the expert rows it computes.
++            // Quantizing those locally avoids waiting for the other workers.
++            if (private_vec_row != vec_row) {
++                quantize((const float *) input, private_q8, k);
++                private_vec_row = vec_row;
++            }
++            vec = (const char *) private_q8;
++        } else if (convert) {
++            vec = (const char *) params->wdata + vec_row*vec_bytes;
++        }
++        float * output = (float *) ((char *) dst->data + slot*dst->nb[1]);
++        ggml_cpu_compute_expert_rows(src0, weights, vec, output, start_row, end_row);
++        if (second) {
++            const struct ggml_tensor * second_weights = second->src[0];
++            const char * weights2 = (const char *) second_weights->data + experts[slot]*second_weights->nb[2];
++            float * output2 = (float *) ((char *) second->data + slot*second->nb[1]);
++            ggml_cpu_compute_expert_rows(second_weights, weights2, vec, output2, start_row, end_row);
++        }
++        i += end_row - start_row;
++    }
++
++    ggml_compute_forward_mul_mat_id_scale(params, dst);
++}
++
++static bool ggml_mul_mat_id_one_token_supported(const struct ggml_tensor * dst) {
++    const struct ggml_tensor * weights = dst->src[0];
++    const struct ggml_tensor * input = dst->src[1];
++    const struct ggml_tensor * ids = dst->src[2];
++    const enum ggml_type type = weights->type;
++    return ids->ne[1] == 1 && input->ne[2] == 1 && input->ne[3] == 1 && ids->ne[0] <= 32 &&
++           weights->ne[1] <= INT_MAX && (input->ne[1] == 1 || input->ne[1] == ids->ne[0]) &&
++           ggml_is_quantized(type) && (input->type == type_traits_cpu[type].vec_dot_type ||
++           input->type == GGML_TYPE_F32 || input->type == GGML_TYPE_BF16);
++}
++
+ static void ggml_compute_forward_mul_mat_id(
+         const struct ggml_compute_params * params,
+               struct ggml_tensor * dst) {
+@@ -1727,6 +1885,11 @@ static void ggml_compute_forward_mul_mat_id(
+     const int n_ids = ids->ne[0]; // n_expert_used
+     const int n_as  = ne02;       // n_expert
+ 
++    if (ggml_mul_mat_id_one_token_supported(dst)) {
++        ggml_compute_forward_mul_mat_id_one_token(params, dst, NULL);
++        return;
++    }
++
+     void * wdata_cur = params->wdata;
+ 
+     if (src1->type != vec_dot_type) {
+@@ -2964,6 +3127,8 @@ void ggml_threadpool_resume(struct ggml_threadpool * threadpool) {
+ #endif
+ }
+ 
++static int ggml_cpu_single_token_expert_threads = 0;
++
+ struct ggml_cplan ggml_graph_plan(
+           const struct ggml_cgraph * cgraph,
+                                int   n_threads,
+@@ -2976,6 +3141,25 @@ struct ggml_cplan ggml_graph_plan(
+         n_threads = threadpool ? threadpool->n_threads : GGML_DEFAULT_N_THREADS;
+     }
+ 
++    if (ggml_cpu_single_token_expert_threads > 0 && n_threads > ggml_cpu_single_token_expert_threads) {
++        // Single-token expert splits have little work per worker. Limit their team independently
++        // of the larger prompt batches, which retain the configured thread count.
++        bool has_expert = false;
++        bool has_batched_matmul = false;
++        for (int i = 0; i < cgraph->n_nodes; ++i) {
++            const struct ggml_tensor * node = cgraph->nodes[i];
++            if (node->op == GGML_OP_MUL_MAT_ID) {
++                has_expert = true;
++                has_batched_matmul |= !ggml_mul_mat_id_one_token_supported(node);
++            } else if (node->op == GGML_OP_MUL_MAT) {
++                has_batched_matmul |= ggml_nrows(node->src[1]) > 1;
++            }
++        }
++        if (has_expert && !has_batched_matmul) {
++            n_threads = ggml_cpu_single_token_expert_threads;
++        }
++    }
++
+ #if defined(__EMSCRIPTEN__) && !defined(__EMSCRIPTEN_PTHREADS__)
+     // Emscripten without pthreads support can only use a single thread
+     n_threads = 1;
+@@ -3220,6 +3404,7 @@ struct ggml_cplan ggml_graph_plan(
+ // Try to fuse the current node with subsequent nodes for better performance.
+ // Returns the number of nodes skipped by fusion (>=1), or 0 if no fusion was applied.
+ static bool ggml_cpu_disable_fusion = false;  // initialized once in ggml_cpu_init(), read-only afterwards
++static bool ggml_cpu_fuse_single_token_experts = false;
+ 
+ static int ggml_cpu_try_fuse_ops(
+         const struct ggml_cgraph * cgraph,
+@@ -3233,6 +3418,34 @@ static int ggml_cpu_try_fuse_ops(
+ 
+     struct ggml_tensor * node = cgraph->nodes[node_n];
+ 
++    if (ggml_cpu_fuse_single_token_experts && node->op == GGML_OP_MUL_MAT_ID && node_n + 1 < cgraph->n_nodes) {
++        struct ggml_tensor * next = cgraph->nodes[node_n + 1];
++        if (next->op == GGML_OP_MUL_MAT_ID && (next->flags & GGML_TENSOR_FLAG_COMPUTE) &&
++                node->src[1] == next->src[1] && node->src[2] == next->src[2] &&
++                !node->src[3] && !next->src[3] && ggml_are_same_shape(node, next) &&
++                node->type == GGML_TYPE_F32 && next->type == GGML_TYPE_F32 &&
++                ggml_are_same_shape(node->src[0], next->src[0]) &&
++                ggml_mul_mat_id_one_token_supported(node) && ggml_mul_mat_id_one_token_supported(next) &&
++                type_traits_cpu[node->src[0]->type].vec_dot_type == type_traits_cpu[next->src[0]->type].vec_dot_type &&
++                ggml_is_contiguous(node) && ggml_is_contiguous(next) &&
++                ggml_is_contiguous(node->src[0]) && ggml_is_contiguous(next->src[0]) &&
++                ggml_is_contiguous(node->src[1]) && cplan->abort_callback == NULL) {
++            size_t extra_work;
++            if (ggml_cpu_extra_work_size(params->nth, node, &extra_work) ||
++                    ggml_cpu_extra_work_size(params->nth, next, &extra_work)) {
++                return 0;
++            }
++            const uintptr_t a = (uintptr_t) node->data;
++            const uintptr_t b = (uintptr_t) next->data;
++            if (a + ggml_nbytes(node) <= b || b + ggml_nbytes(next) <= a) {
++                // Gate and up projections share the same activation. Quantize it once, and keep the
++                // same workers on both projections until the next graph barrier.
++                ggml_compute_forward_mul_mat_id_one_token(params, node, next);
++                return 1;
++            }
++        }
++    }
++
+     if (node->op == GGML_OP_RMS_NORM) {
+         // RMS_NORM + MUL fusion
+         const enum ggml_op fuse_ops[] = { GGML_OP_RMS_NORM, GGML_OP_MUL };
+@@ -4091,6 +4304,24 @@ void ggml_cpu_init(void) {
+         {
+             const char * env = getenv("GGML_CPU_DISABLE_FUSION");
+             ggml_cpu_disable_fusion = (env != NULL && atoi(env) == 1);
++            env = getenv("GGML_CPU_FUSE_SINGLE_TOKEN_EXPERTS");
++            ggml_cpu_fuse_single_token_experts = (env != NULL && atoi(env) == 1);
++            env = getenv("GGML_CPU_SINGLE_TOKEN_EXPERT_THREADS");
++            ggml_cpu_single_token_expert_threads = env ? atoi(env) : 0;
++            env = getenv("GGML_CPU_EXPERT_PREFETCH_ROWS");
++            ggml_cpu_expert_prefetch_rows = env ? atoi(env) : 0;
++            env = getenv("GGML_CPU_EXPERT_PREFETCH_LOCALITY");
++            ggml_cpu_expert_prefetch_locality = env ? atoi(env) : 1;
++            env = getenv("GGML_CPU_EXPERT_PREFETCH_STRIDE");
++            ggml_cpu_expert_prefetch_stride = env && atoi(env) == 64 ? 64 : 128;
++            env = getenv("GGML_CPU_EXPERT_PRIVATE_Q8_MAX_K");
++            ggml_cpu_expert_private_q8_max_k = env ? MIN(atoi(env), 2048) : 0;
++#if defined(__AVX2__) && (defined(__i386__) || defined(__x86_64__) || defined(_M_IX86) || defined(_M_X64))
++            env = getenv("GGML_CPU_Q5_K_PAIR");
++            ggml_cpu_q5_k_pair = env != NULL && atoi(env) == 1;
++            env = getenv("GGML_CPU_Q4_K_PAIR");
++            ggml_cpu_q4_k_pair = env != NULL && atoi(env) == 1;
++#endif
+         }
+ 
+         is_first_call = false;
+diff --git a/ggml/src/ggml-cpu/quants.h b/ggml/src/ggml-cpu/quants.h
+index 2459b76..b0f61e2 100644
+--- a/ggml/src/ggml-cpu/quants.h
++++ b/ggml/src/ggml-cpu/quants.h
+@@ -55,6 +55,10 @@ void ggml_vec_dot_q2_K_q8_K(int n, float * GGML_RESTRICT s, size_t bs, const voi
+ void ggml_vec_dot_q3_K_q8_K(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, size_t bx, const void * GGML_RESTRICT vy, size_t by, int nrc);
+ void ggml_vec_dot_q4_K_q8_K(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, size_t bx, const void * GGML_RESTRICT vy, size_t by, int nrc);
+ void ggml_vec_dot_q5_K_q8_K(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, size_t bx, const void * GGML_RESTRICT vy, size_t by, int nrc);
++#if defined(__AVX2__) && (defined(__i386__) || defined(__x86_64__) || defined(_M_IX86) || defined(_M_X64))
++void ggml_vec_dot_q4_K_q8_K_2048_pair(float * result, const void * first, const void * second, const void * activation);
++void ggml_vec_dot_q5_K_q8_K_512_pair(float * result, const void * first, const void * second, const void * activation);
++#endif
+ void ggml_vec_dot_q6_K_q8_K(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, size_t bx, const void * GGML_RESTRICT vy, size_t by, int nrc);
+ 
+ void ggml_vec_dot_tq1_0_q8_K(int n, float * GGML_RESTRICT s, size_t bs, const void * GGML_RESTRICT vx, size_t bx, const void * GGML_RESTRICT vy, size_t by, int nrc);
+diff --git a/ggml/src/ggml-cuda/CMakeLists.txt b/ggml/src/ggml-cuda/CMakeLists.txt
+index 00d1156..31c1bb5 100644
+--- a/ggml/src/ggml-cuda/CMakeLists.txt
++++ b/ggml/src/ggml-cuda/CMakeLists.txt
+@@ -129,6 +129,15 @@ if (CUDAToolkit_FOUND)
+                              ${GGML_SOURCES_CUDA}
+                             )
+ 
++    option(GGML_CUDA_TU116_DP4A "Use DP4A for Turing MMQ on TU116" OFF)
++    option(GGML_CUDA_TU116_MMVQ "Enable the TU116 Q8_0 single-vector kernel" OFF)
++    if (GGML_CUDA_TU116_DP4A)
++        target_compile_definitions(ggml-cuda PRIVATE GGML_CUDA_TU116_DP4A)
++    endif()
++    if (GGML_CUDA_TU116_MMVQ)
++        target_compile_definitions(ggml-cuda PRIVATE GGML_CUDA_TU116_MMVQ)
++    endif()
++
+     target_link_libraries(ggml-cuda PRIVATE ${CMAKE_DL_LIBS})
+ 
+     if (GGML_CUDA_GRAPHS)
+diff --git a/ggml/src/ggml-cuda/ggml-cuda.cu b/ggml/src/ggml-cuda/ggml-cuda.cu
+index eeb6d07..fa82b0d 100644
+--- a/ggml/src/ggml-cuda/ggml-cuda.cu
++++ b/ggml/src/ggml-cuda/ggml-cuda.cu
+@@ -4749,6 +4749,14 @@ static int64_t get_op_batch_size(const ggml_tensor * op) {
+ static bool ggml_backend_cuda_device_offload_op(ggml_backend_dev_t dev, const ggml_tensor * op) {
+     ggml_backend_cuda_device_context * dev_ctx = (ggml_backend_cuda_device_context *) dev->context;
+ 
++#ifdef GGML_CUDA_TU116_DP4A
++    static const bool batch_override = ggml_cuda_env_set("GGML_OP_OFFLOAD_MIN_BATCH");
++    if (!batch_override && op->op == GGML_OP_MUL_MAT_ID &&
++            ggml_cuda_info().devices[dev_ctx->device].cc == GGML_CUDA_CC_TURING) {
++        // Copying host experts to the device dominates short prompt batches on TU116.
++        return get_op_batch_size(op) >= 96;
++    }
++#endif
+     return get_op_batch_size(op) >= dev_ctx->op_offload_min_batch_size;
+ }
+ 
+diff --git a/ggml/src/ggml-cuda/mmq.cu b/ggml/src/ggml-cuda/mmq.cu
+index e7ba229..d2e70bc 100644
+--- a/ggml/src/ggml-cuda/mmq.cu
++++ b/ggml/src/ggml-cuda/mmq.cu
+@@ -537,6 +537,10 @@ bool ggml_cuda_mmq_fusion_is_efficient(
+     const int    nsm   = ggml_cuda_info().devices[device].nsm;
+     const size_t smpbo = ggml_cuda_info().devices[device].smpbo;
+ 
++    if (ggml_cuda_mmq_use_tu116_dp4a(cc)) {
++        return false;
++    }
++
+     // Same tile width as ggml_cuda_mul_mat_q; the fused kernel has no fallback and writes I/2 output rows per tile.
+     const bool      fallback  = false;
+     const ggml_prec prec_src1 = ggml_cuda_mmq_get_prec_src1(type, prec_requested, cc);
+diff --git a/ggml/src/ggml-cuda/mmq.cuh b/ggml/src/ggml-cuda/mmq.cuh
+index 009ac67..9e18357 100644
+--- a/ggml/src/ggml-cuda/mmq.cuh
++++ b/ggml/src/ggml-cuda/mmq.cuh
+@@ -7,6 +7,19 @@
+ #include <climits>
+ #include <cstdint>
+ 
++#if defined(TURING_MMA_AVAILABLE) && !(defined(GGML_CUDA_TU116_DP4A) && __CUDA_ARCH__ == GGML_CUDA_CC_TURING)
++#define GGML_MMQ_TURING_MMA_AVAILABLE
++#endif
++
++static inline bool ggml_cuda_mmq_use_tu116_dp4a(int cc) {
++#ifdef GGML_CUDA_TU116_DP4A
++    return cc == GGML_CUDA_CC_TURING;
++#else
++    GGML_UNUSED(cc);
++    return false;
++#endif
++}
++
+ #define MMQ_DP4A_MAX_BATCH_SIZE 64 // Max. batch size to use for dp4a MMQ kernels when FP16 tensor cores are available.
+ #define MMQ_ITER_K             256
+ #define MMQ_ITER_K_FP4         512
+@@ -190,18 +203,18 @@ struct ggml_cuda_mmq_config {
+ 
+     // TODO transition all combinations of GPUs and quantizations to the MMA data layout.
+     __host__ int use_mma_data_layout(const int cc) const {
+-        if (amd_mfma_available(cc) || amd_wmma_available(cc) || turing_mma_available(cc)) {
++        if (amd_mfma_available(cc) || amd_wmma_available(cc) || (turing_mma_available(cc) && !ggml_cuda_mmq_use_tu116_dp4a(cc))) {
+             return true;
+         }
+         return false;
+     }
+ 
+     constexpr __device__ bool use_mma_data_layout() const {
+-#if defined(AMD_MFMA_AVAILABLE) || defined(AMD_WMMA_AVAILABLE) || defined(TURING_MMA_AVAILABLE)
++#if defined(AMD_MFMA_AVAILABLE) || defined(AMD_WMMA_AVAILABLE) || defined(GGML_MMQ_TURING_MMA_AVAILABLE)
+         return true;
+ #else
+         return false;
+-#endif // defined(AMD_MFMA_AVAILABLE) || defined(AMD_WMMA_AVAILABLE) || defined(TURING_MMA_AVAILABLE)
++#endif // defined(AMD_MFMA_AVAILABLE) || defined(AMD_WMMA_AVAILABLE) || defined(GGML_MMQ_TURING_MMA_AVAILABLE)
+     }
+ 
+ };
+@@ -252,6 +265,9 @@ static __host__ ggml_cuda_mmq_config ggml_cuda_mmq_get_config(const ggml_type ty
+         }
+         return ggml_cuda_mmq_get_config_rdna2(type, J, fallback);
+     }
++    if (ggml_cuda_mmq_use_tu116_dp4a(cc)) {
++        return ggml_cuda_mmq_get_config_pascal_dp4a(type, J, fallback);
++    }
+     if (blackwell_mma_available(cc)) {
+         // only src1 at Q4 uses the native FP4 config, higher precisions keep src1 at Q8_1
+         if (prec_src1 != GGML_PREC_Q4 && (type == GGML_TYPE_NVFP4 || type == GGML_TYPE_MXFP4)) {
+@@ -292,6 +308,8 @@ static constexpr __device__ ggml_cuda_mmq_config ggml_cuda_mmq_get_config(ggml_t
+         return ggml_cuda_mmq_get_config_ampere(type, J, fallback);
+     }
+     return ggml_cuda_mmq_get_config_blackwell(type, J, fallback);
++#elif defined(GGML_CUDA_TU116_DP4A) && __CUDA_ARCH__ == GGML_CUDA_CC_TURING
++    return ggml_cuda_mmq_get_config_pascal_dp4a(type, J, fallback);
+ #elif !defined(GGML_USE_MUSA) && __CUDA_ARCH__ >= GGML_CUDA_CC_VOLTA
+     return ggml_cuda_mmq_get_config_ampere(type, J, fallback);
+ #elif !defined(GGML_USE_MUSA) && __CUDA_ARCH__ >= GGML_CUDA_CC_DP4A
+@@ -458,9 +476,22 @@ static __device__ __forceinline__ const block_t * ggml_cuda_mmq_x_row(
+     }
+ }
+ 
++#include "vecdotq.cuh"
++#include "mma.cuh"
++
++#if defined(TURING_MMA_AVAILABLE) && !defined(GGML_MMQ_TURING_MMA_AVAILABLE)
++#undef TURING_MMA_AVAILABLE
++#define GGML_MMQ_RESTORE_TURING_MMA
++#endif
++
+ #include "mmq-load-tiles.cuh"
+ #include "mmq-vec-dot.cuh"
+ 
++#ifdef GGML_MMQ_RESTORE_TURING_MMA
++#define TURING_MMA_AVAILABLE
++#undef GGML_MMQ_RESTORE_TURING_MMA
++#endif
++
+ template <ggml_type type, int J, bool fallback, ggml_prec prec_src1> static __device__ __forceinline__ void ggml_cuda_mmq_write_back_dp4a(
+         const float * __restrict__ sum, const int32_t * __restrict__ ids_dst, float * __restrict__ dst,
+         const float * __restrict__ y_scale, const int stride, const int i_max, const int j_sup,
+@@ -1057,11 +1088,11 @@ static __global__ void mul_mat_q(
+         const uint3 sample_ratio, const uint3 nsamples_y, const int stride_sample_x, const int stride_sample_y, const int stride_sample_dst,
+         const uint3 ntj, const uint3 ntizw) {
+ 
+-#ifdef TURING_MMA_AVAILABLE
++#ifdef GGML_MMQ_TURING_MMA_AVAILABLE
+     constexpr bool fusion_available = true;
+ #else
+     constexpr bool fusion_available = false;
+-#endif // TURING_MMA_AVAILABLE
++#endif // GGML_MMQ_TURING_MMA_AVAILABLE
+ #ifdef BLACKWELL_MMA_AVAILABLE
+     constexpr bool native_fp4_available = true;
+ #else
+diff --git a/ggml/src/ggml-cuda/mmvq.cu b/ggml/src/ggml-cuda/mmvq.cu
+index b5ad3f5..49cbef0 100644
+--- a/ggml/src/ggml-cuda/mmvq.cu
++++ b/ggml/src/ggml-cuda/mmvq.cu
+@@ -4,6 +4,7 @@
+ #include "vecdotq.cuh"
+ 
+ #include <cstdint>
++#include <cstdlib>
+ #include <type_traits>
+ 
+ // only enabled on DGX Spark, where it is a gain on every type below. On the higher-bandwidth parts the kernel
+@@ -1432,6 +1433,43 @@ static void mul_mat_vec_q_switch_ncols_dst(
+             GGML_ABORT("fatal error");
+     }
+ }
++#ifdef GGML_CUDA_TU116_MMVQ
++template<int rows_per_block>
++static __global__ void mul_mat_vec_q8_0_warp_rows(
++        const block_q8_0 * __restrict__ x, const block_q8_1 * __restrict__ y,
++        float * __restrict__ dst, int nrows, int nblocks, int stride_row) {
++    const int row = rows_per_block*blockIdx.x + threadIdx.y;
++    if (row >= nrows) {
++        return;
++    }
++
++    constexpr int warp_size = 32;
++    constexpr int vdr = VDR_Q8_0_Q8_1_MMVQ;
++    constexpr int lanes_per_quant_block = ggml_cuda_type_traits<GGML_TYPE_Q8_0>::qi/vdr;
++    const int lane = threadIdx.x;
++    const int iqs = vdr*(lane % lanes_per_quant_block);
++    const block_q8_0 * x_row = x + size_t(row)*stride_row;
++    float sum = 0.0f;
++
++    for (int block = lane/lanes_per_quant_block; block < nblocks; block += warp_size/lanes_per_quant_block) {
++        sum += vec_dot_q8_0_q8_1(x_row, y + block, block, iqs);
++    }
++
++    sum = warp_reduce_sum<warp_size>(sum);
++    if (lane == 0) {
++        dst[row] = sum;
++    }
++}
++
++template<int rows_per_block>
++static void launch_q8_0_warp_rows(const void * x, const void * y, float * dst, int nrows, int ncols, int stride_row, cudaStream_t stream) {
++    const dim3 block(32, rows_per_block);
++    const int grid = 1 + (nrows - 1)/rows_per_block;
++    mul_mat_vec_q8_0_warp_rows<rows_per_block><<<grid, block, 0, stream>>>(
++            static_cast<const block_q8_0 *>(x), static_cast<const block_q8_1 *>(y), dst, nrows, ncols/QK8_0, stride_row);
++}
++#endif
++
+ static void mul_mat_vec_q_switch_type(
+         const void * vx, const ggml_type type_x, const void * vy, const int32_t * ids, const ggml_cuda_mm_fusion_args_device fusion, float * dst,
+         const int ncols_x, const int nrows_x, const int ncols_dst,
+@@ -1440,6 +1478,25 @@ static void mul_mat_vec_q_switch_type(
+         const int stride_channel_x, const int stride_channel_y, const int stride_channel_dst,
+         const int nsamples_x, const int nsamples_dst, const int stride_sample_x, const int stride_sample_y, const int stride_sample_dst,
+         const int ids_stride, cudaStream_t stream) {
++#ifdef GGML_CUDA_TU116_MMVQ
++    if (type_x == GGML_TYPE_Q8_0 && !ids && ncols_dst == 1 && nrows_x >= 256 &&
++            nchannels_x == 1 && nchannels_y == 1 && nchannels_dst == 1 && nsamples_x == 1 && nsamples_dst == 1 &&
++            !fusion.gate && !fusion.x_bias && !fusion.gate_bias && !fusion.shared_up &&
++            ggml_cuda_info().devices[ggml_cuda_get_device()].cc == GGML_CUDA_CC_TURING) {
++        static const int rows = [] {
++            const char * value = std::getenv("GGML_CUDA_TU116_Q8_ROWS");
++            return value ? std::atoi(value) : 4;
++        }();
++        if (rows == 4) {
++            launch_q8_0_warp_rows<4>(vx, vy, dst, nrows_x, ncols_x, stride_row_x, stream);
++            return;
++        }
++        if (rows == 8) {
++            launch_q8_0_warp_rows<8>(vx, vy, dst, nrows_x, ncols_x, stride_row_x, stream);
++            return;
++        }
++    }
++#endif
+     switch (type_x) {
+         case GGML_TYPE_Q1_0:
+             mul_mat_vec_q_switch_ncols_dst<GGML_TYPE_Q1_0>
+diff --git a/src/llama-graph.cpp b/src/llama-graph.cpp
+index 8b8c27c..5bd819c 100644
+--- a/src/llama-graph.cpp
++++ b/src/llama-graph.cpp
+@@ -1986,10 +1986,18 @@ ggml_tensor * llm_graph_context::build_lora_mm_id(
+     ggml_tensor * x_s = get_input_scale(w);
+     // as in build_lora_mm: the folded weight reads the transformed input, the LoRA delta reads `cur`
+     ggml_tensor * cur_mm = build_hadamard_input(w, cur);
++    ggml_tensor * experts = w;
++    if (slots != nullptr) {
++        if (cached) {
++            experts = moe_cache->get_experts(w);
++        } else if (slots->ne[1] == 1) {
++            experts = moe_cache->get_cpu_experts(w);
++        }
++    }
+     // the experts in the MoE cache are selected by their slots
+     ggml_tensor * res = slots == nullptr ?
+         ggml_mul_mat_id_ext(ctx0, w, cur_mm, ids, w_s, x_s) :
+-        ggml_mul_mat_id_ext(ctx0, cached ? moe_cache->get_experts(w) : w, cur_mm, slots,
++        ggml_mul_mat_id_ext(ctx0, experts, cur_mm, slots,
+             w_s ? (cached ? moe_cache->get_scales(w, LLAMA_MOE_CACHE_SCALE_WEIGHT) : w_s) : nullptr,
+             x_s ? (cached ? moe_cache->get_scales(w, LLAMA_MOE_CACHE_SCALE_INPUT)  : x_s) : nullptr);
+ 
+diff --git a/src/llama-moe-cache.cpp b/src/llama-moe-cache.cpp
+index 93184e4..e9f00cf 100644
+--- a/src/llama-moe-cache.cpp
++++ b/src/llama-moe-cache.cpp
+@@ -30,6 +30,7 @@
+ #endif
+ 
+ #if defined(__linux__)
++#include <sys/mman.h>
+ #include <unistd.h>
+ #elif defined(__APPLE__) && TARGET_OS_IOS
+ #include <fcntl.h>
+@@ -243,7 +244,7 @@ struct moe_cache_lru {
+     // returns false if the ids select more distinct experts than there are slots
+     template <typename F>
+     bool plan(int32_t il, const int32_t * ids, size_t n_ids, int64_t n_tokens, int32_t n_used, int32_t n_zero, F && n_cpu,
+-            std::vector<fill> & fills, std::vector<fill> & cpu, size_t & n_hit) {
++            std::vector<fill> & fills, std::vector<fill> & cpu, size_t & n_hit, float admission_crf) {
+         fills.clear();
+         cpu.clear();
+         n_hit = 0;
+@@ -281,13 +282,24 @@ struct moe_cache_lru {
+ 
+         // the misses with the lowest CRF are left to the CPU, a miss that keeps being used gains CRF and enters the cache
+         // all misses are used at the same clock, so their CRF compare without decay
+-        const size_t n_c = std::min(n_cpu(misses.size()), misses.size());
+-        if (n_c > 0) {
++        size_t n_c = std::min(n_cpu(misses.size()), misses.size());
++        const bool filter_admission = admission_crf > 0.0f && n_tokens == 1 && n_c < misses.size();
++        if (n_c > 0 || filter_admission) {
+             std::sort(misses.begin(), misses.end(), [&](int32_t a, int32_t b) {
+                 const float crf_a = crf[make_key(il, a)];
+                 const float crf_b = crf[make_key(il, b)];
+                 return crf_a != crf_b ? crf_a < crf_b : a < b;
+             });
++        }
++        if (filter_admission) {
++            const int32_t incumbent = key_of[victim(il)];
++            const float threshold = incumbent < 0 ? admission_crf :
++                std::max(admission_crf, crf[incumbent]*decay(clock[key_layer(incumbent)] - last_use[incumbent]));
++            while (n_c < misses.size() && crf[make_key(il, misses[n_c])] < threshold) {
++                ++n_c;
++            }
++        }
++        if (n_c > 0) {
+             GGML_ASSERT((size_t) n_tokens*n_used == n_ids);
+             token_zero.assign(n_tokens, 0);
+             size_t n_keep = n_c;
+@@ -944,6 +956,7 @@ struct llama_moe_cache::impl {
+         ggml_context_ptr ctx;
+         ggml_backend_buffer_ptr buf;
+         size_t buf_size = 0;
++        ggml_backend_buffer_ptr decode_staging;
+     };
+ 
+     // layers of the same device with the same expert tensor layout share the banks and the LRU of a group
+@@ -982,7 +995,9 @@ struct llama_moe_cache::impl {
+         int32_t ig = -1;                    // -1 if the layer is not cached
+         ggml_tensor * slot_map = nullptr;   // I32 [1, n_expert] in host memory
+         ggml_tensor * slot_map_cpu = nullptr; // looked up in place of slot_map by the graphs with a CPU part, if cpu_share > 0, its data is not used
++        ggml_tensor * slot_map_cpu_skip = nullptr;
+         ggml_tensor * cpu_map  = nullptr;   // I32 [1, n_expert] in host memory, if cpu_share > 0
++        ggml_tensor * cpu_ids  = nullptr;   // I32 route for one token, written by the host lookup
+         std::vector<int32_t> cpu_experts;   // experts set in cpu_map
+         uint32_t cpu_acc = 0;               // fraction of a miss carried over to the next plan, in 1/65536
+         int32_t n_used = 0;                 // experts selected per token by the graph, set by build_lookup
+@@ -1028,6 +1043,8 @@ struct llama_moe_cache::impl {
+     float    cpu_share = 0.0f;
+     uint32_t cpu_share_q = 0; // cpu_share in 1/65536, integer so that a simulator can reproduce the rounding
+     int32_t  n_zero    = 0; // zero slots per group
++    bool skip_gpu_misses = false;
++    bool compact_cpu_ids = false;
+ 
+     std::unique_ptr<moe_cache_reader> reader;
+     std::vector<moe_cache_reader::range> uploads;
+@@ -1041,6 +1058,12 @@ struct llama_moe_cache::impl {
+     ggml_backend_buffer_ptr buf_host;
+     size_t buf_host_size = 0;
+ 
++    // Optional private copies for the single-token CPU expert matmuls.
++    std::unique_ptr<void, decltype(&std::free)> cpu_weight_storage { nullptr, std::free };
++    ggml_context_ptr cpu_weight_ctx;
++    ggml_backend_buffer_ptr cpu_weight_buf;
++    std::unordered_map<const ggml_tensor *, ggml_tensor *> cpu_weights;
++
+     // views used by copy_experts
+     ggml_context_ptr ctx_views;
+ 
+@@ -1117,6 +1140,10 @@ struct llama_moe_cache::impl {
+         // with misses on the CPU, the n_zero slots after the cached ones stay zero: the device computes these misses as zero
+         // one extra slot at the end, CUDA MMQ can read past the last expert
+         n_zero = cpu_share > 0.0f ? std::min<int32_t>(n_expert_used, 64) : 0;
++        const char * env_skip_gpu_misses = std::getenv("LLAMA_MOE_CACHE_SKIP_GPU_MISSES");
++        skip_gpu_misses = env_skip_gpu_misses != nullptr && std::atoi(env_skip_gpu_misses) != 0;
++        const char * env_compact_cpu_ids = std::getenv("LLAMA_MOE_CACHE_COMPACT_CPU_IDS");
++        compact_cpu_ids = env_compact_cpu_ids != nullptr && std::atoi(env_compact_cpu_ids) != 0;
+         auto alloc_size = [&](const group & g, int32_t n_slots) {
+             const size_t alignment = ggml_backend_buft_get_alignment(devices[g.id].buft);
+             size_t res = 0;
+@@ -1198,7 +1225,7 @@ struct llama_moe_cache::impl {
+                 n_scales += std::count_if(rows.begin(), rows.end(), [](int64_t r) { return r > 0; });
+             }
+             n_tensors[g.id] += (g.ref.size() + n_scales)*(1 + g.layers.size()) + g.n_scalar;
+-            n_tensors_host  += g.layers.size()*(n_zero > 0 ? 3 : 1); // slot maps and CPU map
++            n_tensors_host  += g.layers.size()*(n_zero > 0 ? 3 + int(skip_gpu_misses) + int(compact_cpu_ids) : 1);
+         }
+         if (n_tensors_host == 0) {
+             throw std::runtime_error("MoE cache is too small to hold the experts of one token");
+@@ -1292,9 +1319,20 @@ struct llama_moe_cache::impl {
+                     ggml_format_name(l.slot_map_cpu, "moe_cache.slot_map_cpu-%d", il);
+                     layer_of[l.slot_map_cpu] = { il, true };
+                     buf_host_size += GGML_PAD(ggml_nbytes(l.slot_map_cpu), alignment_host);
++                    if (skip_gpu_misses) {
++                        l.slot_map_cpu_skip = ggml_new_tensor_2d(ctx_host.get(), GGML_TYPE_I32, 1, g.ref[0]->ne[2]);
++                        ggml_format_name(l.slot_map_cpu_skip, "moe_cache.slot_map_cpu_skip-%d", il);
++                        layer_of[l.slot_map_cpu_skip] = { il, true };
++                        buf_host_size += GGML_PAD(ggml_nbytes(l.slot_map_cpu_skip), alignment_host);
++                    }
+                     l.cpu_map = ggml_new_tensor_2d(ctx_host.get(), GGML_TYPE_I32, 1, g.ref[0]->ne[2]);
+                     ggml_format_name(l.cpu_map, "moe_cache.cpu_map-%d", il);
+                     buf_host_size += GGML_PAD(ggml_nbytes(l.cpu_map), alignment_host);
++                    if (compact_cpu_ids) {
++                        l.cpu_ids = ggml_new_tensor_1d(ctx_host.get(), GGML_TYPE_I32, n_expert_used);
++                        ggml_format_name(l.cpu_ids, "moe_cache.cpu_ids-%d", il);
++                        buf_host_size += GGML_PAD(ggml_nbytes(l.cpu_ids), alignment_host);
++                    }
+                 }
+             }
+             devices[g.id].buf_size += alloc_size(g, g.n_slots);
+@@ -1316,6 +1354,21 @@ struct llama_moe_cache::impl {
+             ggml_backend_buffer_clear(buf_host.get(), 0xff); // the CPU maps are -1
+             buf_host_size = ggml_backend_buffer_get_size(buf_host.get());
+ 
++            const char * pinned_decode = std::getenv("LLAMA_MOE_CACHE_PINNED_DECODE");
++            if (pinned_decode != nullptr && std::atoi(pinned_decode) != 0) {
++                for (device & d : devices) {
++                    const auto dev = ggml_backend_get_device(d.backend);
++                    const auto reg = ggml_backend_dev_backend_reg(dev);
++                    const auto host_type = ggml_backend_dev_host_buffer_type(dev);
++                    if (d.buf && host_type && reg && std::strcmp(ggml_backend_reg_name(reg), "CUDA") == 0) {
++                        d.decode_staging.reset(ggml_backend_buft_alloc_buffer(host_type, 8ull*1024*1024));
++                        if (d.decode_staging && ggml_backend_buffer_get_type(d.decode_staging.get()) != host_type) {
++                            d.decode_staging.reset();
++                        }
++                    }
++                }
++            }
++
+             // zero and unfilled slots keep a unit input scale: activations are divided by it
+             for (group & g : groups) {
+                 for (const auto & banks : g.scale_banks) {
+@@ -1475,9 +1528,99 @@ struct llama_moe_cache::impl {
+                     }
+                 }
+             }
++            init_cpu_decode_weights();
+         }
+     }
+ 
++    void init_cpu_decode_weights() {
++#if defined(__linux__) && defined(MADV_HUGEPAGE) && defined(MADV_NOHUGEPAGE)
++        const char * mode = std::getenv("LLAMA_MOE_CPU_WEIGHT_PAGES");
++        const char * repack_env = std::getenv("LLAMA_MOE_CPU_REPACK_Q4");
++        const bool repack = repack_env != nullptr && std::atoi(repack_env) != 0;
++        if ((mode == nullptr && !repack) || n_zero == 0) {
++            return;
++        }
++        const bool huge = mode != nullptr && std::strcmp(mode, "2m") == 0;
++        if (mode != nullptr && !huge && std::strcmp(mode, "4k") != 0) {
++            throw std::runtime_error("LLAMA_MOE_CPU_WEIGHT_PAGES must be 2m or 4k");
++        }
++
++        ggml_backend_buffer_type_t buft = ggml_backend_cpu_buffer_type();
++        if (repack) {
++            const auto dev = ggml_backend_dev_by_type(GGML_BACKEND_DEVICE_TYPE_CPU);
++            const auto reg = ggml_backend_dev_backend_reg(dev);
++            const auto extra_bufts = reinterpret_cast<ggml_backend_dev_get_extra_bufts_t>(
++                    ggml_backend_reg_get_proc_address(reg, "ggml_backend_dev_get_extra_bufts"));
++            auto * extra = extra_bufts ? extra_bufts(dev) : nullptr;
++            while (extra && *extra && std::strcmp(ggml_backend_buft_name(*extra), "CPU_REPACK") != 0) {
++                ++extra;
++            }
++            if (!extra || !*extra) {
++                throw std::runtime_error("CPU repack buffer type is unavailable");
++            }
++            buft = *extra;
++        }
++
++        const size_t alignment = ggml_backend_buft_get_alignment(buft);
++        std::vector<const ggml_tensor *> weights;
++        std::unordered_set<const ggml_tensor *> seen;
++        size_t bytes = 0;
++        for (const layer & l : layers) {
++            if (l.cpu_map == nullptr) {
++                continue;
++            }
++            for (const ggml_tensor * w : l.experts) {
++                if (repack && (w->type != GGML_TYPE_Q4_K || w->ne[1] % 8 != 0)) {
++                    continue;
++                }
++                if (w->data && ggml_is_contiguous(w) && seen.insert(w).second) {
++                    weights.push_back(w);
++                    bytes += GGML_PAD(ggml_backend_buft_get_alloc_size(buft, w), alignment);
++                }
++            }
++        }
++        if (weights.empty()) {
++            return;
++        }
++
++        if (repack) {
++            cpu_weight_buf.reset(ggml_backend_buft_alloc_buffer(buft, bytes));
++        } else {
++            constexpr size_t huge_page = 2 * 1024 * 1024;
++            const size_t mapped_bytes = GGML_PAD(bytes, huge_page);
++            void * data = nullptr;
++            if (posix_memalign(&data, huge_page, mapped_bytes) != 0) {
++                throw std::runtime_error("failed to allocate CPU MoE weight pages");
++            }
++            cpu_weight_storage.reset(data);
++            if (madvise(data, mapped_bytes, huge ? MADV_HUGEPAGE : MADV_NOHUGEPAGE) != 0) {
++                throw std::runtime_error("failed to advise CPU MoE weight page size");
++            }
++            cpu_weight_buf.reset(ggml_backend_cpu_buffer_from_ptr(data, bytes));
++        }
++        if (!cpu_weight_buf) {
++            throw std::runtime_error("failed to allocate CPU MoE decode weights");
++        }
++        cpu_weight_ctx.reset(ggml_init({ weights.size()*ggml_tensor_overhead(), nullptr, true }));
++        if (!cpu_weight_ctx) {
++            throw std::runtime_error("failed to allocate CPU MoE weight tensor metadata");
++        }
++        ggml_backend_buffer_set_usage(cpu_weight_buf.get(), GGML_BACKEND_BUFFER_USAGE_WEIGHTS);
++        ggml_tallocr allocator = ggml_tallocr_new(cpu_weight_buf.get());
++        for (const ggml_tensor * source : weights) {
++            ggml_tensor * copy = ggml_dup_tensor(cpu_weight_ctx.get(), source);
++            ggml_set_name(copy, source->name);
++            if (ggml_tallocr_alloc(&allocator, copy) != GGML_STATUS_SUCCESS) {
++                throw std::runtime_error("failed to allocate a CPU MoE weight tensor");
++            }
++            ggml_backend_tensor_set(copy, source->data, 0, ggml_nbytes(source));
++            cpu_weights.emplace(source, copy);
++        }
++        LLAMA_LOG_INFO("%s: copied %zu tensors (%.2f MiB) for CPU MoE decode, layout: %s\n",
++                __func__, weights.size(), bytes / 1048576.0, repack ? "Q4_K repack" : mode);
++#endif
++    }
++
+     // the device that caches layer il
+     ggml_backend_t backend(int32_t il) const {
+         return devices[groups[layers[il].ig].id].backend;
+@@ -1726,7 +1869,7 @@ struct llama_moe_cache::impl {
+ 
+     // the slot map of layer il, if its experts can be read from the cache for n_tokens tokens, nullptr otherwise
+     // cpu_part: the graph computes the misses in the CPU map of the layer (see get_cpu_map)
+-    ggml_tensor * get_slot_map(int32_t il, int64_t n_tokens, int64_t n_expert_used, bool cpu_part) const {
++    ggml_tensor * get_slot_map(int32_t il, int64_t n_tokens, int64_t n_expert_used, bool cpu_part, bool skip_misses) const {
+         if (il < 0 || il >= (int32_t) layers.size() || layers[il].ig < 0) {
+             return nullptr;
+         }
+@@ -1737,6 +1880,10 @@ struct llama_moe_cache::impl {
+             return nullptr;
+         }
+         GGML_ASSERT(!cpu_part || l.slot_map_cpu != nullptr);
++        if (skip_misses) {
++            GGML_ASSERT(l.slot_map_cpu_skip != nullptr);
++            return l.slot_map_cpu_skip;
++        }
+         return cpu_part ? l.slot_map_cpu : l.slot_map;
+     }
+ 
+@@ -1856,8 +2003,18 @@ struct llama_moe_cache::impl {
+         const int64_t n_tokens = ggml_nelements(sel)/n_used;
+ 
+         ids.resize(ggml_nelements(sel));
+-        ggml_backend_tensor_get_async(backend, sel, ids.data(), 0, ggml_nbytes(sel));
++        ggml_backend_buffer_t staging = n_tokens == 1 ? devices[g.id].decode_staging.get() : nullptr;
++        const size_t stage_size = staging ? ggml_backend_buffer_get_size(staging) : 0;
++        const size_t slot_bytes = ggml_nbytes(l.slot_map);
++        const size_t routing_space = GGML_PAD(std::max(slot_bytes, ggml_nbytes(sel)), 64);
++        auto * stage = stage_size >= routing_space ? (uint8_t *) ggml_backend_buffer_get_base(staging) : nullptr;
++        void * route = stage != nullptr ? stage : static_cast<void *>(ids.data());
++        // The GPU stream has already consumed the previous layer's staging data when this read finishes.
++        ggml_backend_tensor_get_async(backend, sel, route, 0, ggml_nbytes(sel));
+         ggml_backend_synchronize(backend);
++        if (stage) {
++            memcpy(ids.data(), route, ggml_nbytes(sel));
++        }
+ 
+         if (trace != nullptr) {
+             write_trace(il, n_used);
+@@ -1871,7 +2028,13 @@ struct llama_moe_cache::impl {
+             return (size_t) (acc >> 16);
+         };
+         size_t n_hit = 0;
+-        if (!g.lru.plan(il, ids.data(), ids.size(), n_tokens, n_used, n_zero, n_cpu, fills, cpu, n_hit)) {
++        static const float admission_min = [] {
++            const char * env = std::getenv("LLAMA_MOE_CACHE_ADMISSION_CRF");
++            const float value = env == nullptr ? 0.0f : std::strtof(env, nullptr);
++            return std::isfinite(value) && value > 0.0f ? value : 0.0f;
++        }();
++        const float admission_crf = share_q > 0 ? admission_min : 0.0f;
++        if (!g.lru.plan(il, ids.data(), ids.size(), n_tokens, n_used, n_zero, n_cpu, fills, cpu, n_hit, admission_crf)) {
+             GGML_ABORT("the MoE cache is too small for the experts selected in layer %d", il);
+         }
+         if (has_cpu) {
+@@ -1884,10 +2047,17 @@ struct llama_moe_cache::impl {
+                 cpu_map[f.expert] = f.expert;
+                 l.cpu_experts.push_back(f.expert);
+             }
++            if (n_tokens == 1 && l.cpu_ids != nullptr && n_used <= l.cpu_ids->ne[0]) {
++                auto * cpu_ids = (int32_t *) l.cpu_ids->data;
++                for (int32_t i = 0; i < n_used; ++i) {
++                    cpu_ids[i] = cpu_map[ids[i]];
++                }
++            }
+         }
+ 
+         // upload the missing experts, consecutive experts going to consecutive slots are uploaded together
+         size_t bytes = 0;
++        size_t staged = stage ? routing_space : 0;
+         for (size_t ip = 0; ip < l.experts.size(); ++ip) {
+             const ggml_tensor * w    = l.experts[ip];
+             ggml_tensor       * bank = g.banks[ip];
+@@ -1901,6 +2071,10 @@ struct llama_moe_cache::impl {
+                 const uint8_t * src = (const uint8_t *) w->data + fills[i].expert*expert_size;
+                 if (use_reader) {
+                     uploads.push_back({ bank, fills[i].slot*expert_size, src, n*expert_size });
++                } else if (stage && !pins.has(w) && n*expert_size <= stage_size - staged) {
++                    memcpy(stage + staged, src, n*expert_size);
++                    ggml_backend_tensor_set_async(backend, bank, stage + staged, fills[i].slot*expert_size, n*expert_size);
++                    staged += n*expert_size;
+                 } else {
+                     ggml_backend_tensor_set_async(backend, bank, src, fills[i].slot*expert_size, n*expert_size);
+                 }
+@@ -1928,8 +2102,23 @@ struct llama_moe_cache::impl {
+         st.cpu    += cpu.size();
+         st.bytes  += bytes;
+ 
+-        // the next copy synchronizes the backend before it changes the slot map again
+-        ggml_backend_tensor_set_async(backend, dst, l.slot_map->data, 0, ggml_nbytes(l.slot_map));
++        // The next copy synchronizes the backend before it changes the slot map again.
++        const void * host_slots = l.slot_map->data;
++        if (src == l.slot_map_cpu_skip) {
++            GGML_ASSERT(has_cpu && n_tokens == 1);
++            auto * staging = static_cast<int32_t *>(l.slot_map_cpu_skip->data);
++            std::copy_n(g.lru.slot_map[il], g.lru.n_expert, staging);
++            for (const auto & f : cpu) {
++                staging[f.expert] = -1; // CUDA MMVQ skips the experts computed by the CPU.
++            }
++            host_slots = staging;
++        }
++        if (stage) {
++            // Keep the small slot-map transfer asynchronous as well, so it cannot drain queued uploads.
++            memcpy(stage, host_slots, slot_bytes);
++            host_slots = stage;
++        }
++        ggml_backend_tensor_set_async(backend, dst, host_slots, 0, slot_bytes);
+ 
+         return true;
+     }
+@@ -1964,6 +2153,11 @@ ggml_tensor * llama_moe_cache::get_experts(const ggml_tensor * w) const {
+     return pimpl->get_experts(w);
+ }
+ 
++ggml_tensor * llama_moe_cache::get_cpu_experts(ggml_tensor * w) const {
++    const auto it = pimpl->cpu_weights.find(w);
++    return it != pimpl->cpu_weights.end() ? it->second : w;
++}
++
+ llama_moe_cache_lookup llama_moe_cache::build_lookup(const llm_graph_context & g, const llama_moe_cache_layer & layer, ggml_tensor * selected_experts) const {
+     const int32_t il = layer.il;
+     ggml_context * ctx0 = g.ctx0;
+@@ -1981,8 +2175,18 @@ llama_moe_cache_lookup llama_moe_cache::build_lookup(const llm_graph_context & g
+         cpu_part = cpu_part && !(w != nullptr && g.hdmd != nullptr && g.hdmd->rot.count(w) > 0);
+     }
+ 
+-    ggml_tensor * cpu_map  = cpu_part ? pimpl->get_cpu_map(il, selected_experts->ne[1]) : nullptr;
+-    ggml_tensor * slot_map = pimpl->get_slot_map(il, selected_experts->ne[1], selected_experts->ne[0], cpu_map != nullptr);
++    ggml_tensor * cpu_map = cpu_part ? pimpl->get_cpu_map(il, selected_experts->ne[1]) : nullptr;
++    bool skip_misses = pimpl->skip_gpu_misses && cpu_map != nullptr && !layer.biases && selected_experts->ne[1] == 1;
++    if (skip_misses) {
++        const auto reg = ggml_backend_dev_backend_reg(ggml_backend_get_device(pimpl->backend(il)));
++        skip_misses = reg != nullptr && std::strcmp(ggml_backend_reg_name(reg), "CUDA") == 0;
++        for (ggml_tensor * w : { layer.up_exps, layer.gate_exps, layer.down_exps, layer.gate_up_exps }) {
++            if (w != nullptr) {
++                skip_misses = skip_misses && ggml_is_quantized(w->type) && !g.get_weight_scale(w) && !g.get_input_scale(w);
++            }
++        }
++    }
++    ggml_tensor * slot_map = pimpl->get_slot_map(il, selected_experts->ne[1], selected_experts->ne[0], cpu_map != nullptr, skip_misses);
+     if (slot_map == nullptr) {
+         return {};
+     }
+@@ -2072,8 +2276,14 @@ llama_moe_cache_lookup llama_moe_cache::build_lookup(const llm_graph_context & g
+     // the misses computed from the host experts, read after the lookup has picked them
+     ggml_tensor * cpu_ids = nullptr;
+     if (cpu_map != nullptr) {
+-        cpu_ids = ggml_get_rows(ctx0, cpu_map, ids); // [1, n_expert_used*n_tokens]
+-        cpu_ids = ggml_reshape_2d(ctx0, cpu_ids, selected_experts->ne[0], selected_experts->ne[1]);
++        ggml_tensor * compact = pimpl->layers[il].cpu_ids;
++        if (compact != nullptr && selected_experts->ne[1] == 1 && selected_experts->ne[0] <= compact->ne[0]) {
++            // The preceding host cache lookup already downloaded these ids and populated the CPU route.
++            cpu_ids = ggml_view_2d(ctx0, compact, selected_experts->ne[0], 1, compact->nb[1], 0);
++        } else {
++            cpu_ids = ggml_get_rows(ctx0, cpu_map, ids); // [1, n_expert_used*n_tokens]
++            cpu_ids = ggml_reshape_2d(ctx0, cpu_ids, selected_experts->ne[0], selected_experts->ne[1]);
++        }
+     }
+ 
+     return { il, ggml_reshape_2d(ctx0, slots, selected_experts->ne[0], selected_experts->ne[1]), cpu_ids };
+@@ -2138,6 +2348,9 @@ std::map<ggml_backend_buffer_type_t, size_t> llama_moe_cache::memory_breakdown()
+     if (pimpl->buf_host) {
+         res[ggml_backend_buffer_get_type(pimpl->buf_host.get())] += pimpl->buf_host_size;
+     }
++    if (pimpl->cpu_weight_buf) {
++        res[ggml_backend_buffer_get_type(pimpl->cpu_weight_buf.get())] += ggml_backend_buffer_get_size(pimpl->cpu_weight_buf.get());
++    }
+     if (pimpl->reader) {
+         for (const auto & [backend, st] : pimpl->reader->stages) {
+             res[ggml_backend_buffer_get_type(st.buf.get())] += ggml_backend_buffer_get_size(st.buf.get());
+diff --git a/src/llama-moe-cache.h b/src/llama-moe-cache.h
+index 781d413..2fdb4b3 100644
+--- a/src/llama-moe-cache.h
++++ b/src/llama-moe-cache.h
+@@ -54,6 +54,7 @@ public:
+ 
+     // the experts of w in the cache, nullptr if w is not cached
+     ggml_tensor * get_experts(const ggml_tensor * w) const;
++    ggml_tensor * get_cpu_experts(ggml_tensor * w) const;
+ 
+     // the graph of a MoE layer, built by llm_graph_context::build_moe_ffn in two steps:
+ 
+diff --git a/src/models/qwen4exp.cpp b/src/models/qwen4exp.cpp
+index 29950e3..5433747 100644
+--- a/src/models/qwen4exp.cpp
++++ b/src/models/qwen4exp.cpp
+@@ -5,7 +5,9 @@
+ 
+ #include <algorithm>
+ #include <cinttypes>
++#include <cstdlib>
+ #include <cstring>
++#include <iterator>
+ 
+ // bad metadata must be catchable: GGML_ASSERT aborts the whole process
+ static void qwen4exp_require_nonzero(const llama_model_loader & ml, llm_kv kid, uint32_t value) {
+@@ -1353,6 +1355,7 @@ ggml_tensor * llama_model_qwen4exp::graph::build_layer_ffn(ggml_tensor * cur, co
+         return cur;
+     }
+ 
++    const int moe_start = ggml_graph_n_nodes(gf);
+     ggml_tensor * moe_out =
+         build_moe_ffn(cur,
+             model.layers[il].ffn_gate_inp,
+@@ -1388,6 +1391,39 @@ ggml_tensor * llama_model_qwen4exp::graph::build_layer_ffn(ggml_tensor * cur, co
+         ffn_shexp = ggml_mul(ctx0, ffn_shexp, shared_gate);
+         cb(ffn_shexp, "ffn_shexp_gated", il);
+ 
++        static const bool overlap_shared = [] {
++            const char * value = std::getenv("LLAMA_MOE_CACHE_OVERLAP_SHARED");
++            return value != nullptr && std::atoi(value) != 0;
++        }();
++        if (overlap_shared && cur->ne[1] == 1 && cparams.cb_eval == nullptr) {
++            const int shared_start = ggml_graph_n_nodes(gf);
++            ggml_tensor ** nodes = ggml_graph_nodes(gf);
++            const auto cpu_expert = [&](const ggml_tensor * node) {
++                if (node->op != GGML_OP_MUL_MAT_ID) {
++                    return false;
++                }
++                const ggml_tensor * ids = node->src[2]->view_src;
++                return ids != nullptr && std::strncmp(ids->name, "moe_cache.cpu_ids-", sizeof("moe_cache.cpu_ids-") - 1) == 0;
++            };
++            const int cpu_start = std::find_if(nodes + moe_start, nodes + shared_start, cpu_expert) - nodes;
++            if (cpu_start < shared_start) {
++                // Submit the shared GPU expert with the cached experts before starting the CPU experts.
++                ggml_build_forward_expand(gf, ffn_shexp);
++                const int shared_end = ggml_graph_n_nodes(gf);
++                const auto crossed = [&](const ggml_tensor * input) {
++                    return std::find(nodes + cpu_start, nodes + shared_start, input) != nodes + shared_start;
++                };
++                bool independent = true;
++                for (int i = shared_start; i < shared_end && independent; ++i) {
++                    independent = !crossed(nodes[i]->view_src) &&
++                        std::none_of(std::begin(nodes[i]->src), std::end(nodes[i]->src), crossed);
++                }
++                if (independent) {
++                    std::rotate(nodes + cpu_start, nodes + shared_start, nodes + shared_end);
++                }
++            }
++        }
++
+         cur = ggml_add(ctx0, moe_out, ffn_shexp);
+         cb(cur, "ffn_out", il);
+     } else {

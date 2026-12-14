@@ -1,0 +1,76 @@
+--- a/ggml/src/ggml-cuda/ggml-cuda.cu
++++ b/ggml/src/ggml-cuda/ggml-cuda.cu
+@@ -2991,10 +2991,29 @@
+     return cuda_ctx->name.c_str();
+ }
+ 
++// The scheduler synchronizes the stream before reusing the expert input.
++// Keep this optional wait per backend. Do not change global device flags
++// or how single-token decode waits for the GPU.
++struct ggml_cuda_expert_backend final : ggml_backend_cuda_context {
++    using ggml_backend_cuda_context::ggml_backend_cuda_context;
++#if !defined(GGML_USE_HIP) && !defined(GGML_USE_MUSA)
++    const bool event_wait = ggml_cuda_env_flag("GGML_CUDA_MOE_EVENT_WAIT");
++    bool large_expert = false;
++    cudaEvent_t ready = nullptr;
++
++    ~ggml_cuda_expert_backend() {
++        if (ready != nullptr) {
++            ggml_cuda_set_device(device);
++            CUDA_CHECK(cudaEventDestroy(ready));
++        }
++    }
++#endif
++};
++
+ static void ggml_backend_cuda_free(ggml_backend_t backend) {
+     ggml_backend_cuda_context * cuda_ctx = (ggml_backend_cuda_context *)backend->context;
+ 
+-    delete cuda_ctx;
++    delete static_cast<ggml_cuda_expert_backend *>(cuda_ctx);
+     delete backend;
+ }
+ 
+@@ -3108,6 +3127,19 @@
+ static void ggml_backend_cuda_synchronize(ggml_backend_t backend) {
+     ggml_backend_cuda_context * cuda_ctx = (ggml_backend_cuda_context *)backend->context;
+ 
++#if !defined(GGML_USE_HIP) && !defined(GGML_USE_MUSA)
++    auto * state = static_cast<ggml_cuda_expert_backend *>(cuda_ctx);
++    if (state->large_expert) {
++        state->large_expert = false;
++        ggml_cuda_set_device(state->device);
++        if (state->ready == nullptr) {
++            CUDA_CHECK(cudaEventCreateWithFlags(&state->ready, cudaEventBlockingSync | cudaEventDisableTiming));
++        }
++        CUDA_CHECK(cudaEventRecord(state->ready, state->stream()));
++        CUDA_CHECK(cudaEventSynchronize(state->ready));
++    }
++#endif
++    // Preserve the usual synchronization and CUDA error checks.
+     CUDA_CHECK(cudaStreamSynchronize(cuda_ctx->stream()));
+ 
+     GGML_UNUSED(backend);
+@@ -3563,6 +3595,13 @@
+ 
+     ggml_cuda_set_device(cuda_ctx->device);
+ 
++#if !defined(GGML_USE_HIP) && !defined(GGML_USE_MUSA)
++    auto * state = static_cast<ggml_cuda_expert_backend *>(cuda_ctx);
++    if (state->event_wait && ggml_graph_n_nodes(cgraph) > 0) {
++        const ggml_tensor * first = ggml_graph_node(cgraph, 0);
++        state->large_expert = first->op == GGML_OP_MUL_MAT_ID && first->src[2]->ne[1] >= 256;
++    }
++#endif
+     bool use_cuda_graph             = false;
+     bool cuda_graph_update_required = false;
+     const void * graph_key = nullptr;
+@@ -4994,7 +5033,7 @@
+         return nullptr;
+     }
+ 
+-    ggml_backend_cuda_context * ctx = new ggml_backend_cuda_context(device);
++    ggml_backend_cuda_context * ctx = new ggml_cuda_expert_backend(device);
+     if (ctx == nullptr) {
+         GGML_LOG_ERROR("%s: failed to allocate context\n", __func__);
+         return nullptr;

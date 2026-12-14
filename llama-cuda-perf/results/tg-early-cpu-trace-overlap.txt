@@ -1,0 +1,10 @@
+A TG elapsed 7228.1 ms
+  CPU expert graph: 7640 calls, 2723.7 ms, logical reads 62.487 GB
+  GPU active 4088.0 ms; intersects CPU experts 655.4 ms
+  Large H2D 696.4 ms; intersects CPU experts 66.2 ms
+  GPU kernels intersect CPU experts 588.1 ms
+B TG elapsed 7533.3 ms
+  CPU expert graph: 7640 calls, 3287.6 ms, logical reads 62.487 GB
+  GPU active 4254.7 ms; intersects CPU experts 1113.0 ms
+  Large H2D 858.6 ms; intersects CPU experts 697.6 ms
+  GPU kernels intersect CPU experts 414.7 ms

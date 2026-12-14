@@ -1,0 +1,12 @@
+Release and backup entrypoints verified. Shard 2 metadata unchanged.
+Offline restore test passed for entrypoints, preset and adaptive override. Modified preset protected.
+MainPID=280587
+NRestarts=0
+ActiveState=active
+{'status': 'ok'}
+{'Gemma4-E4B-qat-image': 'unloaded', 'Gemma4-E4B-uncensored': 'unloaded', 'Qwen3.5-0.8B-image': 'unloaded', 'Qwen4-35B-A3B-text-think': 'unloaded'}
+--moe-cache-mib 832
+--ubatch-size 512
+--ctx-size 131072
+--spec-type none
+All checks passed

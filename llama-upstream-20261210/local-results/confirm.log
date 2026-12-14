@@ -1,0 +1,26 @@
+final-old-A ready in 2.6s, GPU 5133 MiB
+final-old-A copy #1: pp440 139.45 t/s, tg192 26.52 t/s, 10.38s, draft 62/67, GPU 5213 MiB
+final-old-A original #1: pp69 40.23 t/s, tg192 23.44 t/s, 9.89s, draft 0/0, GPU 5241 MiB
+final-old-A sampling #1: pp69 46.11 t/s, tg192 23.04 t/s, 9.81s, draft 17/24, GPU 5275 MiB
+final-new-A ready in 2.6s, GPU 5743 MiB
+final-new-A copy #1: pp440 143.93 t/s, tg192 29.13 t/s, 9.63s, draft 0/0, GPU 5849 MiB
+final-new-A original #1: pp69 46.74 t/s, tg192 29.46 t/s, 7.98s, draft 0/0, GPU 5879 MiB
+final-new-A sampling #1: pp69 44.28 t/s, tg192 29.15 t/s, 8.13s, draft 0/0, GPU 5879 MiB
+final-new-B ready in 2.7s, GPU 5743 MiB
+final-new-B copy #1: pp440 133.87 t/s, tg192 27.64 t/s, 10.22s, draft 0/0, GPU 5849 MiB
+final-new-B original #1: pp69 46.87 t/s, tg192 29.12 t/s, 8.05s, draft 0/0, GPU 5879 MiB
+final-new-B sampling #1: pp69 47.99 t/s, tg192 31.01 t/s, 7.62s, draft 0/0, GPU 5879 MiB
+final-old-B ready in 2.6s, GPU 5133 MiB
+final-old-B copy #1: pp440 139.07 t/s, tg192 26.34 t/s, 10.44s, draft 62/67, GPU 5213 MiB
+final-old-B original #1: pp69 45.00 t/s, tg192 23.40 t/s, 9.72s, draft 0/0, GPU 5241 MiB
+final-old-B sampling #1: pp69 44.96 t/s, tg192 22.20 t/s, 10.16s, draft 17/24, GPU 5275 MiB
+final-old-C ready in 2.6s, GPU 5133 MiB
+final-old-C copy #1: pp440 139.97 t/s, tg192 24.97 t/s, 10.81s, draft 62/67, GPU 5213 MiB
+final-old-C original #1: pp69 45.29 t/s, tg192 23.52 t/s, 9.67s, draft 0/0, GPU 5241 MiB
+final-old-C sampling #1: pp69 42.69 t/s, tg192 23.50 t/s, 9.76s, draft 17/24, GPU 5275 MiB
+final-new-C ready in 2.6s, GPU 5743 MiB
+final-new-C copy #1: pp440 143.30 t/s, tg192 28.64 t/s, 9.76s, draft 0/0, GPU 5849 MiB
+final-new-C original #1: pp69 46.45 t/s, tg192 30.52 t/s, 7.77s, draft 0/0, GPU 5879 MiB
+final-new-C sampling #1: pp69 46.44 t/s, tg192 30.77 t/s, 7.71s, draft 0/0, GPU 5879 MiB
+final-new-long ready in 2.7s, GPU 5743 MiB
+final-new-long long16384 #1: pp16384 155.57 t/s, tg192 25.37 t/s, 112.87s, draft 0/0, GPU 5849 MiB

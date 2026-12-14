@@ -1,0 +1,14 @@
+{
+  "model": "Qwen4-35B-A3B-text-think",
+  "messages": [
+    {
+      "role": "user",
+      "content": "请用中文写一段关于惯性导航系统误差传播的说明，包含舒勒振荡、随机游走、标度因数误差、安装误差、温度漂移等内容，条理清晰，分成若干小节，每节三到五句话。"
+    }
+  ],
+  "max_tokens": 192,
+  "temperature": 0.7,
+  "seed": 7,
+  "top_p": 0.95,
+  "top_k": 20
+}

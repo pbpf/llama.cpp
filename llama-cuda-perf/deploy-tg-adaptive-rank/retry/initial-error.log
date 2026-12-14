@@ -1,0 +1,5 @@
+Dec 14 08:34:13 benchmark-host llama-server[278865]: [43173] /home/benchmark/Download/llama-cuda-perf/source/ggml/src/ggml-cuda/ggml-cuda.cu:117: CUDA error
+Dec 14 08:34:13 benchmark-host llama-server[278865]: [43173] 0.31.894.659 E CUDA error: out of memory
+Dec 14 08:34:13 benchmark-host llama-server[278865]: [43173] 0.31.894.666 E   current device: 0, in function ggml_cuda_graph_launch_chunk at /home/benchmark/Download/llama-cuda-perf/source/ggml/src/ggml-cuda/ggml-cuda.cu:3295
+Dec 14 08:34:13 benchmark-host llama-server[278865]: [43173] 0.31.894.667 E   cudaGraphInstantiate(&graph->instances[idx].handle, cuda_graph, nullptr, nullptr, 0)
+Dec 14 08:34:21 benchmark-host llama-server[278865]: 0.40.240.747 I srv           run: instance name=Qwen4-35B-A3B-text-think exited with status 1

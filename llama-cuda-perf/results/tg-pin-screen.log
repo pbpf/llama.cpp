@@ -1,0 +1,12 @@
+tg-pin-A ready in 3.0s, GPU 5743 MiB
+tg-pin-A copy #1: pp440 177.13 t/s, tg192 27.03 t/s, 9.57s, draft 0/0, GPU 5849 MiB
+tg-pin-A original #1: pp69 58.73 t/s, tg192 28.14 t/s, 7.98s, draft 0/0, GPU 5871 MiB
+tg-pin-A sampling #1: pp69 58.94 t/s, tg192 28.23 t/s, 7.96s, draft 0/0, GPU 5871 MiB
+tg-pin-B ready in 3.0s, GPU 5743 MiB
+tg-pin-B copy #1: pp440 192.86 t/s, tg192 26.25 t/s, 9.57s, draft 0/0, GPU 5849 MiB
+tg-pin-B original #1: pp69 61.69 t/s, tg192 27.42 t/s, 8.10s, draft 0/0, GPU 5871 MiB
+tg-pin-B sampling #1: pp69 59.96 t/s, tg192 28.54 t/s, 7.86s, draft 0/0, GPU 5871 MiB
+PP copy | 2355.40 ms elapsed
+GPU active 1760.52 ms (74.7%)
+TG copy | 7867.57 ms elapsed
+GPU active 4274.34 ms (54.3%)

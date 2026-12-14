@@ -1,0 +1,5 @@
+repeat832 ready in 4.1s, GPU 5747 MiB
+repeat832 copy #1: pp440 221.62 t/s, tg192 30.17 t/s, 8.34s, draft 0/0, GPU 5853 MiB
+repeat832 original #1: pp69 65.48 t/s, tg192 32.22 t/s, 7.02s, draft 0/0, GPU 5875 MiB
+repeat832 sampling #1: pp69 68.17 t/s, tg192 33.29 t/s, 6.77s, draft 0/0, GPU 5875 MiB
+repeat832 long16384 #1: pp16384 258.97 t/s, tg192 29.90 t/s, 69.68s, draft 0/0, GPU 5875 MiB

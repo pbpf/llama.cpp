@@ -1,0 +1,5 @@
+poll1-new2 ready in 4.3s, GPU 5721 MiB
+poll1-new2 copy #1: pp440 237.04 t/s, tg192 30.99 t/s, 8.04s, draft 0/0, GPU 5819 MiB
+poll1-new2 original #1: pp69 68.84 t/s, tg192 33.14 t/s, 6.79s, draft 0/0, GPU 5843 MiB
+poll1-new2 sampling #1: pp69 71.13 t/s, tg192 34.19 t/s, 6.58s, draft 0/0, GPU 5843 MiB
+poll1-new2 long16384 #1: pp16384 264.47 t/s, tg192 30.41 t/s, 68.25s, draft 0/0, GPU 5843 MiB

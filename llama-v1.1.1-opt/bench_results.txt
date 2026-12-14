@@ -1,0 +1,18 @@
+===== old : /opt/llama/bin/llama-bench =====
+| qwen4exp ?B Q4_K - Medium      |  32.76 GiB |    56.38 B | CUDA,BLAS  |       8 |            tg16 |          7.21 ± 0.00 |
+build: b1b770d (12359)
+| qwen35 0.8B Q4_K - Medium      | 497.39 MiB |   752.39 M | CUDA,BLAS  |       8 |           pp128 |         25.44 ± 2.05 |
+| qwen35 0.8B Q4_K - Medium      | 497.39 MiB |   752.39 M | CUDA,BLAS  |       8 |            tg64 |         42.75 ± 1.58 |
+build: b1b770d (12359)
+| gemma4 E4B Q4_K - Medium       |   4.95 GiB |     7.52 B | CUDA,BLAS  |       8 |            pp64 |         20.67 ± 0.00 |
+| gemma4 E4B Q4_K - Medium       |   4.95 GiB |     7.52 B | CUDA,BLAS  |       8 |            tg32 |          9.14 ± 0.00 |
+build: b1b770d (12359)
+===== new : /home/benchmark/llama-v1.1.1-opt/build-native2/bin/llama-bench =====
+| qwen4exp 35B.A3B Q4_K - Medium |  32.76 GiB |    56.38 B | CUDA,BLAS  |       8 |            tg16 |          7.90 ± 0.00 |
+build: unknown (0)
+| qwen35 0.8B Q4_K - Medium      | 497.39 MiB |   752.39 M | CUDA,BLAS  |       8 |           pp128 |         26.91 ± 1.02 |
+| qwen35 0.8B Q4_K - Medium      | 497.39 MiB |   752.39 M | CUDA,BLAS  |       8 |            tg64 |         43.74 ± 3.19 |
+build: unknown (0)
+| gemma4 E4B Q4_K - Medium       |   4.95 GiB |     7.52 B | CUDA,BLAS  |       8 |            pp64 |         19.20 ± 0.00 |
+| gemma4 E4B Q4_K - Medium       |   4.95 GiB |     7.52 B | CUDA,BLAS  |       8 |            tg32 |          8.57 ± 0.00 |
+build: unknown (0)

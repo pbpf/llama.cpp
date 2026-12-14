@@ -1,0 +1,9 @@
+tg-route-copy ready in 2.6s, GPU 5743 MiB
+tg-route-copy copy #1: pp440 196.48 t/s, tg192 26.77 t/s, 9.39s, draft 0/0, GPU 5849 MiB
+tg-route-original ready in 2.7s, GPU 5743 MiB
+tg-route-original original #1: pp69 57.34 t/s, tg192 30.03 t/s, 7.58s, draft 0/0, GPU 5867 MiB
+tg-route-sampling ready in 2.7s, GPU 5743 MiB
+tg-route-sampling sampling #1: pp69 60.50 t/s, tg192 28.89 t/s, 7.77s, draft 0/0, GPU 5865 MiB
+-rw-rw-r-- 1 __LOCAL_USER__ __LOCAL_USER__ 386K Dec 11 01:20 results/tg-route-copy.routes
+-rw-rw-r-- 1 __LOCAL_USER__ __LOCAL_USER__ 386K Dec 11 01:20 results/tg-route-original.routes
+-rw-rw-r-- 1 __LOCAL_USER__ __LOCAL_USER__ 386K Dec 11 01:20 results/tg-route-sampling.routes

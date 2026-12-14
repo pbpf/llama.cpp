@@ -1,0 +1,234 @@
+Router initially {'Qwen4-35B-A3B-text-think': 'loaded'}
+2026-12-14T14:23:14 profile-1280-32-guard
+Restoring idle IQ4_XS on router
+{'success': True}
+Router end {'Qwen4-35B-A3B-text-think': 'loaded'} {'status': 'ok'}
+Deployment, model files and service PID unchanged
+Router initially {'Qwen4-35B-A3B-text-think': 'loaded'}
+2026-12-14T14:26:04 six1-1280-32-pipe
+six1-1280-32-pipe ready in 4.8s, GPU 5676 MiB
+six1-1280-32-pipe copy #1: pp440 257.25 t/s, tg192 34.84 t/s, 7.22s, draft 0/0, GPU 5774 MiB
+six1-1280-32-pipe original #1: pp69 50.75 t/s, tg192 36.21 t/s, 6.66s, draft 0/0, GPU 5800 MiB
+six1-1280-32-pipe sampling #1: pp69 54.27 t/s, tg192 32.72 t/s, 7.13s, draft 0/0, GPU 5800 MiB
+six1-1280-32-pipe long16384 #1: pp16384 293.20 t/s, tg192 33.10 t/s, 61.68s, draft 0/0, GPU 5800 MiB
+2026-12-14T14:27:33 six1-1280-40-pipe
+six1-1280-40-pipe ready in 4.6s, GPU 5684 MiB
+six1-1280-40-pipe copy #1: pp440 264.03 t/s, tg192 35.85 t/s, 7.01s, draft 0/0, GPU 5782 MiB
+six1-1280-40-pipe original #1: pp69 66.93 t/s, tg192 34.50 t/s, 6.59s, draft 0/0, GPU 5808 MiB
+six1-1280-40-pipe sampling #1: pp69 64.99 t/s, tg192 35.40 t/s, 6.48s, draft 0/0, GPU 5808 MiB
+six1-1280-40-pipe long16384 #1: pp16384 292.48 t/s, tg192 33.07 t/s, 61.82s, draft 0/0, GPU 5808 MiB
+2026-12-14T14:29:01 six1-1280-48-pipe
+six1-1280-48-pipe ready in 4.3s, GPU 5692 MiB
+six1-1280-48-pipe copy #1: pp440 245.28 t/s, tg192 35.23 t/s, 7.23s, draft 0/0, GPU 5790 MiB
+six1-1280-48-pipe original #1: pp69 71.14 t/s, tg192 35.72 t/s, 6.34s, draft 0/0, GPU 5816 MiB
+six1-1280-48-pipe sampling #1: pp69 69.87 t/s, tg192 34.31 t/s, 6.57s, draft 0/0, GPU 5816 MiB
+six1-1280-48-pipe long16384 #1: pp16384 289.84 t/s, tg192 30.59 t/s, 62.80s, draft 0/0, GPU 5816 MiB
+Restoring idle IQ4_XS on router
+{'success': True}
+Router end {'Qwen4-35B-A3B-text-think': 'loaded'} {'status': 'ok'}
+Deployment, model files and service PID unchanged
+Router initially {'Qwen4-35B-A3B-text-think': 'loaded'}
+2026-12-14T14:32:40 six1-1280-32-sparse
+six1-1280-32-sparse ready in 4.3s, GPU 5676 MiB
+six1-1280-32-sparse copy #1: pp440 255.67 t/s, tg192 35.76 t/s, 7.08s, draft 0/0, GPU 5774 MiB
+six1-1280-32-sparse original #1: pp69 72.04 t/s, tg192 35.15 t/s, 6.41s, draft 0/0, GPU 5800 MiB
+six1-1280-32-sparse sampling #1: pp69 73.39 t/s, tg192 35.64 t/s, 6.32s, draft 0/0, GPU 5800 MiB
+six1-1280-32-sparse long16384 #1: pp16384 300.53 t/s, tg192 37.70 t/s, 59.61s, draft 0/0, GPU 5800 MiB
+2026-12-14T14:34:06 six1-1280-32-guard
+six1-1280-32-guard ready in 4.1s, GPU 5676 MiB
+six1-1280-32-guard copy #1: pp440 285.31 t/s, tg192 41.69 t/s, 6.14s, draft 0/0, GPU 5774 MiB
+six1-1280-32-guard original #1: pp69 66.73 t/s, tg192 40.58 t/s, 5.76s, draft 0/0, GPU 5800 MiB
+six1-1280-32-guard sampling #1: pp69 80.23 t/s, tg192 41.03 t/s, 5.53s, draft 0/0, GPU 5826 MiB
+six1-1280-32-guard long16384 #1: pp16384 299.99 t/s, tg192 37.59 t/s, 59.72s, draft 0/0, GPU 5826 MiB
+Restoring idle IQ4_XS on router
+{'success': True}
+Router end {'Qwen4-35B-A3B-text-think': 'loaded'} {'status': 'ok'}
+Deployment, model files and service PID unchanged
+Router initially {'Qwen4-35B-A3B-text-think': 'loaded'}
+2026-12-14T14:45:28 sixtile24-1280-32-tile
+sixtile24-1280-32-tile ready in 4.2s, GPU 5676 MiB
+sixtile24-1280-32-tile copy #1: pp440 285.11 t/s, tg192 41.26 t/s, 6.19s, draft 0/0, GPU 5774 MiB
+sixtile24-1280-32-tile original #1: pp69 85.47 t/s, tg192 39.45 t/s, 5.67s, draft 0/0, GPU 5800 MiB
+sixtile24-1280-32-tile sampling #1: pp69 76.24 t/s, tg192 39.64 t/s, 5.74s, draft 0/0, GPU 5826 MiB
+sixtile24-1280-32-tile long16384 #1: pp16384 296.32 t/s, tg192 35.16 t/s, 60.75s, draft 0/0, GPU 5826 MiB
+2026-12-14T14:46:53 sixtile32-1280-32-tile
+sixtile32-1280-32-tile ready in 4.2s, GPU 5676 MiB
+sixtile32-1280-32-tile copy #1: pp440 285.74 t/s, tg192 40.11 t/s, 6.32s, draft 0/0, GPU 5774 MiB
+sixtile32-1280-32-tile original #1: pp69 80.56 t/s, tg192 38.35 t/s, 5.86s, draft 0/0, GPU 5800 MiB
+sixtile32-1280-32-tile sampling #1: pp69 79.45 t/s, tg192 39.45 t/s, 5.73s, draft 0/0, GPU 5826 MiB
+sixtile32-1280-32-tile long16384 #1: pp16384 295.08 t/s, tg192 34.25 t/s, 61.12s, draft 0/0, GPU 5826 MiB
+2026-12-14T14:48:18 sixtile8-1280-32-tile
+sixtile8-1280-32-tile ready in 4.2s, GPU 5676 MiB
+sixtile8-1280-32-tile copy #1: pp440 263.45 t/s, tg192 39.06 t/s, 6.58s, draft 0/0, GPU 5774 MiB
+sixtile8-1280-32-tile original #1: pp69 75.28 t/s, tg192 38.51 t/s, 5.90s, draft 0/0, GPU 5800 MiB
+sixtile8-1280-32-tile sampling #1: pp69 57.05 t/s, tg192 39.62 t/s, 6.05s, draft 0/0, GPU 5826 MiB
+sixtile8-1280-32-tile long16384 #1: pp16384 276.60 t/s, tg192 35.97 t/s, 64.57s, draft 0/0, GPU 5826 MiB
+2026-12-14T14:49:47 profile-1280-32-sparse
+Restoring idle IQ4_XS on router
+{'success': True}
+Router end {'Qwen4-35B-A3B-text-think': 'loaded'} {'status': 'ok'}
+Deployment, model files and service PID unchanged
+Router initially {'Qwen4-35B-A3B-text-think': 'loaded'}
+2026-12-14T14:53:36 six1-1280-32-parallel
+six1-1280-32-parallel ready in 4.2s, GPU 5676 MiB
+six1-1280-32-parallel copy #1: pp440 274.12 t/s, tg192 38.87 t/s, 6.54s, draft 0/0, GPU 5774 MiB
+six1-1280-32-parallel original #1: pp69 78.20 t/s, tg192 38.05 t/s, 5.92s, draft 0/0, GPU 5800 MiB
+six1-1280-32-parallel sampling #1: pp69 76.14 t/s, tg192 38.15 t/s, 5.93s, draft 0/0, GPU 5826 MiB
+six1-1280-32-parallel long16384 #1: pp16384 292.12 t/s, tg192 33.89 t/s, 61.75s, draft 0/0, GPU 5826 MiB
+2026-12-14T14:55:02 six1-1280-32-fused
+six1-1280-32-fused ready in 4.2s, GPU 5676 MiB
+six1-1280-32-fused copy #1: pp440 282.32 t/s, tg192 38.10 t/s, 6.59s, draft 0/0, GPU 5774 MiB
+six1-1280-32-fused original #1: pp69 77.66 t/s, tg192 40.35 t/s, 5.64s, draft 0/0, GPU 5800 MiB
+six1-1280-32-fused sampling #1: pp69 73.57 t/s, tg192 40.35 t/s, 5.69s, draft 0/0, GPU 5826 MiB
+six1-1280-32-fused long16384 #1: pp16384 294.82 t/s, tg192 35.95 t/s, 60.91s, draft 0/0, GPU 5826 MiB
+2026-12-14T14:56:27 six1-1280-32-ptx
+six1-1280-32-ptx ready in 4.1s, GPU 5676 MiB
+six1-1280-32-ptx copy #1: pp440 280.55 t/s, tg192 39.63 t/s, 6.40s, draft 0/0, GPU 5774 MiB
+six1-1280-32-ptx original #1: pp69 78.02 t/s, tg192 38.83 t/s, 5.82s, draft 0/0, GPU 5800 MiB
+six1-1280-32-ptx sampling #1: pp69 75.79 t/s, tg192 39.13 t/s, 5.81s, draft 0/0, GPU 5826 MiB
+six1-1280-32-ptx long16384 #1: pp16384 293.08 t/s, tg192 35.95 t/s, 61.24s, draft 0/0, GPU 5826 MiB
+2026-12-14T14:57:52 six2-1280-32-guard
+six2-1280-32-guard ready in 4.2s, GPU 5676 MiB
+six2-1280-32-guard copy #1: pp440 269.19 t/s, tg192 40.21 t/s, 6.40s, draft 0/0, GPU 5774 MiB
+six2-1280-32-guard original #1: pp69 72.46 t/s, tg192 37.19 t/s, 6.11s, draft 0/0, GPU 5800 MiB
+six2-1280-32-guard sampling #1: pp69 74.04 t/s, tg192 36.88 t/s, 6.13s, draft 0/0, GPU 5826 MiB
+six2-1280-32-guard long16384 #1: pp16384 289.01 t/s, tg192 35.39 t/s, 62.11s, draft 0/0, GPU 5826 MiB
+Restoring idle IQ4_XS on router
+{'success': True}
+Router end {'Qwen4-35B-A3B-text-think': 'loaded'} {'status': 'ok'}
+Deployment, model files and service PID unchanged
+Router initially {'Qwen4-35B-A3B-text-think': 'loaded'}
+2026-12-14T14:59:36 six1-1280-32-qsa4
+six1-1280-32-qsa4 ready in 4.2s, GPU 5668 MiB
+six1-1280-32-qsa4 copy #1: pp440 277.93 t/s, tg192 40.15 t/s, 6.36s, draft 0/0, GPU 5766 MiB
+six1-1280-32-qsa4 original #1: pp69 75.57 t/s, tg192 37.95 t/s, 5.97s, draft 0/0, GPU 5792 MiB
+six1-1280-32-qsa4 sampling #1: pp69 73.06 t/s, tg192 38.63 t/s, 5.91s, draft 0/0, GPU 5818 MiB
+six1-1280-32-qsa4 long16384 #1: pp16384 305.32 t/s, tg192 34.93 t/s, 59.15s, draft 0/0, GPU 5818 MiB
+2026-12-14T15:00:59 six3-1280-32-guard
+six3-1280-32-guard ready in 4.2s, GPU 5676 MiB
+six3-1280-32-guard copy #1: pp440 274.65 t/s, tg192 41.18 t/s, 6.26s, draft 0/0, GPU 5774 MiB
+six3-1280-32-guard original #1: pp69 77.62 t/s, tg192 35.98 t/s, 6.22s, draft 0/0, GPU 5800 MiB
+six3-1280-32-guard sampling #1: pp69 77.64 t/s, tg192 39.26 t/s, 5.77s, draft 0/0, GPU 5826 MiB
+six3-1280-32-guard long16384 #1: pp16384 291.39 t/s, tg192 34.90 t/s, 61.72s, draft 0/0, GPU 5826 MiB
+2026-12-14T15:02:25 six1-1280-32-qsa4fused
+six1-1280-32-qsa4fused ready in 4.2s, GPU 5668 MiB
+six1-1280-32-qsa4fused copy #1: pp440 277.48 t/s, tg192 39.39 t/s, 6.45s, draft 0/0, GPU 5766 MiB
+six1-1280-32-qsa4fused original #1: pp69 77.38 t/s, tg192 37.18 t/s, 6.05s, draft 0/0, GPU 5792 MiB
+six1-1280-32-qsa4fused sampling #1: pp69 76.78 t/s, tg192 39.60 t/s, 5.74s, draft 0/0, GPU 5818 MiB
+six1-1280-32-qsa4fused long16384 #1: pp16384 307.83 t/s, tg192 35.85 t/s, 58.58s, draft 0/0, GPU 5818 MiB
+2026-12-14T15:03:48 six1-1280-32-qsa4ptx
+six1-1280-32-qsa4ptx ready in 4.1s, GPU 5668 MiB
+six1-1280-32-qsa4ptx copy #1: pp440 272.08 t/s, tg192 40.98 t/s, 6.30s, draft 0/0, GPU 5766 MiB
+six1-1280-32-qsa4ptx original #1: pp69 76.21 t/s, tg192 38.30 t/s, 5.91s, draft 0/0, GPU 5792 MiB
+six1-1280-32-qsa4ptx sampling #1: pp69 79.07 t/s, tg192 38.40 t/s, 5.86s, draft 0/0, GPU 5818 MiB
+six1-1280-32-qsa4ptx long16384 #1: pp16384 308.09 t/s, tg192 34.74 t/s, 58.71s, draft 0/0, GPU 5818 MiB
+Restoring idle IQ4_XS on router
+{'success': True}
+Router end {'Qwen4-35B-A3B-text-think': 'loaded'} {'status': 'ok'}
+Deployment, model files and service PID unchanged
+Router initially {'Qwen4-35B-A3B-text-think': 'loaded'}
+2026-12-14T15:05:27 six1-1280-32-qsa2
+six1-1280-32-qsa2 ready in 4.1s, GPU 5662 MiB
+six1-1280-32-qsa2 copy #1: pp440 285.85 t/s, tg192 40.18 t/s, 6.31s, draft 0/0, GPU 5760 MiB
+six1-1280-32-qsa2 original #1: pp69 79.24 t/s, tg192 38.68 t/s, 5.83s, draft 0/0, GPU 5786 MiB
+six1-1280-32-qsa2 sampling #1: pp69 78.17 t/s, tg192 39.32 t/s, 5.76s, draft 0/0, GPU 5812 MiB
+six1-1280-32-qsa2 long16384 #1: pp16384 314.05 t/s, tg192 32.10 t/s, 58.14s, draft 0/0, GPU 5812 MiB
+2026-12-14T15:06:49 six2-1280-32-qsa4
+six2-1280-32-qsa4 ready in 4.3s, GPU 5668 MiB
+six2-1280-32-qsa4 copy #1: pp440 269.88 t/s, tg192 37.30 t/s, 6.77s, draft 0/0, GPU 5766 MiB
+six2-1280-32-qsa4 original #1: pp69 72.41 t/s, tg192 39.85 t/s, 5.77s, draft 0/0, GPU 5792 MiB
+six2-1280-32-qsa4 sampling #1: pp69 71.75 t/s, tg192 39.49 t/s, 5.82s, draft 0/0, GPU 5818 MiB
+six2-1280-32-qsa4 long16384 #1: pp16384 303.81 t/s, tg192 34.83 t/s, 59.43s, draft 0/0, GPU 5818 MiB
+2026-12-14T15:08:13 fixedsix1-1280-32-guard
+fixedsix1-1280-32-guard ready in 4.2s, GPU 5676 MiB
+fixedsix1-1280-32-guard copy #1: pp440 270.15 t/s, tg192 39.86 t/s, 6.44s, draft 0/0, GPU 5774 MiB
+fixedsix1-1280-32-guard original #1: pp69 74.38 t/s, tg192 38.29 t/s, 5.94s, draft 0/0, GPU 5800 MiB
+fixedsix1-1280-32-guard sampling #1: pp69 72.03 t/s, tg192 37.23 t/s, 6.11s, draft 0/0, GPU 5826 MiB
+fixedsix1-1280-32-guard long16384 #1: pp16384 289.44 t/s, tg192 35.85 t/s, 61.96s, draft 0/0, GPU 5826 MiB
+2026-12-14T15:09:39 fixedsix1-1280-32-qsa4
+fixedsix1-1280-32-qsa4 ready in 4.3s, GPU 5668 MiB
+fixedsix1-1280-32-qsa4 copy #1: pp440 276.28 t/s, tg192 39.42 t/s, 6.45s, draft 0/0, GPU 5766 MiB
+fixedsix1-1280-32-qsa4 original #1: pp69 71.58 t/s, tg192 39.16 t/s, 5.86s, draft 0/0, GPU 5792 MiB
+fixedsix1-1280-32-qsa4 sampling #1: pp69 72.71 t/s, tg192 39.41 t/s, 5.82s, draft 0/0, GPU 5818 MiB
+fixedsix1-1280-32-qsa4 long16384 #1: pp16384 303.62 t/s, tg192 35.12 t/s, 59.42s, draft 0/0, GPU 5818 MiB
+2026-12-14T15:11:03 finalsix1-1280-32-qsa4fused
+finalsix1-1280-32-qsa4fused ready in 4.2s, GPU 5668 MiB
+finalsix1-1280-32-qsa4fused copy #1: pp440 275.15 t/s, tg192 38.54 t/s, 6.57s, draft 0/0, GPU 5766 MiB
+finalsix1-1280-32-qsa4fused original #1: pp69 76.31 t/s, tg192 39.34 t/s, 5.78s, draft 0/0, GPU 5792 MiB
+finalsix1-1280-32-qsa4fused sampling #1: pp69 76.44 t/s, tg192 38.72 t/s, 5.85s, draft 0/0, GPU 5818 MiB
+finalsix1-1280-32-qsa4fused long16384 #1: pp16384 300.62 t/s, tg192 35.67 t/s, 59.88s, draft 0/0, GPU 5818 MiB
+2026-12-14T15:12:27 finalsix1-1280-32-guard
+finalsix1-1280-32-guard ready in 4.2s, GPU 5676 MiB
+finalsix1-1280-32-guard copy #1: pp440 269.31 t/s, tg192 39.84 t/s, 6.45s, draft 0/0, GPU 5774 MiB
+finalsix1-1280-32-guard original #1: pp69 74.36 t/s, tg192 38.88 t/s, 5.86s, draft 0/0, GPU 5800 MiB
+finalsix1-1280-32-guard sampling #1: pp69 73.55 t/s, tg192 39.64 t/s, 5.78s, draft 0/0, GPU 5826 MiB
+finalsix1-1280-32-guard long16384 #1: pp16384 291.61 t/s, tg192 35.33 t/s, 61.61s, draft 0/0, GPU 5826 MiB
+2026-12-14T15:13:53 finalsix2-1280-32-qsa4fused
+finalsix2-1280-32-qsa4fused ready in 4.2s, GPU 5668 MiB
+finalsix2-1280-32-qsa4fused copy #1: pp440 276.90 t/s, tg192 39.34 t/s, 6.46s, draft 0/0, GPU 5766 MiB
+finalsix2-1280-32-qsa4fused original #1: pp69 74.54 t/s, tg192 38.52 t/s, 5.90s, draft 0/0, GPU 5792 MiB
+finalsix2-1280-32-qsa4fused sampling #1: pp69 71.90 t/s, tg192 39.26 t/s, 5.85s, draft 0/0, GPU 5818 MiB
+finalsix2-1280-32-qsa4fused long16384 #1: pp16384 305.48 t/s, tg192 36.42 t/s, 58.90s, draft 0/0, GPU 5818 MiB
+2026-12-14T15:15:16 finalsix3-1280-32-qsa4fused
+finalsix3-1280-32-qsa4fused ready in 4.2s, GPU 5668 MiB
+finalsix3-1280-32-qsa4fused copy #1: pp440 284.22 t/s, tg192 41.76 t/s, 6.14s, draft 0/0, GPU 5766 MiB
+finalsix3-1280-32-qsa4fused original #1: pp69 72.45 t/s, tg192 39.83 t/s, 5.77s, draft 0/0, GPU 5792 MiB
+finalsix3-1280-32-qsa4fused sampling #1: pp69 78.02 t/s, tg192 39.53 t/s, 5.74s, draft 0/0, GPU 5818 MiB
+finalsix3-1280-32-qsa4fused long16384 #1: pp16384 308.61 t/s, tg192 36.00 t/s, 58.42s, draft 0/0, GPU 5818 MiB
+2026-12-14T15:16:38 finalsix2-1280-32-guard
+finalsix2-1280-32-guard ready in 4.2s, GPU 5676 MiB
+finalsix2-1280-32-guard copy #1: pp440 276.47 t/s, tg192 40.72 t/s, 6.30s, draft 0/0, GPU 5774 MiB
+finalsix2-1280-32-guard original #1: pp69 75.53 t/s, tg192 38.51 t/s, 5.89s, draft 0/0, GPU 5800 MiB
+finalsix2-1280-32-guard sampling #1: pp69 75.68 t/s, tg192 40.10 t/s, 5.69s, draft 0/0, GPU 5826 MiB
+finalsix2-1280-32-guard long16384 #1: pp16384 293.50 t/s, tg192 34.89 t/s, 61.32s, draft 0/0, GPU 5826 MiB
+2026-12-14T15:18:03 finalsix4-1280-32-qsa4fused
+finalsix4-1280-32-qsa4fused ready in 4.2s, GPU 5668 MiB
+finalsix4-1280-32-qsa4fused copy #1: pp440 275.34 t/s, tg192 40.15 t/s, 6.37s, draft 0/0, GPU 5766 MiB
+finalsix4-1280-32-qsa4fused original #1: pp69 76.30 t/s, tg192 39.26 t/s, 5.79s, draft 0/0, GPU 5792 MiB
+finalsix4-1280-32-qsa4fused sampling #1: pp69 77.46 t/s, tg192 39.29 t/s, 5.77s, draft 0/0, GPU 5818 MiB
+finalsix4-1280-32-qsa4fused long16384 #1: pp16384 303.49 t/s, tg192 35.40 t/s, 59.40s, draft 0/0, GPU 5818 MiB
+2026-12-14T15:19:26 finalsix3-1280-32-guard
+finalsix3-1280-32-guard ready in 4.1s, GPU 5676 MiB
+finalsix3-1280-32-guard copy #1: pp440 269.34 t/s, tg192 40.37 t/s, 6.38s, draft 0/0, GPU 5774 MiB
+finalsix3-1280-32-guard original #1: pp69 75.42 t/s, tg192 38.79 t/s, 5.86s, draft 0/0, GPU 5800 MiB
+finalsix3-1280-32-guard sampling #1: pp69 61.32 t/s, tg192 39.05 t/s, 6.04s, draft 0/0, GPU 5826 MiB
+finalsix3-1280-32-guard long16384 #1: pp16384 296.64 t/s, tg192 36.33 t/s, 60.51s, draft 0/0, GPU 5826 MiB
+2026-12-14T15:20:51 finalsix5-1280-32-qsa4fused
+finalsix5-1280-32-qsa4fused ready in 4.2s, GPU 5668 MiB
+finalsix5-1280-32-qsa4fused copy #1: pp440 281.35 t/s, tg192 41.00 t/s, 6.24s, draft 0/0, GPU 5766 MiB
+finalsix5-1280-32-qsa4fused original #1: pp69 76.38 t/s, tg192 39.68 t/s, 5.74s, draft 0/0, GPU 5792 MiB
+finalsix5-1280-32-qsa4fused sampling #1: pp69 71.61 t/s, tg192 39.11 t/s, 5.87s, draft 0/0, GPU 5818 MiB
+finalsix5-1280-32-qsa4fused long16384 #1: pp16384 302.37 t/s, tg192 35.00 t/s, 59.67s, draft 0/0, GPU 5818 MiB
+2026-12-14T15:22:14 fixedsix1-1280-32-qsa4fused
+fixedsix1-1280-32-qsa4fused ready in 4.2s, GPU 5668 MiB
+fixedsix1-1280-32-qsa4fused copy #1: pp440 275.48 t/s, tg192 38.65 t/s, 6.56s, draft 0/0, GPU 5766 MiB
+fixedsix1-1280-32-qsa4fused original #1: pp69 75.70 t/s, tg192 37.47 t/s, 6.03s, draft 0/0, GPU 5792 MiB
+fixedsix1-1280-32-qsa4fused sampling #1: pp69 74.28 t/s, tg192 37.74 t/s, 6.01s, draft 0/0, GPU 5818 MiB
+fixedsix1-1280-32-qsa4fused long16384 #1: pp16384 304.02 t/s, tg192 34.72 t/s, 59.42s, draft 0/0, GPU 5818 MiB
+Restoring idle IQ4_XS on router
+{'success': True}
+Router end {'Qwen4-35B-A3B-text-think': 'loaded'} {'status': 'ok'}
+Deployment, model files and service PID unchanged
+Router initially {'Qwen4-35B-A3B-text-think': 'loaded'}
+2026-12-14T15:23:47 six1-1280-32-qsa2fused
+six1-1280-32-qsa2fused ready in 4.2s, GPU 5662 MiB
+six1-1280-32-qsa2fused copy #1: pp440 273.48 t/s, tg192 39.06 t/s, 6.52s, draft 0/0, GPU 5760 MiB
+six1-1280-32-qsa2fused original #1: pp69 76.47 t/s, tg192 38.55 t/s, 5.88s, draft 0/0, GPU 5786 MiB
+six1-1280-32-qsa2fused sampling #1: pp69 69.98 t/s, tg192 36.33 t/s, 6.26s, draft 0/0, GPU 5812 MiB
+six1-1280-32-qsa2fused long16384 #1: pp16384 309.39 t/s, tg192 33.48 t/s, 58.69s, draft 0/0, GPU 5812 MiB
+2026-12-14T15:25:10 fixedsix1-1280-32-qsa2fused
+fixedsix1-1280-32-qsa2fused ready in 4.2s, GPU 5662 MiB
+fixedsix1-1280-32-qsa2fused copy #1: pp440 274.02 t/s, tg192 40.69 t/s, 6.32s, draft 0/0, GPU 5760 MiB
+fixedsix1-1280-32-qsa2fused original #1: pp69 73.34 t/s, tg192 38.69 t/s, 5.90s, draft 0/0, GPU 5786 MiB
+fixedsix1-1280-32-qsa2fused sampling #1: pp69 62.61 t/s, tg192 39.67 t/s, 5.94s, draft 0/0, GPU 5812 MiB
+fixedsix1-1280-32-qsa2fused long16384 #1: pp16384 315.88 t/s, tg192 35.22 t/s, 57.31s, draft 0/0, GPU 5812 MiB
+2026-12-14T15:26:32 six2-1280-32-qsa2fused
+six2-1280-32-qsa2fused ready in 4.1s, GPU 5662 MiB
+six2-1280-32-qsa2fused copy #1: pp440 275.44 t/s, tg192 40.55 t/s, 6.32s, draft 0/0, GPU 5760 MiB
+six2-1280-32-qsa2fused original #1: pp69 72.00 t/s, tg192 40.60 t/s, 5.68s, draft 0/0, GPU 5786 MiB
+six2-1280-32-qsa2fused sampling #1: pp69 75.24 t/s, tg192 39.50 t/s, 5.77s, draft 0/0, GPU 5812 MiB
+six2-1280-32-qsa2fused long16384 #1: pp16384 312.13 t/s, tg192 36.09 t/s, 57.81s, draft 0/0, GPU 5812 MiB
+Restoring idle IQ4_XS on router
+{'success': True}
+Router end {'Qwen4-35B-A3B-text-think': 'loaded'} {'status': 'ok'}
+Deployment, model files and service PID unchanged
