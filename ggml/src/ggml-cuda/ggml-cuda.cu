@@ -4749,6 +4749,14 @@ static int64_t get_op_batch_size(const ggml_tensor * op) {
 static bool ggml_backend_cuda_device_offload_op(ggml_backend_dev_t dev, const ggml_tensor * op) {
     ggml_backend_cuda_device_context * dev_ctx = (ggml_backend_cuda_device_context *) dev->context;
 
+#ifdef GGML_CUDA_TU116_DP4A
+    static const bool batch_override = ggml_cuda_env_set("GGML_OP_OFFLOAD_MIN_BATCH");
+    if (!batch_override && op->op == GGML_OP_MUL_MAT_ID &&
+            ggml_cuda_info().devices[dev_ctx->device].cc == GGML_CUDA_CC_TURING) {
+        // Copying host experts to the device dominates short prompt batches on TU116.
+        return get_op_batch_size(op) >= 96;
+    }
+#endif
     return get_op_batch_size(op) >= dev_ctx->op_offload_min_batch_size;
 }
 

@@ -7,6 +7,19 @@
 #include <climits>
 #include <cstdint>
 
+#if defined(TURING_MMA_AVAILABLE) && !(defined(GGML_CUDA_TU116_DP4A) && __CUDA_ARCH__ == GGML_CUDA_CC_TURING)
+#define GGML_MMQ_TURING_MMA_AVAILABLE
+#endif
+
+static inline bool ggml_cuda_mmq_use_tu116_dp4a(int cc) {
+#ifdef GGML_CUDA_TU116_DP4A
+    return cc == GGML_CUDA_CC_TURING;
+#else
+    GGML_UNUSED(cc);
+    return false;
+#endif
+}
+
 #define MMQ_DP4A_MAX_BATCH_SIZE 64 // Max. batch size to use for dp4a MMQ kernels when FP16 tensor cores are available.
 #define MMQ_ITER_K             256
 #define MMQ_ITER_K_FP4         512
@@ -190,18 +203,18 @@ struct ggml_cuda_mmq_config {
 
     // TODO transition all combinations of GPUs and quantizations to the MMA data layout.
     __host__ int use_mma_data_layout(const int cc) const {
-        if (amd_mfma_available(cc) || amd_wmma_available(cc) || turing_mma_available(cc)) {
+        if (amd_mfma_available(cc) || amd_wmma_available(cc) || (turing_mma_available(cc) && !ggml_cuda_mmq_use_tu116_dp4a(cc))) {
             return true;
         }
         return false;
     }
 
     constexpr __device__ bool use_mma_data_layout() const {
-#if defined(AMD_MFMA_AVAILABLE) || defined(AMD_WMMA_AVAILABLE) || defined(TURING_MMA_AVAILABLE)
+#if defined(AMD_MFMA_AVAILABLE) || defined(AMD_WMMA_AVAILABLE) || defined(GGML_MMQ_TURING_MMA_AVAILABLE)
         return true;
 #else
         return false;
-#endif // defined(AMD_MFMA_AVAILABLE) || defined(AMD_WMMA_AVAILABLE) || defined(TURING_MMA_AVAILABLE)
+#endif // defined(AMD_MFMA_AVAILABLE) || defined(AMD_WMMA_AVAILABLE) || defined(GGML_MMQ_TURING_MMA_AVAILABLE)
     }
 
 };
@@ -252,6 +265,9 @@ static __host__ ggml_cuda_mmq_config ggml_cuda_mmq_get_config(const ggml_type ty
         }
         return ggml_cuda_mmq_get_config_rdna2(type, J, fallback);
     }
+    if (ggml_cuda_mmq_use_tu116_dp4a(cc)) {
+        return ggml_cuda_mmq_get_config_pascal_dp4a(type, J, fallback);
+    }
     if (blackwell_mma_available(cc)) {
         // only src1 at Q4 uses the native FP4 config, higher precisions keep src1 at Q8_1
         if (prec_src1 != GGML_PREC_Q4 && (type == GGML_TYPE_NVFP4 || type == GGML_TYPE_MXFP4)) {
@@ -292,6 +308,8 @@ static constexpr __device__ ggml_cuda_mmq_config ggml_cuda_mmq_get_config(ggml_t
         return ggml_cuda_mmq_get_config_ampere(type, J, fallback);
     }
     return ggml_cuda_mmq_get_config_blackwell(type, J, fallback);
+#elif defined(GGML_CUDA_TU116_DP4A) && __CUDA_ARCH__ == GGML_CUDA_CC_TURING
+    return ggml_cuda_mmq_get_config_pascal_dp4a(type, J, fallback);
 #elif !defined(GGML_USE_MUSA) && __CUDA_ARCH__ >= GGML_CUDA_CC_VOLTA
     return ggml_cuda_mmq_get_config_ampere(type, J, fallback);
 #elif !defined(GGML_USE_MUSA) && __CUDA_ARCH__ >= GGML_CUDA_CC_DP4A
@@ -458,8 +476,21 @@ static __device__ __forceinline__ const block_t * ggml_cuda_mmq_x_row(
     }
 }
 
+#include "vecdotq.cuh"
+#include "mma.cuh"
+
+#if defined(TURING_MMA_AVAILABLE) && !defined(GGML_MMQ_TURING_MMA_AVAILABLE)
+#undef TURING_MMA_AVAILABLE
+#define GGML_MMQ_RESTORE_TURING_MMA
+#endif
+
 #include "mmq-load-tiles.cuh"
 #include "mmq-vec-dot.cuh"
+
+#ifdef GGML_MMQ_RESTORE_TURING_MMA
+#define TURING_MMA_AVAILABLE
+#undef GGML_MMQ_RESTORE_TURING_MMA
+#endif
 
 template <ggml_type type, int J, bool fallback, ggml_prec prec_src1> static __device__ __forceinline__ void ggml_cuda_mmq_write_back_dp4a(
         const float * __restrict__ sum, const int32_t * __restrict__ ids_dst, float * __restrict__ dst,
@@ -1057,11 +1088,11 @@ static __global__ void mul_mat_q(
         const uint3 sample_ratio, const uint3 nsamples_y, const int stride_sample_x, const int stride_sample_y, const int stride_sample_dst,
         const uint3 ntj, const uint3 ntizw) {
 
-#ifdef TURING_MMA_AVAILABLE
+#ifdef GGML_MMQ_TURING_MMA_AVAILABLE
     constexpr bool fusion_available = true;
 #else
     constexpr bool fusion_available = false;
-#endif // TURING_MMA_AVAILABLE
+#endif // GGML_MMQ_TURING_MMA_AVAILABLE
 #ifdef BLACKWELL_MMA_AVAILABLE
     constexpr bool native_fp4_available = true;
 #else
