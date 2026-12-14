@@ -1,0 +1,41 @@
+{"type": "config", "artifact": "llama.cpp v1.1.1", "model": "Qwen4-35B-A3B-UD-Q4_K_M", "benchmark": "llama-server -c 131072, 440-token prompt, 192 tokens out, timings.tg", "primary_metric": "tg (nospec)", "secondary_metric": "tg with ngram-mod n_max 6", "goal": "maximize", "noise": "+/-0.4 t/s", "date": "2026-12-10"}
+{"type": "result", "id": "baseline-v10", "build": "v1.0 b1b770d", "label": "v1.0 nospec, 131k ctx", "tg": 22.7, "pp": 133.3, "note": "reference binary /opt/llama/bin"}
+{"type": "result", "id": "baseline-v111", "build": "1579b02", "label": "v1.1.1 nospec, 131k ctx", "tg": 22.75, "pp": 133.5, "note": "build-cuda, stock"}
+{"type": "result", "id": "spec-default", "build": "1579b02", "label": "ngram-mod default (n_max 64)", "tg": 19.67, "pp": 131.3, "note": "draft=165 acc=59"}
+{"type": "result", "id": "spec-v10-default", "build": "v1.0 b1b770d", "label": "ngram-mod default (n_max 64)", "tg": 19.78, "pp": 131.9, "note": "draft=165 acc=59"}
+{"type": "result", "id": "spec-nm2", "build": "1579b02", "label": "ngram-mod n_max 2", "tg": 24.74, "pp": 132.8, "note": "draft=42 acc=42"}
+{"type": "result", "id": "spec-nm4", "build": "1579b02", "label": "ngram-mod n_max 4", "tg": 25.26, "pp": 132.7, "note": "draft=53 acc=49"}
+{"type": "result", "id": "spec-nm6", "build": "1579b02", "label": "ngram-mod n_max 6", "tg": 25.9, "pp": 133.1, "note": "draft=54 acc=53"}
+{"type": "result", "id": "spec-nm6-v10", "build": "v1.0 b1b770d", "label": "ngram-mod n_max 6", "tg": 25.94, "pp": 132.7, "note": "same on reference binary"}
+{"type": "result", "id": "threads2", "build": "1579b02", "label": "t=2 nospec", "tg": 12.77, "pp": 112.7, "note": "proves CPU MoE share"}
+{"type": "result", "id": "ub128", "build": "1579b02", "label": "ubatch 128 nospec", "tg": 22.96, "pp": 81.6, "note": "vram 5081"}
+{"type": "result", "id": "ctv-q4", "build": "1579b02", "label": "ctv q4_0 only", "tg": 22.56, "pp": 134.2, "note": "vram 4891"}
+{"type": "result", "id": "graphs-off", "build": "1579b02", "label": "GGML_CUDA_DISABLE_GRAPHS=1", "tg": 22.72, "pp": 134.0, "note": "no effect -> graphs not the issue"}
+{"type": "result", "id": "ngl41", "build": "1579b02", "label": "ngl 41 nospec", "tg": 21.76, "pp": 124.9, "note": ""}
+{"type": "result", "id": "ngl40", "build": "1579b02", "label": "ngl 40 nospec", "tg": 20.26, "pp": 115.3, "note": ""}
+{"type": "result", "id": "ngl39", "build": "1579b02", "label": "ngl 39 nospec", "tg": 19.41, "pp": 107.9, "note": ""}
+{"type": "result", "id": "kv-q4-both", "build": "1579b02", "label": "ctk/ctv q4_0 nospec", "tg": 22.78, "pp": 133.6, "note": "vram 4411"}
+{"type": "result", "id": "kv-q4-ncmoe39", "build": "1579b02", "label": "ctk/ctv q4_0 ncmoe 39", "tg": 23.05, "pp": 134.0, "note": "best so far"}
+{"type": "result", "id": "kv-q4-ncmoe38", "build": "1579b02", "label": "ctk/ctv q4_0 ncmoe 38", "tg": 22.87, "pp": 134.6, "note": ""}
+{"type": "result", "id": "base-v111-r1", "build": "1579b02", "label": "v1.1.1 nospec 131k", "tg": 22.9, "pp": 133.7}
+{"type": "result", "id": "base-v111-r2", "build": "1579b02", "label": "v1.1.1 nospec 131k", "tg": 22.93, "pp": 133.8}
+{"type": "result", "id": "base-v111-r3", "build": "1579b02", "label": "v1.1.1 nospec 131k", "tg": 22.97, "pp": 133.5}
+{"type": "result", "id": "base-v10-r1", "build": "v1.0 b1b770d", "label": "v1.0 nospec 131k", "tg": 22.91, "pp": 133.2}
+{"type": "result", "id": "base-v10-r2", "build": "v1.0 b1b770d", "label": "v1.0 nospec 131k", "tg": 22.95, "pp": 132.7}
+{"type": "result", "id": "mmq", "build": "build-mmq", "label": "FORCE_MMQ=ON nospec", "tg": 22.8, "pp": 132.8}
+{"type": "result", "id": "lto", "build": "build-lto", "label": "LTO=ON nospec", "tg": 22.87, "pp": 133.3}
+{"type": "result", "id": "graphopt", "build": "1579b02", "label": "CUDA_GRAPH_OPT=1", "tg": 22.88, "pp": 133.1}
+{"type": "result", "id": "chunk0", "build": "1579b02", "label": "CUDA_GRAPH_CHUNK_SIZE=0", "tg": 22.87, "pp": 133.9}
+{"type": "result", "id": "t6", "build": "1579b02", "label": "threads 6", "tg": 22.03, "pp": 128.7}
+{"type": "result", "id": "t12", "build": "1579b02", "label": "threads 12", "tg": 19.03, "pp": 132.5}
+{"type": "result", "id": "spec-stock-v111", "build": "1579b02", "label": "ngram stock 24/64/48", "tg": 20.52, "pp": 129.8}
+{"type": "result", "id": "spec-stock-v10", "build": "v1.0 b1b770d", "label": "ngram stock 24/64/48", "tg": 20.89, "pp": 133.4}
+{"type": "result", "id": "spec-tuned-v111-a", "build": "1579b02", "label": "ngram 16/8/0", "tg": 27.12, "pp": 131.6}
+{"type": "result", "id": "spec-tuned-v111-b", "build": "1579b02", "label": "ngram 16/8/0", "tg": 26.56, "pp": 134.3}
+{"type": "result", "id": "spec-tuned-v111-c", "build": "1579b02", "label": "ngram 16/8/0", "tg": 26.27, "pp": 133.1}
+{"type": "result", "id": "spec-tuned-v10-a", "build": "v1.0 b1b770d", "label": "ngram 16/8/0", "tg": 25.38, "pp": 134.3}
+{"type": "result", "id": "spec-tuned-v10-b", "build": "v1.0 b1b770d", "label": "ngram 16/8/0", "tg": 26.36, "pp": 133.1}
+{"type": "result", "id": "spec-tuned-v10-c", "build": "v1.0 b1b770d", "label": "ngram 16/8/0", "tg": 25.17, "pp": 132.3}
+{"type": "result", "id": "spec-12-6", "build": "1579b02", "label": "ngram 12/6/0", "tg": 27.07, "pp": 132.9}
+{"type": "result", "id": "spec-real-v111", "build": "1579b02", "label": "real text, ngram 16/8/0", "tg": 23.01, "pp": 43.0}
+{"type": "result", "id": "spec-real-v111-no", "build": "1579b02", "label": "real text, nospec", "tg": 23.06, "pp": 44.7}
