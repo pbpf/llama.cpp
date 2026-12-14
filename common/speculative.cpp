@@ -2260,6 +2260,14 @@ struct common_speculative_impl_ngram_mod : public common_speculative_impl {
         }
         result[n - 1] = dparams.id_last;
 
+        {
+            std::vector<llama_token> w(n);
+            std::copy(prompt.begin() + (cur_len - n), prompt.begin() + cur_len, w.begin());
+            SPC_TRC("ngram_mod keydbg: c=%zu n=%zu id_last=%d p[c-1]=%d p[c-2]=%d hit_key=%d hit_noid=%d used=%zu i_last=%zu\n",
+                    cur_len, n, (int) dparams.id_last, (int) prompt[cur_len-1], (int) prompt[cur_len-2],
+                    (int) mod.get(result.data()), (int) mod.get(w.data()), mod.get_used(), sinfo.i_last);
+        }
+
         for (int i = 0; i < params.n_max; ++i) {
             const llama_token token = mod.get(result.data() + i);
             if (token == common_ngram_mod::EMPTY) {
