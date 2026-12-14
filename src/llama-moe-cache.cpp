@@ -243,7 +243,7 @@ struct moe_cache_lru {
     // returns false if the ids select more distinct experts than there are slots
     template <typename F>
     bool plan(int32_t il, const int32_t * ids, size_t n_ids, int64_t n_tokens, int32_t n_used, int32_t n_zero, F && n_cpu,
-            std::vector<fill> & fills, std::vector<fill> & cpu, size_t & n_hit) {
+            std::vector<fill> & fills, std::vector<fill> & cpu, size_t & n_hit, float admission_crf) {
         fills.clear();
         cpu.clear();
         n_hit = 0;
@@ -281,13 +281,24 @@ struct moe_cache_lru {
 
         // the misses with the lowest CRF are left to the CPU, a miss that keeps being used gains CRF and enters the cache
         // all misses are used at the same clock, so their CRF compare without decay
-        const size_t n_c = std::min(n_cpu(misses.size()), misses.size());
-        if (n_c > 0) {
+        size_t n_c = std::min(n_cpu(misses.size()), misses.size());
+        const bool filter_admission = admission_crf > 0.0f && n_tokens == 1 && n_c < misses.size();
+        if (n_c > 0 || filter_admission) {
             std::sort(misses.begin(), misses.end(), [&](int32_t a, int32_t b) {
                 const float crf_a = crf[make_key(il, a)];
                 const float crf_b = crf[make_key(il, b)];
                 return crf_a != crf_b ? crf_a < crf_b : a < b;
             });
+        }
+        if (filter_admission) {
+            const int32_t incumbent = key_of[victim(il)];
+            const float threshold = incumbent < 0 ? admission_crf :
+                std::max(admission_crf, crf[incumbent]*decay(clock[key_layer(incumbent)] - last_use[incumbent]));
+            while (n_c < misses.size() && crf[make_key(il, misses[n_c])] < threshold) {
+                ++n_c;
+            }
+        }
+        if (n_c > 0) {
             GGML_ASSERT((size_t) n_tokens*n_used == n_ids);
             token_zero.assign(n_tokens, 0);
             size_t n_keep = n_c;
@@ -944,6 +955,7 @@ struct llama_moe_cache::impl {
         ggml_context_ptr ctx;
         ggml_backend_buffer_ptr buf;
         size_t buf_size = 0;
+        ggml_backend_buffer_ptr decode_staging;
     };
 
     // layers of the same device with the same expert tensor layout share the banks and the LRU of a group
@@ -982,7 +994,9 @@ struct llama_moe_cache::impl {
         int32_t ig = -1;                    // -1 if the layer is not cached
         ggml_tensor * slot_map = nullptr;   // I32 [1, n_expert] in host memory
         ggml_tensor * slot_map_cpu = nullptr; // looked up in place of slot_map by the graphs with a CPU part, if cpu_share > 0, its data is not used
+        ggml_tensor * slot_map_cpu_skip = nullptr;
         ggml_tensor * cpu_map  = nullptr;   // I32 [1, n_expert] in host memory, if cpu_share > 0
+        ggml_tensor * cpu_ids  = nullptr;   // I32 route for one token, written by the host lookup
         std::vector<int32_t> cpu_experts;   // experts set in cpu_map
         uint32_t cpu_acc = 0;               // fraction of a miss carried over to the next plan, in 1/65536
         int32_t n_used = 0;                 // experts selected per token by the graph, set by build_lookup
@@ -1028,6 +1042,8 @@ struct llama_moe_cache::impl {
     float    cpu_share = 0.0f;
     uint32_t cpu_share_q = 0; // cpu_share in 1/65536, integer so that a simulator can reproduce the rounding
     int32_t  n_zero    = 0; // zero slots per group
+    bool skip_gpu_misses = false;
+    bool compact_cpu_ids = false;
 
     std::unique_ptr<moe_cache_reader> reader;
     std::vector<moe_cache_reader::range> uploads;
@@ -1117,6 +1133,10 @@ struct llama_moe_cache::impl {
         // with misses on the CPU, the n_zero slots after the cached ones stay zero: the device computes these misses as zero
         // one extra slot at the end, CUDA MMQ can read past the last expert
         n_zero = cpu_share > 0.0f ? std::min<int32_t>(n_expert_used, 64) : 0;
+        const char * env_skip_gpu_misses = std::getenv("LLAMA_MOE_CACHE_SKIP_GPU_MISSES");
+        skip_gpu_misses = env_skip_gpu_misses != nullptr && std::atoi(env_skip_gpu_misses) != 0;
+        const char * env_compact_cpu_ids = std::getenv("LLAMA_MOE_CACHE_COMPACT_CPU_IDS");
+        compact_cpu_ids = env_compact_cpu_ids != nullptr && std::atoi(env_compact_cpu_ids) != 0;
         auto alloc_size = [&](const group & g, int32_t n_slots) {
             const size_t alignment = ggml_backend_buft_get_alignment(devices[g.id].buft);
             size_t res = 0;
@@ -1198,7 +1218,7 @@ struct llama_moe_cache::impl {
                 n_scales += std::count_if(rows.begin(), rows.end(), [](int64_t r) { return r > 0; });
             }
             n_tensors[g.id] += (g.ref.size() + n_scales)*(1 + g.layers.size()) + g.n_scalar;
-            n_tensors_host  += g.layers.size()*(n_zero > 0 ? 3 : 1); // slot maps and CPU map
+            n_tensors_host  += g.layers.size()*(n_zero > 0 ? 3 + int(skip_gpu_misses) + int(compact_cpu_ids) : 1);
         }
         if (n_tensors_host == 0) {
             throw std::runtime_error("MoE cache is too small to hold the experts of one token");
@@ -1292,9 +1312,20 @@ struct llama_moe_cache::impl {
                     ggml_format_name(l.slot_map_cpu, "moe_cache.slot_map_cpu-%d", il);
                     layer_of[l.slot_map_cpu] = { il, true };
                     buf_host_size += GGML_PAD(ggml_nbytes(l.slot_map_cpu), alignment_host);
+                    if (skip_gpu_misses) {
+                        l.slot_map_cpu_skip = ggml_new_tensor_2d(ctx_host.get(), GGML_TYPE_I32, 1, g.ref[0]->ne[2]);
+                        ggml_format_name(l.slot_map_cpu_skip, "moe_cache.slot_map_cpu_skip-%d", il);
+                        layer_of[l.slot_map_cpu_skip] = { il, true };
+                        buf_host_size += GGML_PAD(ggml_nbytes(l.slot_map_cpu_skip), alignment_host);
+                    }
                     l.cpu_map = ggml_new_tensor_2d(ctx_host.get(), GGML_TYPE_I32, 1, g.ref[0]->ne[2]);
                     ggml_format_name(l.cpu_map, "moe_cache.cpu_map-%d", il);
                     buf_host_size += GGML_PAD(ggml_nbytes(l.cpu_map), alignment_host);
+                    if (compact_cpu_ids) {
+                        l.cpu_ids = ggml_new_tensor_1d(ctx_host.get(), GGML_TYPE_I32, n_expert_used);
+                        ggml_format_name(l.cpu_ids, "moe_cache.cpu_ids-%d", il);
+                        buf_host_size += GGML_PAD(ggml_nbytes(l.cpu_ids), alignment_host);
+                    }
                 }
             }
             devices[g.id].buf_size += alloc_size(g, g.n_slots);
@@ -1315,6 +1346,21 @@ struct llama_moe_cache::impl {
         if (!no_alloc) {
             ggml_backend_buffer_clear(buf_host.get(), 0xff); // the CPU maps are -1
             buf_host_size = ggml_backend_buffer_get_size(buf_host.get());
+
+            const char * pinned_decode = std::getenv("LLAMA_MOE_CACHE_PINNED_DECODE");
+            if (pinned_decode != nullptr && std::atoi(pinned_decode) != 0) {
+                for (device & d : devices) {
+                    const auto dev = ggml_backend_get_device(d.backend);
+                    const auto reg = ggml_backend_dev_backend_reg(dev);
+                    const auto host_type = ggml_backend_dev_host_buffer_type(dev);
+                    if (d.buf && host_type && reg && std::strcmp(ggml_backend_reg_name(reg), "CUDA") == 0) {
+                        d.decode_staging.reset(ggml_backend_buft_alloc_buffer(host_type, 8ull*1024*1024));
+                        if (d.decode_staging && ggml_backend_buffer_get_type(d.decode_staging.get()) != host_type) {
+                            d.decode_staging.reset();
+                        }
+                    }
+                }
+            }
 
             // zero and unfilled slots keep a unit input scale: activations are divided by it
             for (group & g : groups) {
@@ -1726,7 +1772,7 @@ struct llama_moe_cache::impl {
 
     // the slot map of layer il, if its experts can be read from the cache for n_tokens tokens, nullptr otherwise
     // cpu_part: the graph computes the misses in the CPU map of the layer (see get_cpu_map)
-    ggml_tensor * get_slot_map(int32_t il, int64_t n_tokens, int64_t n_expert_used, bool cpu_part) const {
+    ggml_tensor * get_slot_map(int32_t il, int64_t n_tokens, int64_t n_expert_used, bool cpu_part, bool skip_misses) const {
         if (il < 0 || il >= (int32_t) layers.size() || layers[il].ig < 0) {
             return nullptr;
         }
@@ -1737,6 +1783,10 @@ struct llama_moe_cache::impl {
             return nullptr;
         }
         GGML_ASSERT(!cpu_part || l.slot_map_cpu != nullptr);
+        if (skip_misses) {
+            GGML_ASSERT(l.slot_map_cpu_skip != nullptr);
+            return l.slot_map_cpu_skip;
+        }
         return cpu_part ? l.slot_map_cpu : l.slot_map;
     }
 
@@ -1856,8 +1906,18 @@ struct llama_moe_cache::impl {
         const int64_t n_tokens = ggml_nelements(sel)/n_used;
 
         ids.resize(ggml_nelements(sel));
-        ggml_backend_tensor_get_async(backend, sel, ids.data(), 0, ggml_nbytes(sel));
+        ggml_backend_buffer_t staging = n_tokens == 1 ? devices[g.id].decode_staging.get() : nullptr;
+        const size_t stage_size = staging ? ggml_backend_buffer_get_size(staging) : 0;
+        const size_t slot_bytes = ggml_nbytes(l.slot_map);
+        const size_t routing_space = GGML_PAD(std::max(slot_bytes, ggml_nbytes(sel)), 64);
+        auto * stage = stage_size >= routing_space ? (uint8_t *) ggml_backend_buffer_get_base(staging) : nullptr;
+        void * route = stage != nullptr ? stage : static_cast<void *>(ids.data());
+        // The GPU stream has already consumed the previous layer's staging data when this read finishes.
+        ggml_backend_tensor_get_async(backend, sel, route, 0, ggml_nbytes(sel));
         ggml_backend_synchronize(backend);
+        if (stage) {
+            memcpy(ids.data(), route, ggml_nbytes(sel));
+        }
 
         if (trace != nullptr) {
             write_trace(il, n_used);
@@ -1871,7 +1931,13 @@ struct llama_moe_cache::impl {
             return (size_t) (acc >> 16);
         };
         size_t n_hit = 0;
-        if (!g.lru.plan(il, ids.data(), ids.size(), n_tokens, n_used, n_zero, n_cpu, fills, cpu, n_hit)) {
+        static const float admission_min = [] {
+            const char * env = std::getenv("LLAMA_MOE_CACHE_ADMISSION_CRF");
+            const float value = env == nullptr ? 0.0f : std::strtof(env, nullptr);
+            return std::isfinite(value) && value > 0.0f ? value : 0.0f;
+        }();
+        const float admission_crf = share_q > 0 ? admission_min : 0.0f;
+        if (!g.lru.plan(il, ids.data(), ids.size(), n_tokens, n_used, n_zero, n_cpu, fills, cpu, n_hit, admission_crf)) {
             GGML_ABORT("the MoE cache is too small for the experts selected in layer %d", il);
         }
         if (has_cpu) {
@@ -1884,10 +1950,17 @@ struct llama_moe_cache::impl {
                 cpu_map[f.expert] = f.expert;
                 l.cpu_experts.push_back(f.expert);
             }
+            if (n_tokens == 1 && l.cpu_ids != nullptr && n_used <= l.cpu_ids->ne[0]) {
+                auto * cpu_ids = (int32_t *) l.cpu_ids->data;
+                for (int32_t i = 0; i < n_used; ++i) {
+                    cpu_ids[i] = cpu_map[ids[i]];
+                }
+            }
         }
 
         // upload the missing experts, consecutive experts going to consecutive slots are uploaded together
         size_t bytes = 0;
+        size_t staged = stage ? routing_space : 0;
         for (size_t ip = 0; ip < l.experts.size(); ++ip) {
             const ggml_tensor * w    = l.experts[ip];
             ggml_tensor       * bank = g.banks[ip];
@@ -1901,6 +1974,10 @@ struct llama_moe_cache::impl {
                 const uint8_t * src = (const uint8_t *) w->data + fills[i].expert*expert_size;
                 if (use_reader) {
                     uploads.push_back({ bank, fills[i].slot*expert_size, src, n*expert_size });
+                } else if (stage && !pins.has(w) && n*expert_size <= stage_size - staged) {
+                    memcpy(stage + staged, src, n*expert_size);
+                    ggml_backend_tensor_set_async(backend, bank, stage + staged, fills[i].slot*expert_size, n*expert_size);
+                    staged += n*expert_size;
                 } else {
                     ggml_backend_tensor_set_async(backend, bank, src, fills[i].slot*expert_size, n*expert_size);
                 }
@@ -1928,8 +2005,23 @@ struct llama_moe_cache::impl {
         st.cpu    += cpu.size();
         st.bytes  += bytes;
 
-        // the next copy synchronizes the backend before it changes the slot map again
-        ggml_backend_tensor_set_async(backend, dst, l.slot_map->data, 0, ggml_nbytes(l.slot_map));
+        // The next copy synchronizes the backend before it changes the slot map again.
+        const void * host_slots = l.slot_map->data;
+        if (src == l.slot_map_cpu_skip) {
+            GGML_ASSERT(has_cpu && n_tokens == 1);
+            auto * staging = static_cast<int32_t *>(l.slot_map_cpu_skip->data);
+            std::copy_n(g.lru.slot_map[il], g.lru.n_expert, staging);
+            for (const auto & f : cpu) {
+                staging[f.expert] = -1; // CUDA MMVQ skips the experts computed by the CPU.
+            }
+            host_slots = staging;
+        }
+        if (stage) {
+            // Keep the small slot-map transfer asynchronous as well, so it cannot drain queued uploads.
+            memcpy(stage, host_slots, slot_bytes);
+            host_slots = stage;
+        }
+        ggml_backend_tensor_set_async(backend, dst, host_slots, 0, slot_bytes);
 
         return true;
     }
@@ -1981,8 +2073,18 @@ llama_moe_cache_lookup llama_moe_cache::build_lookup(const llm_graph_context & g
         cpu_part = cpu_part && !(w != nullptr && g.hdmd != nullptr && g.hdmd->rot.count(w) > 0);
     }
 
-    ggml_tensor * cpu_map  = cpu_part ? pimpl->get_cpu_map(il, selected_experts->ne[1]) : nullptr;
-    ggml_tensor * slot_map = pimpl->get_slot_map(il, selected_experts->ne[1], selected_experts->ne[0], cpu_map != nullptr);
+    ggml_tensor * cpu_map = cpu_part ? pimpl->get_cpu_map(il, selected_experts->ne[1]) : nullptr;
+    bool skip_misses = pimpl->skip_gpu_misses && cpu_map != nullptr && !layer.biases && selected_experts->ne[1] == 1;
+    if (skip_misses) {
+        const auto reg = ggml_backend_dev_backend_reg(ggml_backend_get_device(pimpl->backend(il)));
+        skip_misses = reg != nullptr && std::strcmp(ggml_backend_reg_name(reg), "CUDA") == 0;
+        for (ggml_tensor * w : { layer.up_exps, layer.gate_exps, layer.down_exps, layer.gate_up_exps }) {
+            if (w != nullptr) {
+                skip_misses = skip_misses && ggml_is_quantized(w->type) && !g.get_weight_scale(w) && !g.get_input_scale(w);
+            }
+        }
+    }
+    ggml_tensor * slot_map = pimpl->get_slot_map(il, selected_experts->ne[1], selected_experts->ne[0], cpu_map != nullptr, skip_misses);
     if (slot_map == nullptr) {
         return {};
     }
@@ -2072,8 +2174,14 @@ llama_moe_cache_lookup llama_moe_cache::build_lookup(const llm_graph_context & g
     // the misses computed from the host experts, read after the lookup has picked them
     ggml_tensor * cpu_ids = nullptr;
     if (cpu_map != nullptr) {
-        cpu_ids = ggml_get_rows(ctx0, cpu_map, ids); // [1, n_expert_used*n_tokens]
-        cpu_ids = ggml_reshape_2d(ctx0, cpu_ids, selected_experts->ne[0], selected_experts->ne[1]);
+        ggml_tensor * compact = pimpl->layers[il].cpu_ids;
+        if (compact != nullptr && selected_experts->ne[1] == 1 && selected_experts->ne[0] <= compact->ne[0]) {
+            // The preceding host cache lookup already downloaded these ids and populated the CPU route.
+            cpu_ids = ggml_view_2d(ctx0, compact, selected_experts->ne[0], 1, compact->nb[1], 0);
+        } else {
+            cpu_ids = ggml_get_rows(ctx0, cpu_map, ids); // [1, n_expert_used*n_tokens]
+            cpu_ids = ggml_reshape_2d(ctx0, cpu_ids, selected_experts->ne[0], selected_experts->ne[1]);
+        }
     }
 
     return { il, ggml_reshape_2d(ctx0, slots, selected_experts->ne[0], selected_experts->ne[1]), cpu_ids };
