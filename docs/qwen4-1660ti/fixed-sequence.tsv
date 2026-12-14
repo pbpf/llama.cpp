@@ -1,0 +1,5 @@
+label	forced_hashes	sampler_agreement_16k	sampler_agreement_total	p50_ms	p95_ms	max_ms
+fixedsix1-1280-32-guard	4	192	768	27.3175	31.8332	44.686
+fixedsix1-1280-32-qsa4	4	178	729	27.9773	31.466	50.6913
+fixedsix1-1280-32-qsa4fused	4	178	729	28.3077	34.7538	49.6973
+fixedsix1-1280-32-qsa2fused	4	175	721	27.6896	34.0448	50.0547

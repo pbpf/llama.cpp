@@ -1,0 +1,7 @@
+d06a9cd921e2811823cbd4d2c42bf5f1db621d8b81dbca4ef518f9c6d3ef55ee  /opt/llama/lib/libggml-cpu.so.1.2.0
+86328552a244d8dad1dd41a3eeef0b3b26353a1ba365e321c8831e0551fb0dd6  /opt/llama/lib/libggml-cuda.so.1.2.0
+aa8de5064ebfb27ba1c5942d0c2123d08b1284c2b4b33dcee73b7954f18dd018  /opt/llama/lib/libllama.so.1.1.1
+78100ce46421b338f7a589b9fad6c2026eabb4f7f8cc565d5d487c22d6311868  /opt/llama/model.ini
+7b05459503ca06a47636de1c6fc9eaf4c3a085bd9ff4a10cb92bc9a8288d832b  /opt/llama/bin/llama-server
+9ac1d6d207656af457571f7acd06896f0af1a71c40cd14ea1c99d2c1d2bd1832  /opt/llama/lib/llama.cpp/models/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf
+419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4  /opt/llama/lib/llama.cpp/models/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf
