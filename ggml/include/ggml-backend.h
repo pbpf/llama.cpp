@@ -393,6 +393,8 @@ extern "C" {
 
     // Set a callback to be called when the inputs weights of a split are being copied
     GGML_API void                 ggml_backend_sched_set_copy_callback(ggml_backend_sched_t sched, ggml_backend_sched_copy_callback callback, void * user_data);
+    // A MoE copy callback may notify the scheduler after its CPU routes and prefetched activations are ready.
+    GGML_API void                 ggml_backend_sched_moe_cpu_ready(ggml_backend_sched_t sched, struct ggml_cgraph * graph, const struct ggml_tensor * cpu_ids, bool uploading);
 
     // Set a callback to be called when the compute buffers of a graph are being reallocated
     GGML_API void                 ggml_backend_sched_set_realloc_callback(ggml_backend_sched_t sched, ggml_backend_sched_realloc_callback callback, void * user_data);

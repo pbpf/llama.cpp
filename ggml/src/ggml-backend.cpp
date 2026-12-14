@@ -20,6 +20,9 @@
 #include <stdlib.h>
 #include <string.h>
 #include <algorithm>
+#include <condition_variable>
+#include <mutex>
+#include <thread>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
@@ -1202,8 +1205,70 @@ struct ggml_backend_sched_split {
     struct ggml_backend_sched_split_input * inputs;
     int n_inputs;
     int inputs_capacity;
+    const struct ggml_tensor * early_cpu_ids;
     // graph view of this split
     struct ggml_cgraph graph;
+};
+
+struct ggml_backend_sched_host_stage {
+    static constexpr size_t slot_bytes = 128 * 1024;
+    static constexpr int slots = 4;
+    ggml_backend_buffer_t buffer;
+    ggml_backend_event_t events[slots];
+    bool busy[slots];
+    bool tried;
+    int next;
+};
+
+struct ggml_backend_sched_cpu_worker {
+    std::mutex mutex;
+    std::condition_variable ready;
+    std::condition_variable finished;
+    ggml_backend_t backend = nullptr;
+    ggml_cgraph * graph = nullptr;
+    ggml_status status = GGML_STATUS_SUCCESS;
+    bool stopping = false;
+    std::thread thread { [this] { run(); } };
+
+    void run() {
+        std::unique_lock<std::mutex> lock(mutex);
+        while (true) {
+            ready.wait(lock, [&] { return graph != nullptr || stopping; });
+            if (stopping) {
+                return;
+            }
+            lock.unlock();
+            const ggml_status result = ggml_backend_graph_compute_async(backend, graph);
+            lock.lock();
+            status = result;
+            graph = nullptr;
+            finished.notify_one();
+        }
+    }
+
+    void submit(ggml_backend_t next_backend, ggml_cgraph * next_graph) {
+        std::lock_guard<std::mutex> lock(mutex);
+        GGML_ASSERT(graph == nullptr);
+        backend = next_backend;
+        graph = next_graph;
+        ready.notify_one();
+    }
+
+    ggml_status wait() {
+        std::unique_lock<std::mutex> lock(mutex);
+        finished.wait(lock, [&] { return graph == nullptr; });
+        return status;
+    }
+
+    ~ggml_backend_sched_cpu_worker() {
+        wait();
+        {
+            std::lock_guard<std::mutex> lock(mutex);
+            stopping = true;
+        }
+        ready.notify_one();
+        thread.join();
+    }
 };
 
 struct ggml_backend_sched {
@@ -1277,10 +1342,18 @@ struct ggml_backend_sched {
 
     // backends that take host inputs with set_tensor_async, see ggml_backend_dev_caps
     bool fast_async_host_input[GGML_SCHED_MAX_BACKENDS];
+    bool stage_expert_output;
+    bool ordered_cache_copy;
+    ggml_backend_sched_host_stage host_stages[GGML_SCHED_MAX_BACKENDS];
     struct ggml_tensor * prefetched[GGML_SCHED_MAX_SPLIT_INPUTS];
     int n_prefetched;
     int prefetch_split;     // the split that reads the prefetched inputs
     int prefetch_backend_id; // the backend that copies them
+    int early_moe_cpu;
+    int active_split;
+    int early_cpu_split;
+    size_t early_cpu_count;
+    ggml_backend_sched_cpu_worker * cpu_worker;
 };
 
 #define hash_id(tensor) ggml_hash_find_or_insert(&sched->hash_set, tensor)
@@ -2004,6 +2077,7 @@ void ggml_backend_sched_split_graph(ggml_backend_sched_t sched, struct ggml_cgra
     for (int i = 0; i < sched->n_splits; i++) {
         struct ggml_backend_sched_split * split = &sched->splits[i];
         split->graph = ggml_graph_view(graph, split->i_start, split->i_end);
+        split->early_cpu_ids = nullptr;
 
         ggml_backend_graph_optimize(sched->backends[split->backend_id], &split->graph, &opt_params);
     }
@@ -2223,6 +2297,55 @@ static bool ggml_backend_sched_alloc_splits(ggml_backend_sched_t sched) {
     return true;
 }
 
+static bool ggml_backend_sched_stage_expert_output(ggml_backend_sched_t sched, int backend_id,
+                                                    const ggml_tensor * input, ggml_tensor * dst, size_t bytes) {
+    using stage_t = ggml_backend_sched_host_stage;
+    if (!sched->stage_expert_output || sched->n_copies != 1 || bytes > stage_t::slot_bytes ||
+            input->ne[2] != 1 || strncmp(input->name, "ffn_moe_down-", sizeof("ffn_moe_down-") - 1) != 0 ||
+            !ggml_is_contiguous(input)) {
+        return false;
+    }
+
+    auto & stage = sched->host_stages[backend_id];
+    ggml_backend_t backend = sched->backends[backend_id];
+    if (!stage.tried) {
+        stage.tried = true;
+        ggml_backend_dev_t dev = ggml_backend_get_device(backend);
+        ggml_backend_buffer_type_t buft = ggml_backend_dev_host_buffer_type(dev);
+        if (buft == nullptr) {
+            return false;
+        }
+        ggml_backend_buffer_t buffer = ggml_backend_buft_alloc_buffer(buft, stage_t::slot_bytes * stage_t::slots);
+        if (buffer == nullptr || ggml_backend_buffer_get_type(buffer) != buft) {
+            ggml_backend_buffer_free(buffer);
+            return false;
+        }
+        for (int i = 0; i < stage_t::slots; ++i) {
+            stage.events[i] = ggml_backend_event_new(dev);
+            if (stage.events[i] == nullptr) {
+                ggml_backend_buffer_free(buffer);
+                return false;
+            }
+        }
+        stage.buffer = buffer;
+    }
+    if (stage.buffer == nullptr) {
+        return false;
+    }
+
+    const int slot = stage.next;
+    if (stage.busy[slot]) {
+        ggml_backend_event_synchronize(stage.events[slot]);
+    }
+    char * data = (char *) ggml_backend_buffer_get_base(stage.buffer) + slot * stage_t::slot_bytes;
+    memcpy(data, input->data, bytes);
+    ggml_backend_tensor_set_async(backend, dst, data, 0, bytes);
+    ggml_backend_event_record(stage.events[slot], backend);
+    stage.busy[slot] = true;
+    stage.next = (slot + 1) % stage_t::slots;
+    return true;
+}
+
 // returns true if the copy is reading asynchronously from host memory, to safely write to the memory a synchronization on the split backend is then needed
 static bool ggml_backend_sched_copy_input(ggml_backend_sched_t sched, struct ggml_backend_sched_split * split, int input_id) {
     const int split_backend_id = split->backend_id;
@@ -2246,6 +2369,9 @@ static bool ggml_backend_sched_copy_input(ggml_backend_sched_t sched, struct ggm
     if (sched->fast_async_host_input[split_backend_id] && sched->events[split_backend_id][sched->cur_copy] == NULL &&
             ggml_backend_dev_type(ggml_backend_get_device(input_backend)) == GGML_BACKEND_DEVICE_TYPE_CPU &&
             ggml_backend_buffer_is_host(input_buf) && !ggml_backend_sched_is_host_weight(input) && ggml_nbytes(input) > 0) {
+        if (ggml_backend_sched_stage_expert_output(sched, split_backend_id, input, input_cpy, ggml_nbytes(input))) {
+            return false;
+        }
         ggml_backend_tensor_set_async(split_backend, input_cpy, input->data, 0, ggml_nbytes(input));
         return true;
     }
@@ -2261,6 +2387,16 @@ static bool ggml_backend_sched_copy_input(ggml_backend_sched_t sched, struct ggm
         return false;
     }
 
+    // The cache callback enqueues the route read on the destination stream, then waits for it.
+    // With a single copy slot the route wait also orders the previous accesses to the slot map.
+    const bool ordered_cache = sched->ordered_cache_copy && sched->n_copies == 1 &&
+        sched->fast_async_host_input[split_backend_id] && sched->callback_copy != NULL &&
+        ggml_backend_sched_is_host_weight(input) &&
+        strncmp(input->name, "moe_cache.slot_map", sizeof("moe_cache.slot_map") - 1) == 0;
+    if (ordered_cache && sched->callback_copy(split_backend, input, input_cpy, &split->graph, sched->callback_copy_user_data)) {
+        return false;
+    }
+
     // wait for the split backend to finish using the input before overwriting it
     if (sched->events[split_backend_id][sched->cur_copy] != NULL) {
         ggml_backend_event_wait(split_backend, sched->events[split_backend_id][sched->cur_copy]);
@@ -2268,7 +2404,7 @@ static bool ggml_backend_sched_copy_input(ggml_backend_sched_t sched, struct ggm
         ggml_backend_synchronize(split_backend);
     }
 
-    if (sched->callback_copy != NULL && ggml_backend_sched_is_host_weight(input) &&
+    if (!ordered_cache && sched->callback_copy != NULL && ggml_backend_sched_is_host_weight(input) &&
         sched->callback_copy(split_backend, input, input_cpy, &split->graph, sched->callback_copy_user_data)) {
         return false;
     }
@@ -2348,6 +2484,79 @@ static void ggml_backend_sched_prefetch_inputs(ggml_backend_sched_t sched, int s
     }
 }
 
+void ggml_backend_sched_moe_cpu_ready(ggml_backend_sched_t sched, ggml_cgraph * graph, const ggml_tensor * cpu_ids, bool uploading) {
+    if (!sched->early_moe_cpu || (sched->early_moe_cpu == 2 && !uploading) ||
+            (sched->early_moe_cpu == 3 && uploading) ||
+            sched->callback_eval || sched->n_copies != 1 || sched->early_cpu_split >= 0 ||
+            sched->n_prefetched == 0 || sched->prefetch_split != sched->active_split + 1) {
+        return;
+    }
+
+    auto & current = sched->splits[sched->active_split];
+    auto & next = sched->splits[sched->prefetch_split];
+    ggml_backend_t cpu = sched->backends[next.backend_id];
+    if (graph != &current.graph || !sched->fast_async_host_input[current.backend_id] ||
+            ggml_backend_dev_type(cpu->device) != GGML_BACKEND_DEVICE_TYPE_CPU || cpu->iface.get_tensor_async != nullptr) {
+        return;
+    }
+
+    // The CPU graph can start only when all its cross-backend inputs were copied
+    // ahead of the current GPU graph. The route read in the callback already
+    // synchronized the stream that performed those copies.
+    for (int i = 0; i < next.n_inputs; ++i) {
+        const auto & input = next.inputs[i];
+        if (ggml_backend_sched_split_input_requires_copy(sched, &input) &&
+                std::find(sched->prefetched, sched->prefetched + sched->n_prefetched, input.tensor)
+                    == sched->prefetched + sched->n_prefetched) {
+            return;
+        }
+    }
+
+    if (current.early_cpu_ids != cpu_ids) {
+        bool has_cpu_experts = false;
+        for (int i = 0; i < next.graph.n_nodes; ++i) {
+            const ggml_tensor * node = next.graph.nodes[i];
+            if (node->op == GGML_OP_MUL_MAT_ID) {
+                const ggml_tensor * ids = node->src[2];
+                if (ids == nullptr || ids->view_src != cpu_ids || ids->ne[1] != 1) {
+                    return;
+                }
+                has_cpu_experts = true;
+            }
+        }
+        if (!has_cpu_experts) {
+            return;
+        }
+
+        // Prevent overlap when the GPU graph itself can read or write host memory.
+        auto device_tensor = [](const ggml_tensor * t) {
+            const ggml_backend_buffer_t buffer = t->view_src ? t->view_src->buffer : t->buffer;
+            return buffer != nullptr && !ggml_backend_buffer_is_host(buffer);
+        };
+        for (int i = 0; i < graph->n_nodes; ++i) {
+            const ggml_tensor * node = graph->nodes[i];
+            if (ggml_op_is_empty(node->op)) {
+                continue;
+            }
+            if (!device_tensor(node)) {
+                return;
+            }
+            for (const ggml_tensor * src : node->src) {
+                if (src && !device_tensor(src)) {
+                    return;
+                }
+            }
+        }
+        current.early_cpu_ids = cpu_ids;
+    }
+    if (sched->cpu_worker == nullptr) {
+        sched->cpu_worker = new ggml_backend_sched_cpu_worker;
+    }
+    sched->early_cpu_split = sched->prefetch_split;
+    ++sched->early_cpu_count;
+    sched->cpu_worker->submit(cpu, &next.graph);
+}
+
 static enum ggml_status ggml_backend_sched_compute_splits(ggml_backend_sched_t sched) {
     GGML_ASSERT(sched);
     struct ggml_backend_sched_split * splits = sched->splits;
@@ -2358,6 +2567,18 @@ static enum ggml_status ggml_backend_sched_compute_splits(ggml_backend_sched_t s
         struct ggml_backend_sched_split * split = &splits[split_id];
         int split_backend_id = split->backend_id;
         ggml_backend_t split_backend = sched->backends[split_backend_id];
+        sched->active_split = split_id;
+
+        if (split_id == sched->early_cpu_split) {
+            const ggml_status status = sched->cpu_worker->wait();
+            sched->early_cpu_split = -1;
+            sched->n_prefetched = 0;
+            if (status != GGML_STATUS_SUCCESS) {
+                return status;
+            }
+            prev_backend_id = split_backend_id;
+            continue;
+        }
 
         // ensure the previous split's async work has completed before we start
         // this split, the allocator may have reused buffer regions across splits
@@ -2395,6 +2616,10 @@ static enum ggml_status ggml_backend_sched_compute_splits(ggml_backend_sched_t s
         if (!sched->callback_eval) {
             enum ggml_status ec = ggml_backend_graph_compute_async(split_backend, &split->graph);
             if (ec != GGML_STATUS_SUCCESS) {
+                if (sched->early_cpu_split >= 0) {
+                    sched->cpu_worker->wait();
+                    sched->early_cpu_split = -1;
+                }
                 return ec;
             }
         } else {
@@ -2457,6 +2682,13 @@ ggml_backend_sched_t ggml_backend_sched_new(
 
     const char * GGML_SCHED_DEBUG = getenv("GGML_SCHED_DEBUG");
     sched->debug = GGML_SCHED_DEBUG ? atoi(GGML_SCHED_DEBUG) : 0;
+    const char * stage_expert = getenv("GGML_SCHED_STAGE_EXPERT_OUTPUT");
+    sched->stage_expert_output = stage_expert != NULL && atoi(stage_expert) != 0;
+    const char * ordered = getenv("GGML_SCHED_ORDERED_CACHE_COPY");
+    sched->ordered_cache_copy = ordered != NULL && atoi(ordered) != 0;
+    const char * early_cpu = getenv("GGML_SCHED_EARLY_MOE_CPU");
+    sched->early_moe_cpu = early_cpu ? atoi(early_cpu) : 0;
+    sched->early_cpu_split = -1;
 
     sched->debug_realloc = 0;
 #ifdef GGML_SCHED_NO_REALLOC
@@ -2523,11 +2755,23 @@ void ggml_backend_sched_free(ggml_backend_sched_t sched) {
     if (sched == NULL) {
         return;
     }
+    if (sched->early_moe_cpu) {
+        fprintf(stderr, "%s: submitted %zu CPU MoE splits before GPU uploads\n", __func__, sched->early_cpu_count);
+        delete sched->cpu_worker;
+    }
     for (int b = 0; b < sched->n_backends; b++) {
         for (int c = 0; c < sched->n_copies; c++) {
             ggml_backend_event_free(sched->events[b][c]);
         }
         ggml_backend_event_free(sched->prefetch_events[b]);
+        auto & stage = sched->host_stages[b];
+        for (int i = 0; i < ggml_backend_sched_host_stage::slots; ++i) {
+            if (stage.busy[i]) {
+                ggml_backend_event_synchronize(stage.events[i]);
+            }
+            ggml_backend_event_free(stage.events[i]);
+        }
+        ggml_backend_buffer_free(stage.buffer);
     }
     ggml_gallocr_free(sched->galloc);
     ggml_free(sched->ctx);

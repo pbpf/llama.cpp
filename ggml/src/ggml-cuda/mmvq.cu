@@ -4,6 +4,7 @@
 #include "vecdotq.cuh"
 
 #include <cstdint>
+#include <cstdlib>
 #include <type_traits>
 
 // only enabled on DGX Spark, where it is a gain on every type below. On the higher-bandwidth parts the kernel
@@ -1432,6 +1433,43 @@ static void mul_mat_vec_q_switch_ncols_dst(
             GGML_ABORT("fatal error");
     }
 }
+#ifdef GGML_CUDA_TU116_MMVQ
+template<int rows_per_block>
+static __global__ void mul_mat_vec_q8_0_warp_rows(
+        const block_q8_0 * __restrict__ x, const block_q8_1 * __restrict__ y,
+        float * __restrict__ dst, int nrows, int nblocks, int stride_row) {
+    const int row = rows_per_block*blockIdx.x + threadIdx.y;
+    if (row >= nrows) {
+        return;
+    }
+
+    constexpr int warp_size = 32;
+    constexpr int vdr = VDR_Q8_0_Q8_1_MMVQ;
+    constexpr int lanes_per_quant_block = ggml_cuda_type_traits<GGML_TYPE_Q8_0>::qi/vdr;
+    const int lane = threadIdx.x;
+    const int iqs = vdr*(lane % lanes_per_quant_block);
+    const block_q8_0 * x_row = x + size_t(row)*stride_row;
+    float sum = 0.0f;
+
+    for (int block = lane/lanes_per_quant_block; block < nblocks; block += warp_size/lanes_per_quant_block) {
+        sum += vec_dot_q8_0_q8_1(x_row, y + block, block, iqs);
+    }
+
+    sum = warp_reduce_sum<warp_size>(sum);
+    if (lane == 0) {
+        dst[row] = sum;
+    }
+}
+
+template<int rows_per_block>
+static void launch_q8_0_warp_rows(const void * x, const void * y, float * dst, int nrows, int ncols, int stride_row, cudaStream_t stream) {
+    const dim3 block(32, rows_per_block);
+    const int grid = 1 + (nrows - 1)/rows_per_block;
+    mul_mat_vec_q8_0_warp_rows<rows_per_block><<<grid, block, 0, stream>>>(
+            static_cast<const block_q8_0 *>(x), static_cast<const block_q8_1 *>(y), dst, nrows, ncols/QK8_0, stride_row);
+}
+#endif
+
 static void mul_mat_vec_q_switch_type(
         const void * vx, const ggml_type type_x, const void * vy, const int32_t * ids, const ggml_cuda_mm_fusion_args_device fusion, float * dst,
         const int ncols_x, const int nrows_x, const int ncols_dst,
@@ -1440,6 +1478,25 @@ static void mul_mat_vec_q_switch_type(
         const int stride_channel_x, const int stride_channel_y, const int stride_channel_dst,
         const int nsamples_x, const int nsamples_dst, const int stride_sample_x, const int stride_sample_y, const int stride_sample_dst,
         const int ids_stride, cudaStream_t stream) {
+#ifdef GGML_CUDA_TU116_MMVQ
+    if (type_x == GGML_TYPE_Q8_0 && !ids && ncols_dst == 1 && nrows_x >= 256 &&
+            nchannels_x == 1 && nchannels_y == 1 && nchannels_dst == 1 && nsamples_x == 1 && nsamples_dst == 1 &&
+            !fusion.gate && !fusion.x_bias && !fusion.gate_bias && !fusion.shared_up &&
+            ggml_cuda_info().devices[ggml_cuda_get_device()].cc == GGML_CUDA_CC_TURING) {
+        static const int rows = [] {
+            const char * value = std::getenv("GGML_CUDA_TU116_Q8_ROWS");
+            return value ? std::atoi(value) : 4;
+        }();
+        if (rows == 4) {
+            launch_q8_0_warp_rows<4>(vx, vy, dst, nrows_x, ncols_x, stride_row_x, stream);
+            return;
+        }
+        if (rows == 8) {
+            launch_q8_0_warp_rows<8>(vx, vy, dst, nrows_x, ncols_x, stride_row_x, stream);
+            return;
+        }
+    }
+#endif
     switch (type_x) {
         case GGML_TYPE_Q1_0:
             mul_mat_vec_q_switch_ncols_dst<GGML_TYPE_Q1_0>
