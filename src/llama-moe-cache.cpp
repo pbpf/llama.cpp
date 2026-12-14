@@ -1108,6 +1108,16 @@ struct llama_moe_cache::impl {
     std::unique_ptr<moe_cache_reader> reader;
     std::vector<moe_cache_reader::range> uploads;
     moe_cache_pins pins;
+    // The upload stream owns the staging buffer until the copy to the compute stream.
+    ggml_backend_buffer_ptr stage_buffer;
+    ggml_backend_ptr stage_stream;
+    ggml_backend_event_ptr stage_start;
+    ggml_context_ptr stage_ctx;
+    ggml_tensor * stage_view = nullptr;
+    const ggml_tensor * stage_weight = nullptr;
+    size_t stage_capacity = 0;
+    size_t staged_bytes = 0;
+
 
     // LLAMA_MOE_CACHE_TRACE: the selected experts of each slot lookup, for a simulator of the cache
     FILE * trace = nullptr;
@@ -1582,6 +1592,21 @@ struct llama_moe_cache::impl {
                 }
             }
         }
+        const char * setting = std::getenv("LLAMA_MOE_PREFETCH_MIB");
+        if (!no_alloc && !reader && devices.size() == 1 && setting && !pins.empty()) {
+            const auto dev = ggml_backend_get_device(devices[0].backend);
+            const auto reg = ggml_backend_dev_backend_reg(dev);
+            const unsigned long mib = std::strtoul(setting, nullptr, 10);
+            if (reg && std::strcmp(ggml_backend_reg_name(reg), "CUDA") == 0 && mib > 0 && mib <= 64) {
+                stage_start.reset(ggml_backend_event_new(dev));
+                stage_stream.reset(ggml_backend_dev_init(dev, nullptr));
+                if (stage_start && stage_stream) {
+                    stage_ctx = init_ctx(2);
+                    stage_capacity = mib*1024*1024;
+                    stage_buffer.reset(ggml_backend_buft_alloc_buffer(devices[0].buft, stage_capacity));
+                }
+            }
+        }
     }
 
     // the device that caches layer il
@@ -1628,6 +1653,10 @@ struct llama_moe_cache::impl {
     }
 
     ~impl() {
+        if (stage_stream) {
+            ggml_backend_synchronize(stage_stream.get());
+            LLAMA_LOG_INFO("%s: prefetched %.2f MiB of expert weights\n", __func__, staged_bytes/1048576.0);
+        }
         for (group & g : groups) {
             download(g);
         }
@@ -2283,6 +2312,64 @@ bool llama_moe_cache::copy(ggml_backend_t backend, const ggml_tensor * src, ggml
     return pimpl->copy(backend, src, dst, graph);
 }
 
+int64_t llama_moe_cache::take_prefix(ggml_backend_t backend, const ggml_tensor * w, ggml_tensor * dst) {
+    auto & p = *pimpl;
+    if (!p.stage_weight || w != p.stage_weight || backend != p.devices[0].backend) {
+        return 0;
+    }
+    p.stage_weight = nullptr;
+    if (w->type != dst->type || !ggml_are_same_shape(w, dst) || !ggml_are_same_stride(w, dst) || !ggml_is_contiguous(dst)) {
+        return 0;
+    }
+
+    // The CUDA copy orders both streams, including the next write to the staging buffer.
+    const int64_t n = p.stage_view->ne[2];
+    ggml_tensor * target = ggml_view_3d(p.stage_ctx.get(), dst, dst->ne[0], dst->ne[1], n, dst->nb[1], dst->nb[2], 0);
+    ggml_backend_view_init(target);
+    ggml_backend_tensor_copy_async(p.stage_stream.get(), backend, p.stage_view, target);
+    p.staged_bytes += ggml_nbytes(target);
+    return n;
+}
+
+void llama_moe_cache::prefetch_next(ggml_backend_t backend, const ggml_tensor * w) {
+    auto & p = *pimpl;
+    if (!p.stage_buffer || backend != p.devices[0].backend) {
+        return;
+    }
+    const auto it = p.bindings.find(w);
+    if (it == p.bindings.end()) {
+        return;
+    }
+    const auto & weights = p.layers[it->second.il].experts;
+    const size_t next = it->second.ip + 1;
+    if (next >= weights.size()) {
+        return;
+    }
+    const ggml_tensor * src = weights[next];
+    if (!p.pins.has(src) || !ggml_is_contiguous(src) || src->ne[2] != 256 || src->ne[3] != 1 || !src->nb[2]) {
+        return;
+    }
+    const size_t n = std::min<size_t>(p.stage_capacity/src->nb[2], src->ne[2]);
+    if (n == 0 || n > ggml_nbytes(src)/src->nb[2]) {
+        return;
+    }
+
+    p.stage_weight = nullptr;
+    ggml_reset(p.stage_ctx.get());
+    p.stage_view = ggml_new_tensor_3d(p.stage_ctx.get(), src->type, src->ne[0], src->ne[1], n);
+    const size_t size = ggml_nbytes(p.stage_view);
+    if (size != src->nb[2]*n || ggml_backend_buffer_get_alloc_size(p.stage_buffer.get(), p.stage_view) > p.stage_capacity ||
+            ggml_backend_tensor_alloc(p.stage_buffer.get(), p.stage_view, ggml_backend_buffer_get_base(p.stage_buffer.get())) != GGML_STATUS_SUCCESS) {
+        return;
+    }
+
+    // Start after the current weights arrive. The next projection can upload while this one runs.
+    ggml_backend_event_record(p.stage_start.get(), backend);
+    ggml_backend_event_wait(p.stage_stream.get(), p.stage_start.get());
+    ggml_backend_tensor_set_async(p.stage_stream.get(), p.stage_view, src->data, 0, size);
+    p.stage_weight = src;
+}
+
 int64_t llama_moe_cache::copy_experts(ggml_backend_t backend, const ggml_tensor * w, ggml_tensor * dst, int64_t e, int64_t last) {
     return pimpl->copy_experts(backend, w, dst, e, last);
 }
@@ -2308,6 +2395,10 @@ std::map<ggml_backend_buffer_type_t, size_t> llama_moe_cache::memory_breakdown()
         if (d.buf) {
             res[ggml_backend_buffer_get_type(d.buf.get())] += d.buf_size;
         }
+    }
+    if (pimpl->stage_buffer) {
+        auto * buf = pimpl->stage_buffer.get();
+        res[ggml_backend_buffer_get_type(buf)] += ggml_backend_buffer_get_size(buf);
     }
     if (pimpl->buf_host) {
         res[ggml_backend_buffer_get_type(pimpl->buf_host.get())] += pimpl->buf_host_size;

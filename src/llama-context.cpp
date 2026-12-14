@@ -3259,7 +3259,13 @@ bool llama_context::sched_copy_experts(ggml_backend_t backend, const ggml_tensor
     }
 
     // group consecutive experts and copy them together
-    for (int64_t first = 0; first < n_expert; ) {
+    const bool prefetch = lctx->moe_cache && ids->ne[1] >= 256;
+    int64_t prefix = prefetch ? lctx->moe_cache->take_prefix(backend, src, dst) : 0;
+    // Keep the MMQ padding copy when the staged prefix ends a run of selected experts.
+    if (prefix > 0 && prefix < n_expert && st.used[prefix - 1] && !st.used[prefix]) {
+        --prefix;
+    }
+    for (int64_t first = prefix; first < n_expert; ) {
         if (!st.used[first]) {
             first++;
             continue;
@@ -3297,6 +3303,9 @@ bool llama_context::sched_copy_experts(ggml_backend_t backend, const ggml_tensor
 
     if (lctx->moe_cache) {
         lctx->moe_cache->flush_uploads(backend);
+        if (prefetch) {
+            lctx->moe_cache->prefetch_next(backend, src);
+        }
     }
 
     return true;
