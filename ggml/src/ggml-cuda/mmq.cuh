@@ -986,7 +986,13 @@ static __device__ __forceinline__ void mul_mat_q_process_tile(
 
     extern __shared__ int data_mul_mat_q[];
     int * tile_y = data_mul_mat_q + J;
-    int * tile_x = tile_y + GGML_PAD(J*MMQ_TILE_Y_K, nwarps*warp_size);
+    constexpr int y_stride = GGML_PAD(J*MMQ_TILE_Y_K, nwarps*warp_size);
+#if defined(GGML_CUDA_TU116_DP4A) && __CUDA_ARCH__ == GGML_CUDA_CC_TURING
+    constexpr bool paired_y = J <= 32 && (type == GGML_TYPE_IQ4_XS || type == GGML_TYPE_Q4_0);
+#else
+    constexpr bool paired_y = false;
+#endif
+    int * tile_x = tile_y + y_stride*(paired_y ? 2 : 1);
 
 #if defined(BLACKWELL_MMA_AVAILABLE)
     // FP4 tile stores 8 blocks. src1 above Q4 uses the generic
@@ -1010,16 +1016,23 @@ static __device__ __forceinline__ void mul_mat_q_process_tile(
             const int * by0 = y + ncols_y * (kb0 * qk / ne_block) * sz;
 #pragma unroll
             for (int l0 = 0; l0 < J * MMQ_TILE_Y_K; l0 += nwarps * warp_size) {
-                int l = l0 + threadIdx.y*warp_size + threadIdx.x;
-
+                const int l = l0 + threadIdx.y*warp_size + threadIdx.x;
                 tile_y[l] = by0[l];
+                if constexpr (paired_y) {
+                    tile_y[y_stride + l] = by0[ncols_y*sz + l];
+                }
             }
         }
 
         __syncthreads();
-
         vec_dot(tile_x, tile_y, sum, 0);
-
+        if constexpr (paired_y) {
+            // Each half has its own shared-memory range. The two dot products
+            // still accumulate in their original order.
+            vec_dot(tile_x, tile_y + y_stride, sum, MMQ_TILE_NE_K);
+            __syncthreads();
+            continue;
+        }
         __syncthreads();
 
         {
@@ -1528,7 +1541,9 @@ static size_t mmq_get_nbytes_shared(const ggml_cuda_mmq_config & config, const i
     const size_t nbs_ids = config.J*sizeof(int);
     const size_t nbs_x = ggml_cuda_mmq_get_nbytes_shared_x(config, cc);
     const size_t nbs_y = config.J * (sizeof(block_q8_1_mmq));
-    return nbs_ids + nbs_x + GGML_PAD(nbs_y, config.nthreads*sizeof(int));
+    const bool paired_y = ggml_cuda_mmq_use_tu116_dp4a(cc) && config.J <= 32 &&
+                          (config.type == GGML_TYPE_IQ4_XS || config.type == GGML_TYPE_Q4_0);
+    return nbs_ids + nbs_x + GGML_PAD(nbs_y, config.nthreads*sizeof(int))*(paired_y ? 2 : 1);
 }
 
 template <ggml_type type, int J, bool fallback, ggml_prec prec_src1, bool has_fusion>
