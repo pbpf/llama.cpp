@@ -1,5 +1,6 @@
 # Qwen4-35B-A3B 在 GTX 1660 Ti 上的实验记录
 
+[归档校验、清理回执及原机回滚工具的恢复步骤](ARCHIVE.md)
 最后安装于 2026-12-14。可直接编译的 [IQ4_XS 源码和运行说明](https://github.com/pbpf/llama.cpp/tree/dd55714438f96e7d4661c6a8600e19ace72c0668/docs/qwen4-1660ti) 位于单独的发布分支。本分支保留从 Q4_K_M 到 IQ4_XS 的实验脚本、历史选项、候选补丁、逐轮数据和部署记录。
 
 ## 从哪里开始
