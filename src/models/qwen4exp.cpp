@@ -849,7 +849,12 @@ public:
         if (ubatch.n_tokens <= 8*ubatch.n_seqs_unq && ubatch.n_tokens <= 64) {
             return 1;
         }
-        return 4;
+        static const uint32_t group = [] {
+            const char * value = std::getenv("QWEN4_PP_GROUP");
+            const int requested = value ? std::atoi(value) : 4;
+            return requested == 1 || requested == 2 ? requested : 4;
+        }();
+        return group;
     }
 
     ggml_tensor * k_idxs        = nullptr; // I64 [n_tokens]

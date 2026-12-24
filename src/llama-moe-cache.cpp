@@ -1165,6 +1165,10 @@ struct llama_moe_cache::impl {
     ggml_backend_buffer_ptr stage_buffer;
     ggml_backend_ptr stage_stream;
     ggml_backend_event_ptr stage_start;
+    ggml_backend_event_ptr stage_ready;
+    struct stage_run { size_t start, count; };
+    std::vector<stage_run> stage_runs;
+    int pack_runs = 0;
     ggml_context_ptr stage_ctx;
     ggml_tensor * stage_view = nullptr;
     const ggml_tensor * stage_weight = nullptr;
@@ -1672,7 +1676,16 @@ struct llama_moe_cache::impl {
                 stage_start.reset(ggml_backend_event_new(dev));
                 stage_stream.reset(ggml_backend_dev_init(dev, nullptr));
                 if (stage_start && stage_stream) {
-                    stage_ctx = init_ctx(2);
+                    if (const char * limit = std::getenv("LLAMA_MOE_PACK_RUNS")) {
+                        pack_runs = std::clamp(std::atoi(limit), 0, 128);
+                    }
+                    if (pack_runs > 0) {
+                        stage_ready.reset(ggml_backend_event_new(dev));
+                        if (!stage_ready) {
+                            pack_runs = 0;
+                        }
+                    }
+                    stage_ctx = init_ctx(2 + 2*pack_runs);
                     stage_capacity = mib*1024*1024;
                     stage_buffer.reset(ggml_backend_buft_alloc_buffer(devices[0].buft, stage_capacity));
                 }
@@ -2397,7 +2410,13 @@ struct llama_moe_cache::impl {
             return;
         }
         const int32_t n_fit  = (int32_t) std::clamp<int64_t>((int64_t) (size/slot_bytes) - n_zero - 1, 0, (int64_t) n_layers*n_expert);
-        const int32_t n_move = std::min<int32_t>(n_layers - n_keep, (int32_t) std::lround((double) n_layers*n_fit/(gs.n_slots + n_fit)));
+        int32_t n_move = std::min<int32_t>(n_layers - n_keep, (int32_t) std::lround((double) n_layers*n_fit/(gs.n_slots + n_fit)));
+        if (const char * layers_env = std::getenv("LLAMA_MOE_BORROW_LAYERS")) {
+            const int32_t count = std::atoi(layers_env);
+            if (count > 0 && n_move > 0) {
+                n_move = std::min(count, n_layers - n_keep);
+            }
+        }
         // with fewer slots, the small ubatches that the source serves would run the moved layers from the host experts
         const int32_t n_min  = (int32_t) std::max<int64_t>(n_expert_used, std::min<int64_t>({ (int64_t) borrow_n_tokens*n_expert_used, n_expert, gs.n_slots }));
         if (n_fit < n_min || n_move < 1) {
@@ -2798,13 +2817,36 @@ bool llama_moe_cache::copy(ggml_backend_t backend, const ggml_tensor * src, ggml
     return pimpl->copy(backend, src, dst, graph);
 }
 
-int64_t llama_moe_cache::take_window(ggml_backend_t backend, const ggml_tensor * w, ggml_tensor * dst, int64_t & begin) {
+int64_t llama_moe_cache::take_window(ggml_backend_t backend, const ggml_tensor * w, ggml_tensor * dst, int64_t & begin, uint16_t * packed) {
     auto & p = *pimpl;
     if (!p.stage_weight || w != p.stage_weight || backend != p.devices[0].backend) {
         return 0;
     }
     p.stage_weight = nullptr;
     if (w->type != dst->type || !ggml_are_same_shape(w, dst) || !ggml_are_same_stride(w, dst) || !ggml_is_contiguous(dst)) {
+        return 0;
+    }
+
+    if (!p.stage_runs.empty()) {
+        // One dependency per projection. All D2D reads run on the compute
+        // stream before stage_start can permit a new write to the buffer.
+        GGML_ASSERT(dst->ne[2] == 256);
+        ggml_backend_event_wait(backend, p.stage_ready.get());
+        size_t offset = 0;
+        for (const auto & run : p.stage_runs) {
+            auto * source = ggml_view_3d(p.stage_ctx.get(), p.stage_view, w->ne[0], w->ne[1],
+                    run.count, w->nb[1], w->nb[2], offset*w->nb[2]);
+            auto * target = ggml_view_3d(p.stage_ctx.get(), dst, w->ne[0], w->ne[1],
+                    run.count, w->nb[1], w->nb[2], run.start*w->nb[2]);
+            ggml_backend_view_init(source);
+            ggml_backend_view_init(target);
+            ggml_backend_tensor_copy_async(backend, backend, source, target);
+            for (size_t i = 0; i < run.count; ++i) {
+                packed[run.start + i] = (uint16_t) (run.count - i);
+            }
+            offset += run.count;
+        }
+        p.staged_bytes += offset*w->nb[2];
         return 0;
     }
 
@@ -2842,6 +2884,7 @@ void llama_moe_cache::prefetch_next(ggml_backend_t backend, const ggml_tensor * 
     }
 
     p.stage_weight = nullptr;
+    p.stage_runs.clear();
     ggml_reset(p.stage_ctx.get());
     p.stage_view = ggml_new_tensor_3d(p.stage_ctx.get(), src->type, src->ne[0], src->ne[1], n);
     const size_t size = ggml_nbytes(p.stage_view);
@@ -2861,6 +2904,49 @@ void llama_moe_cache::prefetch_next(ggml_backend_t backend, const ggml_tensor * 
         auto host = [&](size_t e) {
             return used[e] && (!slots || slots[e] >= group.n_slots) ? 1 : 0;
         };
+        if (p.pack_runs) {
+            // Pack only selected host experts. Favor long runs to reduce
+            // transfer count, keeping the IDs and arithmetic order unchanged.
+            for (size_t i = 0; i < used.size();) {
+                if (!host(i)) {
+                    ++i;
+                    continue;
+                }
+                const size_t first = i++;
+                while (i < used.size() && host(i)) {
+                    ++i;
+                }
+                p.stage_runs.push_back({first, i - first});
+            }
+            if (p.stage_runs.empty()) {
+                return;
+            }
+            std::sort(p.stage_runs.begin(), p.stage_runs.end(), [](auto a, auto b) {
+                return a.count != b.count ? a.count > b.count : a.start < b.start;
+            });
+            size_t nr = 0, total = 0;
+            for (auto & run : p.stage_runs) {
+                if (nr == (size_t) p.pack_runs || total == n) {
+                    break;
+                }
+                run.count = std::min(n - total, run.count);
+                total += run.count;
+                ++nr;
+            }
+            p.stage_runs.resize(nr);
+            std::sort(p.stage_runs.begin(), p.stage_runs.end(), [](auto a, auto b) { return a.start < b.start; });
+            ggml_backend_event_record(p.stage_start.get(), backend);
+            ggml_backend_event_wait(p.stage_stream.get(), p.stage_start.get());
+            size_t offset = 0;
+            for (const auto & run : p.stage_runs) {
+                ggml_backend_tensor_set_async(p.stage_stream.get(), p.stage_view,
+                        (const uint8_t *) src->data + run.start*src->nb[2], offset, run.count*src->nb[2]);
+                offset += run.count*src->nb[2];
+            }
+            ggml_backend_event_record(p.stage_ready.get(), p.stage_stream.get());
+            p.stage_weight = src;
+            return;
+        }
         int score = 0, best = -1;
         for (size_t i = 0; i < used.size(); ++i) {
             score += host(i);

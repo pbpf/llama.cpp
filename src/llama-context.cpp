@@ -3461,7 +3461,9 @@ bool llama_context::sched_copy_experts(ggml_backend_t backend, const ggml_tensor
     // group consecutive experts and copy them together
     const bool prefetch = lctx->moe_cache && ids->ne[1] >= 256;
     int64_t begin = 0;
-    int64_t end = prefetch ? lctx->moe_cache->take_window(backend, src, dst, begin) : 0;
+    // 256-expert projections only. The run lengths are valid just for this destination.
+    uint16_t packed[256] = {};
+    int64_t end = prefetch ? lctx->moe_cache->take_window(backend, src, dst, begin, packed) : 0;
     // Keep the MMQ padding copy when the window ends a run of selected experts.
     if (end > begin && end < n_expert && st.used[end - 1] && !st.used[end]) {
         --end;
@@ -3483,7 +3485,8 @@ bool llama_context::sched_copy_experts(ggml_backend_t backend, const ggml_tensor
         // the experts in the MoE cache are copied from device memory, the others are uploaded
         int64_t next = first;
         for (int64_t e = first; e <= last && lctx->moe_cache; ) {
-            const int64_t n = lctx->moe_cache->copy_experts(backend, src, dst, e, last);
+            const int64_t n = n_expert == 256 && packed[e] ?
+                std::min<int64_t>(packed[e], last - e + 1) : lctx->moe_cache->copy_experts(backend, src, dst, e, last);
             if (n == 0) {
                 e++;
                 continue;

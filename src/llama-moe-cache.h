@@ -81,7 +81,7 @@ public:
     // ggml_backend_sched copy callback, returns false if src is not a slot map
     bool copy(ggml_backend_t backend, const ggml_tensor * src, ggml_tensor * dst, ggml_cgraph * graph);
 
-    int64_t take_window(ggml_backend_t backend, const ggml_tensor * w, ggml_tensor * dst, int64_t & begin);
+    int64_t take_window(ggml_backend_t backend, const ggml_tensor * w, ggml_tensor * dst, int64_t & begin, uint16_t * packed);
     void prefetch_next(ggml_backend_t backend, const ggml_tensor * w, const std::vector<bool> & used);
 
     // for large batches: copy the experts of w that are in the cache, starting at expert e and up to expert last, to the copy dst of w
