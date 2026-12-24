@@ -10,7 +10,7 @@
 #define GGML_MMQ_TURING_MMA_AVAILABLE
 #endif
 
-static inline bool ggml_cuda_mmq_use_tu116_dp4a(int cc) {
+static constexpr __host__ bool ggml_cuda_mmq_use_tu116_dp4a(int cc) {
 #ifdef GGML_CUDA_TU116_DP4A
     return cc == GGML_CUDA_CC_TURING;
 #else

@@ -1557,20 +1557,20 @@ static void mul_mat_vec_q_switch_type(
         const int nsamples_x, const int nsamples_dst, const int stride_sample_x, const int stride_sample_y, const int stride_sample_dst,
         const int ids_stride, cudaStream_t stream) {
 #ifdef GGML_CUDA_TU116_MMVQ
-    if (type_x == GGML_TYPE_Q8_0 && !ids && ncols_dst == 1 && nrows_x >= 256 &&
+    if (type_dst == GGML_TYPE_F32 && type_x == GGML_TYPE_Q8_0 && !ids && ncols_dst == 1 && nrows_x >= 256 &&
             nchannels_x == 1 && nchannels_y == 1 && nchannels_dst == 1 && nsamples_x == 1 && nsamples_dst == 1 &&
-            !fusion.gate && !fusion.x_bias && !fusion.gate_bias && !fusion.shared_up &&
+            !fusion.gate && !fusion.x_bias && !fusion.gate_bias && !fusion.shared_up && !fusion.x_scale && !fusion.gate_scale &&
             ggml_cuda_info().devices[ggml_cuda_get_device()].cc == GGML_CUDA_CC_TURING) {
         static const int rows = [] {
             const char * value = std::getenv("GGML_CUDA_TU116_Q8_ROWS");
             return value ? std::atoi(value) : 4;
         }();
         if (rows == 4) {
-            launch_q8_0_warp_rows<4>(vx, vy, dst, nrows_x, ncols_x, stride_row_x, stream);
+            launch_q8_0_warp_rows<4>(vx, vy, static_cast<float *>(dst), nrows_x, ncols_x, stride_row_x, stream);
             return;
         }
         if (rows == 8) {
-            launch_q8_0_warp_rows<8>(vx, vy, dst, nrows_x, ncols_x, stride_row_x, stream);
+            launch_q8_0_warp_rows<8>(vx, vy, static_cast<float *>(dst), nrows_x, ncols_x, stride_row_x, stream);
             return;
         }
     }

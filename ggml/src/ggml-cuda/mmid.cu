@@ -4,6 +4,8 @@
 #include "convert.cuh"
 #include "mmid.cuh"
 
+#include <cstdlib>
+
 // To reduce shared memory use, store "it" and "iex_used" with 22/10 bits each.
 struct mm_ids_helper_store {
     uint32_t data;
@@ -84,7 +86,7 @@ static __global__ void mm_ids_helper(
         const int n_tokens, const int n_expert_used_var, const int nchannels_y, const uint3 tile_width,
         const int si1, const int sis1, const bool write_inverse, const int ne_store,
         ggml_cuda_float_type_t<type_dst> * __restrict__ dst, const int n_experts, const int nrows, const int64_t stride_channel_dst,
-        const int64_t stride_col_dst) {
+        const int64_t stride_col_dst, const bool by_expert) {
     typedef ggml_cuda_float_type_t<type_dst> dst_t;
     constexpr int warp_size = ggml_cuda_get_physical_warp_size();
     const int n_expert_used = n_expert_used_template == 0 ? n_expert_used_var : n_expert_used_template;
@@ -248,7 +250,7 @@ static __global__ void mm_ids_helper(
     // The while loop covers all tiles at the seams containing the column with % tile_width == 0.
     // The tiles of the skipped slots are empty, no matrix multiplication is done for them.
     while (col_high > fastdiv(col_low + tile_width.z - 1, tile_width) * tile_width.z) {
-        tile_spec[fastdiv(col_low + tile_width.z - 1, tile_width) + max(expert, 0)]
+        tile_spec[fastdiv(col_low + tile_width.z - 1, tile_width) + (by_expert ? max(expert, 0) : 0)]
             = {expert, col_low, expert < 0 ? col_low : col_high, /*padding =*/ 0};
 
         col_low  = col_high;
@@ -260,7 +262,8 @@ static __global__ void mm_ids_helper(
     }
 
     // Finally, at most one extra tile_spec between the seams per expert.
-    tile_spec[fastdiv(nex_prev + n_dumped + tile_width.z - 1, tile_width) + expert]
+    const int tail = by_expert ? nex_prev + n_dumped : n_tokens*n_expert_used;
+    tile_spec[fastdiv(tail + tile_width.z - 1, tile_width) + expert]
         = {expert, col_low, col_high, /*padding =*/ 0};
 }
 
@@ -290,9 +293,14 @@ static void launch_mm_ids_helper(
     const size_t nbytes_store_core = std::min(smpbo - ne_shared_pad * sizeof(mm_ids_helper_store), n_tokens * sizeof(mm_ids_helper_store));
     const size_t nbytes_shared = nbytes_store_core + ne_shared_pad * sizeof(mm_ids_helper_store);
     const size_t ne_store = nbytes_shared / sizeof(mm_ids_helper_store);
+    // A/B switch for the legacy layout. Both layouts use exactly the same number of tiles.
+    static const bool by_expert = [] {
+        const char * value = std::getenv("GGML_CUDA_MOE_EXPERT_ORDER");
+        return !value || std::atoi(value) != 0;
+    }();
     mm_ids_helper<n_expert_used_template, type_dst><<<num_blocks, block_size, nbytes_shared, stream>>>
         (ids, ids_src1, ids_dst, tile_spec, n_tokens, n_expert_used_var, nchannels_y, tile_width_fd, si1, sis1, write_inverse, ne_store,
-         dst, n_experts, nrows, stride_channel_dst, stride_col_dst);
+         dst, n_experts, nrows, stride_channel_dst, stride_col_dst, by_expert);
 }
 
 template <ggml_type type_dst>
