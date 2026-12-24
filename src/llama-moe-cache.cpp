@@ -1242,6 +1242,20 @@ struct llama_moe_cache::impl {
             borrow_n_tokens--;
         }
 
+        // Limit the lifetime of the borrowed banks independently of the
+        // scheduler's CPU/GPU threshold. A larger graph still uses the host
+        // weights and invalidates the borrowed slots before the next decode.
+        if (const char * limit = std::getenv("LLAMA_MOE_BORROW_MAX_TOKENS")) {
+            char * end = nullptr;
+            const long cap = std::strtol(limit, &end, 10);
+            if (end != limit && *end == 0 && cap >= 0 && cap <= max_batch) {
+                borrow_n_tokens = std::min(borrow_n_tokens, (uint32_t) cap);
+                LLAMA_LOG_INFO("%s: expert scratch reuse limited to %u tokens\n", __func__, borrow_n_tokens);
+            } else {
+                LLAMA_LOG_WARN("%s: invalid LLAMA_MOE_BORROW_MAX_TOKENS, ignoring\n", __func__);
+            }
+        }
+
         // only cache layers that keep all of their experts in CPU memory, on the device the layer is assigned to
         for (size_t il = 0; il < model.layers.size(); ++il) {
             std::vector<llama_moe_cache_scales> scales;
@@ -1982,6 +1996,9 @@ struct llama_moe_cache::impl {
         // large batches use most experts of a layer, so they gain little from the cache and would evict the experts used in generation
         // the scheduler only reads host experts, the others always use the cache, even with 0 tokens (no outputs in the last layer)
         const bool host = groups[l.ig].host;
+        if (is_borrowed(l.ig) && !build_has_banks(groups[l.ig].id)) {
+            return nullptr;
+        }
         if ((n_tokens == 0 && host) || n_tokens > max_batch || std::min(n_tokens*n_expert_used, l.slot_map->ne[1]) > groups[l.ig].n_slots) {
             return nullptr;
         }
@@ -2291,6 +2308,9 @@ struct llama_moe_cache::impl {
     // with a limit, all chunks are reallocated when one grows, and some backends give all buffers the same address, so borrow_prepare would not see that the banks are lost
     std::vector<ggml_backend_t> borrow_backends() const {
         std::vector<ggml_backend_t> res;
+        if (borrow_n_tokens == 0) {
+            return res;
+        }
         for (size_t id = 0; id < devices.size(); ++id) {
             if (std::none_of(groups.begin(), groups.end(), [&](const group & g) { return g.id == (int32_t) id && g.host && g.n_slots > 0; })) {
                 continue;
