@@ -543,6 +543,10 @@ bool ggml_cuda_mmq_fusion_is_efficient(
     const int    nsm   = ggml_cuda_info().devices[device].nsm;
     const size_t smpbo = ggml_cuda_info().devices[device].smpbo;
 
+    if (ggml_cuda_mmq_use_tu116_dp4a(cc)) {
+        return false;
+    }
+
     // Same tile width as ggml_cuda_mul_mat_q; the fused kernel has no fallback and writes I/2 output rows per tile.
     const bool      fallback  = false;
     const ggml_prec prec_src1 = ggml_cuda_mmq_get_prec_src1(type, prec_requested, cc);

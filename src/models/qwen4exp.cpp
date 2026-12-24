@@ -5,7 +5,9 @@
 
 #include <algorithm>
 #include <cinttypes>
+#include <cstdlib>
 #include <cstring>
+#include <iterator>
 
 // bad metadata must be catchable: GGML_ASSERT aborts the whole process
 static void qwen4exp_require_nonzero(const llama_model_loader & ml, llm_kv kid, uint32_t value) {
@@ -836,7 +838,7 @@ public:
 
     // tokens per cell list, 0 for the n_kv-wide mask: flash attention reads only the listed rows, so the other
     // sequences of a unified cache cost nothing
-    // with few tokens per sequence (decode, drafts) each token has its own list, a prompt shares one list per 8 tokens,
+    // with few tokens per sequence (decode, drafts) each token has its own list, a prompt shares one list per 4 tokens,
     // the query tile of the flash attention kernels
     // every graph takes the lists, at any cache size: a graph of another shape replaces the reserved allocation, and
     // the growing graphs of a prompt then re-plan it at every ubatch
@@ -844,7 +846,10 @@ public:
         if (!cparams.flash_attn || !cparams.fused_kv_rows || !cparams.fused_top_k_mask) {
             return 0;
         }
-        return ubatch.n_tokens <= 8*ubatch.n_seqs_unq && ubatch.n_tokens <= 64 ? 1 : 8;
+        if (ubatch.n_tokens <= 8*ubatch.n_seqs_unq && ubatch.n_tokens <= 64) {
+            return 1;
+        }
+        return 4;
     }
 
     ggml_tensor * k_idxs        = nullptr; // I64 [n_tokens]
@@ -1514,6 +1519,7 @@ ggml_tensor * llama_model_qwen4exp::graph::build_layer_ffn(ggml_tensor * cur, co
         return cur;
     }
 
+    const int moe_start = ggml_graph_n_nodes(gf);
     ggml_tensor * moe_out =
         build_moe_ffn(cur,
             model.layers[il].ffn_gate_inp,
@@ -1548,6 +1554,39 @@ ggml_tensor * llama_model_qwen4exp::graph::build_layer_ffn(ggml_tensor * cur, co
 
         ffn_shexp = ggml_mul(ctx0, ffn_shexp, shared_gate);
         cb(ffn_shexp, "ffn_shexp_gated", il);
+
+        static const bool overlap_shared = [] {
+            const char * value = std::getenv("LLAMA_MOE_CACHE_OVERLAP_SHARED");
+            return value != nullptr && std::atoi(value) != 0;
+        }();
+        if (overlap_shared && cur->ne[1] == 1 && cparams.cb_eval == nullptr) {
+            const int shared_start = ggml_graph_n_nodes(gf);
+            ggml_tensor ** nodes = ggml_graph_nodes(gf);
+            const auto cpu_expert = [&](const ggml_tensor * node) {
+                if (node->op != GGML_OP_MUL_MAT_ID) {
+                    return false;
+                }
+                const ggml_tensor * ids = node->src[2]->view_src;
+                return ids != nullptr && std::strncmp(ids->name, "moe_cache.cpu_ids-", sizeof("moe_cache.cpu_ids-") - 1) == 0;
+            };
+            const int cpu_start = std::find_if(nodes + moe_start, nodes + shared_start, cpu_expert) - nodes;
+            if (cpu_start < shared_start) {
+                // Submit the shared GPU expert with the cached experts before starting the CPU experts.
+                ggml_build_forward_expand(gf, ffn_shexp);
+                const int shared_end = ggml_graph_n_nodes(gf);
+                const auto crossed = [&](const ggml_tensor * input) {
+                    return std::find(nodes + cpu_start, nodes + shared_start, input) != nodes + shared_start;
+                };
+                bool independent = true;
+                for (int i = shared_start; i < shared_end && independent; ++i) {
+                    independent = !crossed(nodes[i]->view_src) &&
+                        std::none_of(std::begin(nodes[i]->src), std::end(nodes[i]->src), crossed);
+                }
+                if (independent) {
+                    std::rotate(nodes + cpu_start, nodes + shared_start, nodes + shared_end);
+                }
+            }
+        }
 
         cur = ggml_add(ctx0, moe_out, ffn_shexp);
         cb(cur, "ffn_out", il);

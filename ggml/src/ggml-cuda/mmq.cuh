@@ -15,8 +15,21 @@ typedef void (*ggml_cuda_mmq_load_tiles_t)(const char * __restrict__ x, const ch
     const int kbx0, const int i_max, const int stride);
 typedef void (*ggml_cuda_mmq_vec_dot_t)(const int * __restrict__ x, const int * __restrict__ y, float * __restrict__ sum, const int k00);
 
+#include "vecdotq.cuh"
+#include "mma.cuh"
+
+#if defined(TURING_MMA_AVAILABLE) && !defined(GGML_MMQ_TURING_MMA_AVAILABLE)
+#undef TURING_MMA_AVAILABLE
+#define GGML_MMQ_RESTORE_TURING_MMA
+#endif
+
 #include "mmq-load-tiles.cuh"
 #include "mmq-vec-dot.cuh"
+
+#ifdef GGML_MMQ_RESTORE_TURING_MMA
+#define TURING_MMA_AVAILABLE
+#undef GGML_MMQ_RESTORE_TURING_MMA
+#endif
 
 template <ggml_type type, int J, bool fallback, ggml_prec prec_src1, ggml_type type_dst> static __device__ __forceinline__ void ggml_cuda_mmq_write_back_dp4a(
         const float * __restrict__ sum, const int32_t * __restrict__ ids_dst, ggml_cuda_float_type_t<type_dst> * __restrict__ dst,
@@ -477,7 +490,13 @@ static __device__ __forceinline__ void mul_mat_q_process_tile(
 
     extern __shared__ int data_mul_mat_q[];
     int * tile_y = data_mul_mat_q + J;
-    int * tile_x = tile_y + GGML_PAD(J*MMQ_TILE_Y_K, nwarps*warp_size);
+    constexpr int y_stride = GGML_PAD(J*MMQ_TILE_Y_K, nwarps*warp_size);
+#if defined(GGML_CUDA_TU116_DP4A) && __CUDA_ARCH__ == GGML_CUDA_CC_TURING
+    constexpr bool paired_y = J <= 32 && (type == GGML_TYPE_IQ4_XS || type == GGML_TYPE_Q4_0);
+#else
+    constexpr bool paired_y = false;
+#endif
+    int * tile_x = tile_y + y_stride*(paired_y ? 2 : 1);
 
 #if defined(BLACKWELL_MMA_AVAILABLE)
     // FP4 tile stores 8 blocks. src1 above Q4 uses the generic
@@ -501,16 +520,23 @@ static __device__ __forceinline__ void mul_mat_q_process_tile(
             const int * by0 = y + ncols_y * (kb0 * qk / ne_block) * sz;
 #pragma unroll
             for (int l0 = 0; l0 < J * MMQ_TILE_Y_K; l0 += nwarps * warp_size) {
-                int l = l0 + threadIdx.y*warp_size + threadIdx.x;
-
+                const int l = l0 + threadIdx.y*warp_size + threadIdx.x;
                 tile_y[l] = by0[l];
+                if constexpr (paired_y) {
+                    tile_y[y_stride + l] = by0[ncols_y*sz + l];
+                }
             }
         }
 
         __syncthreads();
-
         vec_dot(tile_x, tile_y, sum, 0);
-
+        if constexpr (paired_y) {
+            // Each half has its own shared-memory range. The two dot products
+            // still accumulate in their original order.
+            vec_dot(tile_x, tile_y + y_stride, sum, MMQ_TILE_NE_K);
+            __syncthreads();
+            continue;
+        }
         __syncthreads();
 
         {
@@ -595,11 +621,11 @@ static __global__ void mul_mat_q(
         const uint3 sample_ratio, const uint3 nsamples_y, const int stride_sample_x, const int stride_sample_y, const int stride_sample_dst,
         const uint3 ntj, const uint3 ntizw, const ggml_type type_dst) {
 
-#ifdef TURING_MMA_AVAILABLE
+#ifdef GGML_MMQ_TURING_MMA_AVAILABLE
     constexpr bool fusion_available = true;
 #else
     constexpr bool fusion_available = false;
-#endif // TURING_MMA_AVAILABLE
+#endif // GGML_MMQ_TURING_MMA_AVAILABLE
 #ifdef BLACKWELL_MMA_AVAILABLE
     constexpr bool native_fp4_available = true;
 #else

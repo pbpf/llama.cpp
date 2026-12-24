@@ -1730,6 +1730,119 @@ static void ggml_compute_forward_mul_mat_id_scale(
     }
 }
 
+static int ggml_cpu_expert_prefetch_rows = 0;
+
+static inline void ggml_cpu_prefetch_expert_row(const char * weights, int64_t row, int64_t end, size_t stride) {
+#if defined(__GNUC__) || defined(__clang__)
+    const int ahead = ggml_cpu_expert_prefetch_rows;
+    if (ahead > 0 && row + ahead < end) {
+        const char * next = weights + (row + ahead)*stride;
+        for (size_t byte = 0; byte < stride; byte += 128) {
+            __builtin_prefetch(next + byte, 0, 1);
+        }
+    }
+#else
+    GGML_UNUSED_VARS(weights, row, end, stride);
+#endif
+}
+
+// A one-token expert has one output column, so split rows directly across
+// workers and leave inactive experts out of the work distribution.
+static void ggml_compute_forward_mul_mat_id_one_token(
+        const struct ggml_compute_params * params, struct ggml_tensor * dst, struct ggml_tensor * second) {
+    const struct ggml_tensor * src0 = dst->src[0];
+    const struct ggml_tensor * src1 = dst->src[1];
+    const struct ggml_tensor * ids = dst->src[2];
+    const int nth = params->nth;
+    const int ith = params->ith;
+    const int n_slots = (int) ids->ne[0];
+    const int64_t rows = dst->ne[0];
+    const int64_t k = src0->ne[0];
+    const enum ggml_type vec_type = type_traits_cpu[src0->type].vec_dot_type;
+    const ggml_vec_dot_t dot = type_traits_cpu[src0->type].vec_dot;
+    const bool convert = src1->type != vec_type;
+    const size_t vec_bytes = ggml_row_size(vec_type, k);
+
+    int active_slots[32];
+    int32_t experts[32];
+    int count = 0;
+    for (int slot = 0; slot < n_slots; ++slot) {
+        const int32_t expert = *(const int32_t *) ((const char *) ids->data + slot*ids->nb[0]);
+        GGML_ASSERT(expert == -1 || (expert >= 0 && expert < src0->ne[2]));
+        experts[slot] = expert;
+        if (expert != -1) {
+            active_slots[count++] = slot;
+        } else if (slot % nth == ith) {
+            memset((char *) dst->data + slot*dst->nb[1], 0, rows*sizeof(float));
+            if (second) {
+                memset((char *) second->data + slot*second->nb[1], 0, rows*sizeof(float));
+            }
+        }
+    }
+
+    if (convert && count > 0) {
+        const int64_t block = ggml_blck_size(vec_type);
+        const int64_t start = ((ith * (k/block))/nth)*block;
+        const int64_t end = (((ith + 1) * (k/block))/nth)*block;
+        const size_t off = (start/block)*ggml_type_size(vec_type);
+        const ggml_from_float_t quantize = type_traits_cpu[vec_type].from_float;
+        for (int64_t row = 0; row < src1->ne[1]; ++row) {
+            if (src1->ne[1] != 1 && experts[row] < 0) {
+                continue;
+            }
+            const char * input = (const char *) src1->data + row*src1->nb[1] + start*src1->nb[0];
+            char * output = (char *) params->wdata + row*vec_bytes + off;
+            if (src1->type == GGML_TYPE_BF16) {
+                ggml_cpu_bf16_to_vec_dot_type((const ggml_bf16_t *) input, output, end - start, vec_type);
+            } else {
+                quantize((const float *) input, output, end - start);
+            }
+        }
+        ggml_barrier(params->threadpool);
+    }
+
+    const int64_t work = rows*count;
+    const int64_t end = (ith + 1)*work/nth;
+    for (int64_t i = ith*work/nth; i < end;) {
+        const int slot = active_slots[i/rows];
+        const int64_t start_row = i % rows;
+        const int64_t end_row = MIN(rows, start_row + end - i);
+        const char * weights = (const char *) src0->data + experts[slot]*src0->nb[2];
+        const int64_t vec_row = src1->ne[1] == 1 ? 0 : slot;
+        const char * vec = convert ? (const char *) params->wdata + vec_row*vec_bytes :
+                                    (const char *) src1->data + vec_row*src1->nb[1];
+        float * output = (float *) ((char *) dst->data + slot*dst->nb[1]);
+        for (int64_t row = start_row; row < end_row; ++row) {
+            ggml_cpu_prefetch_expert_row(weights, row, end_row, src0->nb[1]);
+            dot(k, output + row, 0, weights + row*src0->nb[1], 0, vec, 0, 1);
+        }
+        if (second) {
+            const struct ggml_tensor * second_weights = second->src[0];
+            const char * weights2 = (const char *) second_weights->data + experts[slot]*second_weights->nb[2];
+            float * output2 = (float *) ((char *) second->data + slot*second->nb[1]);
+            const ggml_vec_dot_t dot2 = type_traits_cpu[second_weights->type].vec_dot;
+            for (int64_t row = start_row; row < end_row; ++row) {
+                ggml_cpu_prefetch_expert_row(weights2, row, end_row, second_weights->nb[1]);
+                dot2(k, output2 + row, 0, weights2 + row*second_weights->nb[1], 0, vec, 0, 1);
+            }
+        }
+        i += end_row - start_row;
+    }
+
+    ggml_compute_forward_mul_mat_id_scale(params, dst);
+}
+
+static bool ggml_mul_mat_id_one_token_supported(const struct ggml_tensor * dst) {
+    const struct ggml_tensor * weights = dst->src[0];
+    const struct ggml_tensor * input = dst->src[1];
+    const struct ggml_tensor * ids = dst->src[2];
+    const enum ggml_type type = weights->type;
+    return ids->ne[1] == 1 && input->ne[2] == 1 && input->ne[3] == 1 && ids->ne[0] <= 32 &&
+           weights->ne[1] <= INT_MAX && (input->ne[1] == 1 || input->ne[1] == ids->ne[0]) &&
+           ggml_is_quantized(type) && (input->type == type_traits_cpu[type].vec_dot_type ||
+           input->type == GGML_TYPE_F32 || input->type == GGML_TYPE_BF16);
+}
+
 static void ggml_compute_forward_mul_mat_id(
         const struct ggml_compute_params * params,
               struct ggml_tensor * dst) {
@@ -1767,6 +1880,11 @@ static void ggml_compute_forward_mul_mat_id(
     // row groups
     const int n_ids = ids->ne[0]; // n_expert_used
     const int n_as  = ne02;       // n_expert
+
+    if (ggml_mul_mat_id_one_token_supported(dst)) {
+        ggml_compute_forward_mul_mat_id_one_token(params, dst, NULL);
+        return;
+    }
 
     void * wdata_cur = params->wdata;
 
@@ -3005,6 +3123,8 @@ void ggml_threadpool_resume(struct ggml_threadpool * threadpool) {
 #endif
 }
 
+static int ggml_cpu_single_token_expert_threads = 0;
+
 struct ggml_cplan ggml_graph_plan(
           const struct ggml_cgraph * cgraph,
                                int   n_threads,
@@ -3015,6 +3135,25 @@ struct ggml_cplan ggml_graph_plan(
     }
     if (n_threads <= 0) {
         n_threads = threadpool ? threadpool->n_threads : GGML_DEFAULT_N_THREADS;
+    }
+
+    if (ggml_cpu_single_token_expert_threads > 0 && n_threads > ggml_cpu_single_token_expert_threads) {
+        // Single-token expert splits have little work per worker. Limit their team independently
+        // of the larger prompt batches, which retain the configured thread count.
+        bool has_expert = false;
+        bool has_batched_matmul = false;
+        for (int i = 0; i < cgraph->n_nodes; ++i) {
+            const struct ggml_tensor * node = cgraph->nodes[i];
+            if (node->op == GGML_OP_MUL_MAT_ID) {
+                has_expert = true;
+                has_batched_matmul |= !ggml_mul_mat_id_one_token_supported(node);
+            } else if (node->op == GGML_OP_MUL_MAT) {
+                has_batched_matmul |= ggml_nrows(node->src[1]) > 1;
+            }
+        }
+        if (has_expert && !has_batched_matmul) {
+            n_threads = ggml_cpu_single_token_expert_threads;
+        }
     }
 
 #if defined(__EMSCRIPTEN__) && !defined(__EMSCRIPTEN_PTHREADS__)
@@ -3261,6 +3400,7 @@ struct ggml_cplan ggml_graph_plan(
 // Try to fuse the current node with subsequent nodes for better performance.
 // Returns the number of nodes skipped by fusion (>=1), or 0 if no fusion was applied.
 static bool ggml_cpu_disable_fusion = false;  // initialized once in ggml_cpu_init(), read-only afterwards
+static bool ggml_cpu_fuse_single_token_experts = false;
 
 static int ggml_cpu_try_fuse_ops(
         const struct ggml_cgraph * cgraph,
@@ -3273,6 +3413,34 @@ static int ggml_cpu_try_fuse_ops(
     }
 
     struct ggml_tensor * node = cgraph->nodes[node_n];
+
+    if (ggml_cpu_fuse_single_token_experts && node->op == GGML_OP_MUL_MAT_ID && node_n + 1 < cgraph->n_nodes) {
+        struct ggml_tensor * next = cgraph->nodes[node_n + 1];
+        if (next->op == GGML_OP_MUL_MAT_ID && (next->flags & GGML_TENSOR_FLAG_COMPUTE) &&
+                node->src[1] == next->src[1] && node->src[2] == next->src[2] &&
+                !node->src[3] && !next->src[3] && ggml_are_same_shape(node, next) &&
+                node->type == GGML_TYPE_F32 && next->type == GGML_TYPE_F32 &&
+                ggml_are_same_shape(node->src[0], next->src[0]) &&
+                ggml_mul_mat_id_one_token_supported(node) && ggml_mul_mat_id_one_token_supported(next) &&
+                type_traits_cpu[node->src[0]->type].vec_dot_type == type_traits_cpu[next->src[0]->type].vec_dot_type &&
+                ggml_is_contiguous(node) && ggml_is_contiguous(next) &&
+                ggml_is_contiguous(node->src[0]) && ggml_is_contiguous(next->src[0]) &&
+                ggml_is_contiguous(node->src[1]) && cplan->abort_callback == NULL) {
+            size_t extra_work;
+            if (ggml_cpu_extra_work_size(params->nth, node, &extra_work) ||
+                    ggml_cpu_extra_work_size(params->nth, next, &extra_work)) {
+                return 0;
+            }
+            const uintptr_t a = (uintptr_t) node->data;
+            const uintptr_t b = (uintptr_t) next->data;
+            if (a + ggml_nbytes(node) <= b || b + ggml_nbytes(next) <= a) {
+                // Gate and up projections share the same activation. Quantize it once, and keep the
+                // same workers on both projections until the next graph barrier.
+                ggml_compute_forward_mul_mat_id_one_token(params, node, next);
+                return 1;
+            }
+        }
+    }
 
     if (node->op == GGML_OP_RMS_NORM) {
         // RMS_NORM + MUL fusion
@@ -4132,6 +4300,12 @@ void ggml_cpu_init(void) {
         {
             const char * env = getenv("GGML_CPU_DISABLE_FUSION");
             ggml_cpu_disable_fusion = (env != NULL && atoi(env) == 1);
+            env = getenv("GGML_CPU_FUSE_SINGLE_TOKEN_EXPERTS");
+            ggml_cpu_fuse_single_token_experts = (env != NULL && atoi(env) == 1);
+            env = getenv("GGML_CPU_SINGLE_TOKEN_EXPERT_THREADS");
+            ggml_cpu_single_token_expert_threads = env ? atoi(env) : 0;
+            env = getenv("GGML_CPU_EXPERT_PREFETCH_ROWS");
+            ggml_cpu_expert_prefetch_rows = env ? atoi(env) : 0;
         }
 
         is_first_call = false;

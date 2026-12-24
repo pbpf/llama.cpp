@@ -472,6 +472,7 @@ struct hash_node {
     int buffer_id;
     struct buffer_address addr;
     bool allocated;
+    bool indexer_mask;
 };
 
 struct tensor_alloc {
@@ -789,6 +790,10 @@ static void ggml_gallocr_alloc_graph_impl(ggml_gallocr_t galloc, struct ggml_cgr
         ggml_gallocr_allocate_node(galloc, leaf, get_node_buffer_id(leaf_buffer_ids, i));
     }
 
+    const char * setting = getenv("GGML_COMPACT_INDEXER");
+    const bool compact = setting && strcmp(setting, "1") == 0;
+    bool has_mask = false;
+
     // count number of children and views
     // allocate other graph inputs and leafs first to avoid overwriting them
     for (int i = 0; i < graph->n_nodes; i++) {
@@ -813,11 +818,29 @@ static void ggml_gallocr_alloc_graph_impl(ggml_gallocr_t galloc, struct ggml_cgr
                 continue;
             }
 
-            ggml_gallocr_hash_get(galloc, src)->n_children += 1;
+            struct hash_node * hn = ggml_gallocr_hash_get(galloc, src);
+            hn->n_children += 1;
+            if (compact && node->op == GGML_OP_LIGHTNING_INDEXER && j == 3 && src->op == GGML_OP_NONE && !src->view_src) {
+                hn->indexer_mask = true;
+                has_mask = true;
+            }
 
             // allocate explicit inputs
             if (src->flags & GGML_TENSOR_FLAG_INPUT) {
                 ggml_gallocr_allocate_node(galloc, src, get_node_buffer_id(node_buffer_ids, i));
+            }
+        }
+    }
+
+    // Place shared mask copies before the temporary expert weights.
+    if (has_mask) {
+        for (int i = 0; i < graph->n_nodes; i++) {
+            struct ggml_tensor * node = graph->nodes[i];
+            if (node->op == GGML_OP_NONE && node->type == GGML_TYPE_F16 && !node->view_src) {
+                struct hash_node * hn = ggml_gallocr_hash_get(galloc, node);
+                if (hn->indexer_mask && hn->n_children > 1) {
+                    ggml_gallocr_allocate_node(galloc, node, get_node_buffer_id(node_buffer_ids, i));
+                }
             }
         }
     }
@@ -834,6 +857,17 @@ static void ggml_gallocr_alloc_graph_impl(ggml_gallocr_t galloc, struct ggml_cgr
                 continue;
             }
             ggml_gallocr_allocate_node(galloc, parent, buffer_id);
+        }
+
+        // The row mask outlives the scores and must stay live during flash attention.
+        if (has_mask && node->op == GGML_OP_LIGHTNING_INDEXER) {
+            for (int j = i + 1; j < graph->n_nodes && j - i <= 8; j++) {
+                struct ggml_tensor * sel = graph->nodes[j];
+                if (sel->op == GGML_OP_CUSTOM && !sel->view_src && sel->src[1] == node && sel->src[0] &&
+                        sel->src[0]->op == GGML_OP_TOP_K && sel->src[0]->src[0] == node) {
+                    ggml_gallocr_allocate_node(galloc, sel, get_node_buffer_id(node_buffer_ids, j));
+                }
+            }
         }
 
         // allocate node

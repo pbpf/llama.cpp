@@ -129,6 +129,15 @@ if (CUDAToolkit_FOUND)
                              ${GGML_SOURCES_CUDA}
                             )
 
+    option(GGML_CUDA_TU116_DP4A "Use DP4A for Turing MMQ on TU116" OFF)
+    option(GGML_CUDA_TU116_MMVQ "Enable the TU116 Q8_0 single-vector kernel" OFF)
+    if (GGML_CUDA_TU116_DP4A)
+        target_compile_definitions(ggml-cuda PRIVATE GGML_CUDA_TU116_DP4A)
+    endif()
+    if (GGML_CUDA_TU116_MMVQ)
+        target_compile_definitions(ggml-cuda PRIVATE GGML_CUDA_TU116_MMVQ)
+    endif()
+
     target_link_libraries(ggml-cuda PRIVATE ${CMAKE_DL_LIBS})
 
     if (GGML_CUDA_GRAPHS)
