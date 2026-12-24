@@ -1,0 +1,31 @@
+[49791] 0.02.875.034 W load_hparams: image max tokens is capped to 2116 by default, the model supports up to 4096
+[49791] 0.03.024.958 W srv    load_model: cache_reuse is not supported by multimodal, it will be disabled
+[49791] 0.03.111.801 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 131072, kv_unified = 'true'
+[49791] 0.09.123.300 I slot print_timing: id  0 | task 1 | prompt processing, n_tokens =    366, progress = 0.99, t =   5.90 s / 62.03 tokens per second
+[49791] 0.11.196.203 I slot print_timing: id  0 | task 1 | prompt eval time =    5978.02 ms /   370 tokens (   16.16 ms per token,    61.89 tokens per second)
+[49791] 0.11.196.207 I slot print_timing: id  0 | task 1 |        eval time =    1995.73 ms /    78 tokens (   25.92 ms per token,    38.58 tokens per second)
+[49791] 0.11.196.209 I slot print_timing: id  0 | task 1 |       total time =    7973.75 ms /   448 tokens
+[49791] 0.11.196.215 I slot print_timing: id  0 | task 1 |    graphs reused =         77
+[49791] 0.11.196.216 I slot print_timing: id  0 | task 1 |   graph reallocs =          1    /     0        (same size) / (changed size)
+[49791] 0.15.077.815 I slot print_timing: id  0 | task 83 | prompt processing, n_tokens =    235, progress = 0.98, t =   3.85 s / 61.00 tokens per second
+[49791] 0.17.180.544 I slot print_timing: id  0 | task 83 | prompt eval time =    3929.16 ms /   239 tokens (   16.44 ms per token,    60.83 tokens per second)
+[49791] 0.17.180.547 I slot print_timing: id  0 | task 83 |        eval time =    2026.21 ms /    86 tokens (   23.84 ms per token,    41.95 tokens per second)
+[49791] 0.17.180.547 I slot print_timing: id  0 | task 83 |       total time =    5955.38 ms /   325 tokens
+[49791] 0.17.180.548 I slot print_timing: id  0 | task 83 |    graphs reused =        159
+[49791] 0.17.180.549 I slot print_timing: id  0 | task 83 |   graph reallocs =          3    /     0        (same size) / (changed size)
+[49791] 0.18.337.786 I slot print_timing: id  0 | task 173 | prompt eval time =     539.29 ms /    42 tokens (   12.84 ms per token,    77.88 tokens per second)
+[49791] 0.18.337.789 I slot print_timing: id  0 | task 173 |        eval time =     595.58 ms /    21 tokens (   29.78 ms per token,    33.58 tokens per second)
+[49791] 0.18.337.790 I slot print_timing: id  0 | task 173 |       total time =    1134.87 ms /    63 tokens
+[49791] 0.18.337.791 I slot print_timing: id  0 | task 173 |    graphs reused =        178
+[49791] 0.18.337.791 I slot print_timing: id  0 | task 173 |   graph reallocs =          5    /     0        (same size) / (changed size)
+[49791] 1.48.029.160 I slot print_timing: id  0 | task 197 | prompt processing, n_tokens =   2117, progress = 1.00, t =  89.58 s / 23.63 tokens per second
+[49791] 1.49.800.967 I slot print_timing: id  0 | task 197 | prompt eval time =   89660.91 ms /  2121 tokens (   42.27 ms per token,    23.66 tokens per second)
+[49791] 1.49.800.970 I slot print_timing: id  0 | task 197 |        eval time =    1692.88 ms /    63 tokens (   27.30 ms per token,    36.62 tokens per second)
+[49791] 1.49.800.971 I slot print_timing: id  0 | task 197 |       total time =   91353.79 ms /  2184 tokens
+[49791] 1.49.800.972 I slot print_timing: id  0 | task 197 |    graphs reused =        239
+[49791] 1.49.800.973 I slot print_timing: id  0 | task 197 |   graph reallocs =          9    /     0        (same size) / (changed size)
+[49791] 1.50.750.480 I slot print_timing: id  0 | task 264 | prompt eval time =     537.59 ms /    40 tokens (   13.44 ms per token,    74.41 tokens per second)
+[49791] 1.50.750.485 I slot print_timing: id  0 | task 264 |        eval time =     375.23 ms /    14 tokens (   28.86 ms per token,    34.65 tokens per second)
+[49791] 1.50.750.486 I slot print_timing: id  0 | task 264 |       total time =     912.82 ms /    54 tokens
+[49791] 1.50.750.490 I slot print_timing: id  0 | task 264 |    graphs reused =        251
+[49791] 1.50.750.490 I slot print_timing: id  0 | task 264 |   graph reallocs =         11    /     0        (same size) / (changed size)

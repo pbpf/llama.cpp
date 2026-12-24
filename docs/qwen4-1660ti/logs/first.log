@@ -1,0 +1,17 @@
+2026-12-24 22:59:27 saved prior idle slot 4096
+2026-12-24 22:59:28 idle model unloaded, router online [9, 5922, 49]
+2026-12-24 22:59:28 starting checkA:A [9, 5922, 49]
+2026-12-24 22:59:38 checkA copy PP 289.694 TG 42.228 f9ba97180c
+2026-12-24 22:59:43 checkA original PP 85.164 TG 41.687 cf18060e8b
+2026-12-24 22:59:49 checkA sampling PP 86.415 TG 39.954 fd025338a5
+2026-12-24 23:00:46 checkA long16384 PP 317.599 TG 35.300 ff11086b41
+2026-12-24 23:00:47 checkA peak 5787 MiB throttle_ms 800
+2026-12-24 23:00:47 starting checkB:B [9, 5922, 62]
+2026-12-24 23:00:58 checkB copy PP 173.828 TG 36.009 ca070d1380
+2026-12-24 23:01:05 checkB original PP 63.221 TG 35.061 3460c2c184
+2026-12-24 23:01:11 checkB sampling PP 64.189 TG 35.873 a2d2ea6ee4
+2026-12-24 23:02:46 checkB long16384 PP 184.333 TG 31.716 7ada51519c
+2026-12-24 23:02:47 checkB peak 5841 MiB throttle_ms 1612
+2026-12-24 23:02:47 restoring model
+2026-12-24 23:02:51 restored prior idle slot 4096
+2026-12-24 23:02:51 8081 ready {'Qwen4-35B-A3B-text-think': 'loaded'} [5637, 294, 63]

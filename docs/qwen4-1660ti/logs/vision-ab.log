@@ -1,0 +1,48 @@
+2026-12-25 00:07:59 saved prior idle slot 4096
+2026-12-25 00:08:00 idle model unloaded, router online [9, 5922, 59]
+2026-12-25 00:08:00 starting r6V:V:LLAMA_MOE_BORROW_MAX_TOKENS=1:LLAMA_MOE_PACK_RUNS=24:QWEN4_PP_GROUP=2:LLAMA_MOE_BORROW_LAYERS=4:LLAMA_MOE_CACHE_PINNED_DECODE=1 [9, 5922, 59]
+2026-12-25 00:08:10 r6V copy PP 297.928 TG 40.882 370ea37808
+2026-12-25 00:08:16 r6V original PP 79.283 TG 41.016 86b7d92323
+2026-12-25 00:08:21 r6V sampling PP 76.905 TG 41.956 8ec65a875c
+2026-12-25 00:09:16 r6V long16384 PP 336.492 TG 35.429 7922534539
+2026-12-25 00:09:16 r6V peak 5781 MiB throttle_ms 13952
+2026-12-25 00:09:28 starting r6F:F:LLAMA_MOE_BORROW_MAX_TOKENS=1:LLAMA_MOE_PACK_RUNS=24:QWEN4_PP_GROUP=2:LLAMA_MOE_BORROW_LAYERS=4:LLAMA_MOE_CACHE_PINNED_DECODE=1 [9, 5922, 56]
+2026-12-25 00:09:39 r6F copy PP 294.259 TG 40.809 370ea37808
+2026-12-25 00:09:45 r6F original PP 75.141 TG 39.198 86b7d92323
+2026-12-25 00:09:51 r6F sampling PP 48.629 TG 39.538 8ec65a875c
+2026-12-25 00:10:45 r6F long16384 PP 338.365 TG 36.372 7922534539
+2026-12-25 00:10:46 r6F peak 5781 MiB throttle_ms 26068
+2026-12-25 00:10:58 starting r7F:F:LLAMA_MOE_BORROW_MAX_TOKENS=1:LLAMA_MOE_PACK_RUNS=24:QWEN4_PP_GROUP=2:LLAMA_MOE_BORROW_LAYERS=4:LLAMA_MOE_CACHE_PINNED_DECODE=1 [9, 5922, 57]
+2026-12-25 00:11:08 r7F copy PP 295.494 TG 41.403 370ea37808
+2026-12-25 00:11:13 r7F original PP 77.386 TG 40.061 86b7d92323
+2026-12-25 00:11:19 r7F sampling PP 74.149 TG 40.480 8ec65a875c
+2026-12-25 00:12:13 r7F long16384 PP 338.931 TG 37.546 7922534539
+2026-12-25 00:12:13 r7F peak 5781 MiB throttle_ms 18288
+2026-12-25 00:12:25 starting r7V:V:LLAMA_MOE_BORROW_MAX_TOKENS=1:LLAMA_MOE_PACK_RUNS=24:QWEN4_PP_GROUP=2:LLAMA_MOE_BORROW_LAYERS=4:LLAMA_MOE_CACHE_PINNED_DECODE=1 [9, 5922, 57]
+2026-12-25 00:12:35 r7V copy PP 297.085 TG 41.982 370ea37808
+2026-12-25 00:12:41 r7V original PP 78.259 TG 41.594 86b7d92323
+2026-12-25 00:12:46 r7V sampling PP 80.764 TG 41.529 8ec65a875c
+2026-12-25 00:13:40 r7V long16384 PP 338.690 TG 37.354 7922534539
+2026-12-25 00:13:41 r7V peak 5781 MiB throttle_ms 25764
+2026-12-25 00:13:53 starting r8V:V:LLAMA_MOE_BORROW_MAX_TOKENS=1:LLAMA_MOE_PACK_RUNS=24:QWEN4_PP_GROUP=2:LLAMA_MOE_BORROW_LAYERS=4:LLAMA_MOE_CACHE_PINNED_DECODE=1 [9, 5922, 57]
+2026-12-25 00:14:03 r8V copy PP 300.379 TG 42.215 370ea37808
+2026-12-25 00:14:08 r8V original PP 79.997 TG 40.488 86b7d92323
+2026-12-25 00:14:14 r8V sampling PP 77.283 TG 40.964 8ec65a875c
+2026-12-25 00:15:07 r8V long16384 PP 338.707 TG 38.183 7922534539
+2026-12-25 00:15:08 r8V peak 5781 MiB throttle_ms 28056
+2026-12-25 00:15:20 starting r8F:F:LLAMA_MOE_BORROW_MAX_TOKENS=1:LLAMA_MOE_PACK_RUNS=24:QWEN4_PP_GROUP=2:LLAMA_MOE_BORROW_LAYERS=4:LLAMA_MOE_CACHE_PINNED_DECODE=1 [9, 5922, 56]
+2026-12-25 00:15:30 r8F copy PP 303.921 TG 40.946 370ea37808
+2026-12-25 00:15:36 r8F original PP 79.428 TG 41.046 86b7d92323
+2026-12-25 00:15:41 r8F sampling PP 76.629 TG 41.604 8ec65a875c
+2026-12-25 00:16:34 r8F long16384 PP 339.322 TG 38.059 7922534539
+2026-12-25 00:16:35 r8F peak 5781 MiB throttle_ms 17352
+2026-12-25 00:16:35 restoring model
+2026-12-25 00:16:39 restored prior idle slot 4096
+2026-12-25 00:16:39 8081 ready {'Qwen4-35B-A3B-text-think': 'loaded'} [5637, 294, 64]
+Traceback (most recent call last):
+  File "/home/benchmark/llama-v120-lab/bench/vision-ab.py", line 58, in <module>
+    assert (D/'fixed.tsv').is_file() and not (L/'STOP').exists()
+    ^^^^^^
+  File "/home/benchmark/llama-v120-lab/bench/vision-ab.py", line 35, in validate
+    # Each fresh process binds an independent ephemeral loopback port.
+AssertionError: (['/home/benchmark/llama-v120-lab/build-fusion/bin/llama-server', '--model', '/opt/llama/lib/llama.cpp/models/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf', '--alias', 'Qwen4-35B-A3B-text-think', '--host', '127.0.0.1', '--port', '33869', '--no-webui', '-lv', '4', '--ctx-size', '131072', '--batch-size', '2048', '--ubatch-size', '512', '--threads', '6', '--threads-batch', '8', '--poll', '1', '--poll-batch', '1', '--parallel', '1', '--kv-unified', '--flash-attn', 'on', '--cache-type-k', 'q8_0', '--cache-type-v', 'q8_0', '--cpu-moe', '--n-gpu-layers', 'all', '--moe-cache-mib', '1280', '--moe-cache-cpu-share', '0.9', '--cache-reuse', '256', '--cache-ram', '16384', '--backend-sampling', '--spec-type', 'none', '--reasoning', 'on', '--jinja', '--temp', '0.7', '--top-p', '0.95', '--top-k', '20', '--n-predict', '16384'], ['/home/benchmark/llama-v120-lab/build-fusion/bin/llama-server', '--model', '/opt/llama/lib/llama.cpp/models/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf', '--alias', 'Qwen4-35B-A3B-text-think', '--host', '127.0.0.1', '--port', '54285', '--no-webui', '-lv', '4', '--ctx-size', '131072', '--batch-size', '2048', '--ubatch-size', '512', '--threads', '6', '--threads-batch', '8', '--poll', '1', '--poll-batch', '1', '--parallel', '1', '--kv-unified', '--flash-attn', 'on', '--cache-type-k', 'q8_0', '--cache-type-v', 'q8_0', '--cpu-moe', '--n-gpu-layers', 'all', '--moe-cache-mib', '1280', '--moe-cache-cpu-share', '0.9', '--cache-reuse', '256', '--cache-ram', '16384', '--backend-sampling', '--spec-type', 'none', '--reasoning', 'on', '--jinja', '--temp', '0.7', '--top-p', '0.95', '--top-k', '20', '--n-predict', '16384'])

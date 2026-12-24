@@ -1,0 +1,6 @@
+2026-12-25 00:22:14 copy 316.927 41.593 same output False
+2026-12-25 00:22:20 original 81.758 39.062 same output False
+2026-12-25 00:22:26 sampling 75.201 41.423 same output False
+2026-12-25 00:23:19 long16384 341.689 36.437 same output False
+2026-12-25 00:23:19 restored idle tokens 4096
+2026-12-25 00:23:19 GPU peak 5777

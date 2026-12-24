@@ -1,0 +1,12 @@
+build-stock/bin/llama-server: OK
+build-stock/bin/libllama-server-impl.so: OK
+build-stock/bin/libggml-cuda.so.1.3.0: OK
+build-stock/bin/libggml-cpu.so.1.3.0: OK
+build-stock/bin/libllama.so.1.2.0: OK
+build-stock/bin/libmtmd.so.1.2.0: OK
+build-fusion/bin/llama-server: OK
+build-fusion/bin/libllama-server-impl.so: OK
+build-fusion/bin/libggml-cuda.so.1.3.0: OK
+build-fusion/bin/libggml-cpu.so.1.3.0: OK
+build-fusion/bin/libllama.so.1.2.0: OK
+build-fusion/bin/libmtmd.so.1.2.0: OK

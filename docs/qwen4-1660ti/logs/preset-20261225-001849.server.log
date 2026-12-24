@@ -1,0 +1,30 @@
+[37543] 0.03.076.914 W srv    load_model: cache_reuse is not supported by multimodal, it will be disabled
+[37543] 0.03.164.338 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 131072, kv_unified = 'true'
+[37543] 0.09.267.098 I slot print_timing: id  0 | task 1 | prompt processing, n_tokens =    366, progress = 0.99, t =   5.65 s / 64.75 tokens per second
+[37543] 0.11.330.496 I slot print_timing: id  0 | task 1 | prompt eval time =    5731.33 ms /   370 tokens (   15.49 ms per token,    64.56 tokens per second)
+[37543] 0.11.330.499 I slot print_timing: id  0 | task 1 |        eval time =    1984.27 ms /    78 tokens (   25.77 ms per token,    38.81 tokens per second)
+[37543] 0.11.330.500 I slot print_timing: id  0 | task 1 |       total time =    7715.60 ms /   448 tokens
+[37543] 0.11.330.503 I slot print_timing: id  0 | task 1 |    graphs reused =         77
+[37543] 0.11.330.504 I slot print_timing: id  0 | task 1 |   graph reallocs =          1    /     0        (same size) / (changed size)
+[37543] 0.15.136.665 I slot print_timing: id  0 | task 83 | prompt processing, n_tokens =    235, progress = 0.98, t =   3.78 s / 62.22 tokens per second
+[37543] 0.17.231.421 I slot print_timing: id  0 | task 83 | prompt eval time =    3853.29 ms /   239 tokens (   16.12 ms per token,    62.02 tokens per second)
+[37543] 0.17.231.425 I slot print_timing: id  0 | task 83 |        eval time =    2018.51 ms /    86 tokens (   23.75 ms per token,    42.11 tokens per second)
+[37543] 0.17.231.425 I slot print_timing: id  0 | task 83 |       total time =    5871.80 ms /   325 tokens
+[37543] 0.17.231.426 I slot print_timing: id  0 | task 83 |    graphs reused =        159
+[37543] 0.17.231.427 I slot print_timing: id  0 | task 83 |   graph reallocs =          3    /     0        (same size) / (changed size)
+[37543] 0.18.325.022 I slot print_timing: id  0 | task 173 | prompt eval time =     528.40 ms /    42 tokens (   12.58 ms per token,    79.48 tokens per second)
+[37543] 0.18.325.026 I slot print_timing: id  0 | task 173 |        eval time =     546.20 ms /    21 tokens (   27.31 ms per token,    36.62 tokens per second)
+[37543] 0.18.325.026 I slot print_timing: id  0 | task 173 |       total time =    1074.61 ms /    63 tokens
+[37543] 0.18.325.027 I slot print_timing: id  0 | task 173 |    graphs reused =        178
+[37543] 0.18.325.028 I slot print_timing: id  0 | task 173 |   graph reallocs =          5    /     0        (same size) / (changed size)
+[37543] 0.39.836.775 I slot print_timing: id  0 | task 197 | prompt processing, n_tokens =   1050, progress = 1.00, t =  21.41 s / 49.04 tokens per second
+[37543] 0.41.517.738 I slot print_timing: id  0 | task 197 | prompt eval time =   21489.78 ms /  1054 tokens (   20.39 ms per token,    49.05 tokens per second)
+[37543] 0.41.517.741 I slot print_timing: id  0 | task 197 |        eval time =    1603.39 ms /    63 tokens (   25.86 ms per token,    38.67 tokens per second)
+[37543] 0.41.517.742 I slot print_timing: id  0 | task 197 |       total time =   23093.17 ms /  1117 tokens
+[37543] 0.41.517.743 I slot print_timing: id  0 | task 197 |    graphs reused =        239
+[37543] 0.41.517.743 I slot print_timing: id  0 | task 197 |   graph reallocs =          7    /     0        (same size) / (changed size)
+[37543] 0.42.395.718 I slot print_timing: id  0 | task 264 | prompt eval time =     488.59 ms /    40 tokens (   12.21 ms per token,    81.87 tokens per second)
+[37543] 0.42.395.722 I slot print_timing: id  0 | task 264 |        eval time =     358.52 ms /    14 tokens (   27.58 ms per token,    36.26 tokens per second)
+[37543] 0.42.395.723 I slot print_timing: id  0 | task 264 |       total time =     847.11 ms /    54 tokens
+[37543] 0.42.395.724 I slot print_timing: id  0 | task 264 |    graphs reused =        251
+[37543] 0.42.395.725 I slot print_timing: id  0 | task 264 |   graph reallocs =          9    /     0        (same size) / (changed size)

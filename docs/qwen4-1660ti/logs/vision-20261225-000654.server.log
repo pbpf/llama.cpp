@@ -1,0 +1,36 @@
+0.00.023.190 I   Device 0: NVIDIA GeForce GTX 1660 Ti, compute capability 7.5, VMM: yes, VRAM: 5929 MiB
+0.00.031.816 I   Device 0: NVIDIA GeForce GTX 1660 Ti
+0.00.033.689 I cmn  common_param: common_params_print_info: build 5 (ad8d5f4) with GNU 14.2.0 for Linux x86_64
+0.00.113.741 I cmn  common_param:   - CUDA0   : NVIDIA GeForce GTX 1660 Ti (5929 MiB, 5849 MiB free)
+0.00.445.899 I common_memory_breakdown_print: | memory breakdown [MiB]  | total   free     self   model   context   compute    unaccounted |
+0.00.445.902 I common_memory_breakdown_print: |   - CUDA0 (GTX 1660 Ti) |  5929 = 5849 + ( 5442 =  2015 +    3047 +     379) +       -5361 |
+0.00.557.620 I llama_prepare_model_devices: using device CUDA0 (NVIDIA GeForce GTX 1660 Ti) (0000:01:00.0) - 5849 MiB free
+0.01.590.523 I load_tensors: offloaded 42/42 layers to GPU
+0.01.590.526 I load_tensors:   CPU_Mapped model buffer size = 16640.00 MiB
+0.01.590.527 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+0.01.590.528 I load_tensors:        CUDA0 model buffer size =  2015.56 MiB
+0.01.590.529 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+0.01.857.240 I llama_context: n_ctx                 = 131072
+0.01.857.241 I llama_context: n_batch               = 2048
+0.01.857.241 I llama_context: n_ubatch              = 512
+0.01.865.343 I llama_kv_cache:      CUDA0 KV buffer size =  1360.00 MiB
+0.01.868.712 I llama_kv_cache:      CUDA0 KV buffer size =   340.00 MiB
+0.01.877.060 I impl:      CUDA0 MoE cache size =  1278.88 MiB for 16640.00 MiB of host experts, 90% of the misses on the CPU
+0.01.877.064 I impl: 40 layers, q4_K:   778 slots (7.6%, 2.4 tokens worth)
+0.02.690.605 I pin: pinned 16640.00 MiB of mmap'd weights in place, -lm mmap does not pin them
+0.02.741.621 I sched_reserve: CUDA0 compute buffer = 379.68 MiB, the small ubatches need 82.18 MiB + 20.54 MiB margin
+0.02.741.652 I borrow_create: CUDA0: moved 4 layers (q4_K) to the compute buffer, 161 slots, for ubatches of up to 1 tokens
+0.02.750.306 I sched_reserve:      CUDA0 compute buffer size =   379.68 MiB
+0.02.750.310 I sched_reserve:  CUDA_Host compute buffer size =    54.00 MiB
+0.02.951.189 I load_hparams: projector:          qwen3vl_merger
+0.02.951.193 W load_hparams: image max tokens is capped to 2116 by default, the model supports up to 4096
+0.03.089.847 I mtmd_backends: using CPU backend
+0.03.102.998 I mtmd_context:        CPU compute buffer size =   248.10 MiB
+0.03.103.001 W srv    load_model: cache_reuse is not supported by multimodal, it will be disabled
+0.03.189.422 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 131072, kv_unified = 'true'
+0.03.189.433 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 131072
+0.03.455.191 I common_memory_breakdown_print: | memory breakdown [MiB]  | total   free     self   model   context   compute    unaccounted |
+0.03.455.193 I common_memory_breakdown_print: |   - CUDA0 (GTX 1660 Ti) |  5929 =  301 + ( 5474 =  2015 +    3079 +     379) +         154 |
+0.03.455.632 I ~impl: prefetched 0.00 MiB of expert weights
+0.03.455.636 I llama_moe_cache: ubatch <= 8: hits = 226, misses = 700 (0 on the CPU), hit rate = 24.41%, uploaded = 1137.50 MiB
+0.03.455.637 I llama_moe_cache: CUDA0 compute buffer: 4 layers, 161 slots, filled 0 times

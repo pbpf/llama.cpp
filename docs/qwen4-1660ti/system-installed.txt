@@ -1,0 +1,32 @@
+MainPID=182388
+NRestarts=0
+ExecMainStartTimestamp=Fri 2026-12-25 00:21:13 CST
+ActiveState=active
+1e577d8d67edf4d18a773180a7bf0818e0028e01923295e62ad1dbab9fbd22c0  /opt/llama/model.ini
+87c3d255bada89435d1faf27b30fe5119c56b859de53385f7dd471226425eb39  /home/benchmark/.config/systemd/user/llama-vision.service
+1ee60a4868d70211d18c1cadb4b5f37280f0a31cc764ba7b682b5a68952ec449  /home/benchmark/.config/systemd/user/llama-vision.service.d/50-tg-shared.conf
+0db9c2da326da51bf1c1ef294b2172b9dde434ba8510c927990f0be97e181e57  /home/benchmark/.config/systemd/user/llama-vision.service.d/60-tg-direct-dma.conf
+29cdd0260b900cd38e82134088dd9e1db4e300e4cc9b01a3b5ef0e6cfe738f04  /home/benchmark/.config/systemd/user/llama-vision.service.d/70-tg-adaptive-rank.conf
+0bdce4bc68892a80c17b68274c20cf19580b5378d424788db9c58012714e87f5  /home/benchmark/.config/systemd/user/llama-vision.service.d/80-vram-poll1.conf
+fda5fbccf2b8c1ee80342ba786b81ae61eed51335931aed2fca9563a49642828  /home/benchmark/.config/systemd/user/llama-vision.service.d/90-qwen4-iq4-xs.conf
+7d49ff8a5ccaaa7b0ed0ce7f1b955c08c1b521499333e9ab8d66e32bae785d28  /home/benchmark/.config/systemd/user/llama-vision.service.d/95-iq4-guard.conf
+46df3308200d980bc6429fdd04c162f8489734f9df995714b9ef2fe6d6cff18b  /home/benchmark/.config/systemd/user/llama-vision.service.d/98-v120-fusion.conf
+80af998aeb37d1d19c5c9e0ffbf2cfdd51ffbe75910c58593e417a1107bfaba0  /opt/llama/bin/llama-server
+56b35cc96bd7d0db27b5fe81908465d7387296cb6c1327d2c55cf32d3f872f83  /opt/llama/lib/libggml-base.so
+d94e5ed80fcd3fa482fa4c274c520b09d0049cf2700a44e60934ca44520617c9  /opt/llama/lib/libggml-blas.so
+ef8971828ff0dc7edc593bd0f7d8a53a225f8951c76da87fcf45c15cf687d184  /opt/llama/lib/libggml-cpu.so
+229a229298a059daf5e20421479d075b8aca972eed47b020c9a0fc13618089aa  /opt/llama/lib/libggml-cuda.so
+b8a2b07cfdfcef991f4eee1d2a9f0e951ec726c1e9edb51a0ee143dd47bd63dc  /opt/llama/lib/libggml.so
+65e3963e362c1afcc673ddef1d6c095329b766b3fa54134d4619591e365baea7  /opt/llama/lib/libllama-batched-bench-impl.so
+74af7dc8446613fac293513d0e0bdbf9c5611bd288b0878cb15f4aed49fec27c  /opt/llama/lib/libllama-bench-impl.so
+dbc7b9252c3cdabd8371abf231c0c774e3702a55720771fdfd46decb10e9dd31  /opt/llama/lib/libllama-cli-impl.so
+377e4e5b5a45c93ee00234da2ea4470f2b105488f30908d501c43dadd8692ca2  /opt/llama/lib/libllama-common.so
+d1c51339ddfece0c397040f531405c9f480dfba544700213b8aa39089d954205  /opt/llama/lib/libllama-completion-impl.so
+563273d9fc1dfee01f4e34c4002924c43ea45cca9ef5ecc1341793bd4cfafdb8  /opt/llama/lib/libllama-fit-params-impl.so
+d98ac360473b400022b6b8cd6e4856dc70ee3524bec6ff9d93065e0e7bc38e81  /opt/llama/lib/libllama-perplexity-impl.so
+d504ff8ddebda791e1a44bf8c0176b6e7d1626ef7d6f75d6a38bb6d4b7275092  /opt/llama/lib/libllama-quantize-impl.so
+b07fa479590d574e5c33eae0f9971da82dd186e49fd5213c9ae8077bb0245c43  /opt/llama/lib/libllama-server-impl.so
+9d987920df7bfd9b5f45042bf02e12393b7c80c1f3854f483dabbf46ea97f47d  /opt/llama/lib/libllama.so
+5bdd99f7e64b5bbf7a52b1de7ef3de52164be74df51119cf1d50fe49106f8ad7  /opt/llama/lib/libmtmd.so
+/opt/llama/lib/llama.cpp/models/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf 3407894 20516282464 1797216803
+/opt/llama/lib/llama.cpp/models/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf 3407895 11520258240 1797216897

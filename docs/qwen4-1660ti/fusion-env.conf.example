@@ -1,0 +1,7 @@
+# 正式融合版新增参数，沿用其余已有的环境设置。
+[Service]
+Environment=LLAMA_MOE_BORROW_MAX_TOKENS=1
+Environment=LLAMA_MOE_PACK_RUNS=24
+Environment=QWEN4_PP_GROUP=2
+Environment=LLAMA_MOE_BORROW_LAYERS=4
+Environment=LLAMA_MOE_CACHE_PINNED_DECODE=1

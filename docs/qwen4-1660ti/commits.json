@@ -1,0 +1,148 @@
+[
+  {
+    "commit": "be9d29f51a2d26660b7b4240694f3f3972f21933",
+    "parent": "7b923e60af99239b876f33c192b736623ab573cf",
+    "tree": "ac598c532c3f32d516f0f36d25f5093888947259",
+    "time": "2026-12-24T22:46:54+08:00",
+    "subject": "Port the previous IQ4_XS CPU, QSA, MoE and TU116 kernels to v1.2.0",
+    "files": [
+      {
+        "path": "ggml/src/ggml-alloc.c",
+        "added": 35,
+        "removed": 1
+      },
+      {
+        "path": "ggml/src/ggml-cpu/arch/x86/quants.c",
+        "added": 33,
+        "removed": 25
+      },
+      {
+        "path": "ggml/src/ggml-cpu/ggml-cpu.c",
+        "added": 174,
+        "removed": 0
+      },
+      {
+        "path": "ggml/src/ggml-cuda/CMakeLists.txt",
+        "added": 9,
+        "removed": 0
+      },
+      {
+        "path": "ggml/src/ggml-cuda/ggml-cuda.cu",
+        "added": 8,
+        "removed": 0
+      },
+      {
+        "path": "ggml/src/ggml-cuda/mmq-config.cuh",
+        "added": 24,
+        "removed": 4
+      },
+      {
+        "path": "ggml/src/ggml-cuda/mmq.cu",
+        "added": 4,
+        "removed": 0
+      },
+      {
+        "path": "ggml/src/ggml-cuda/mmq.cuh",
+        "added": 33,
+        "removed": 7
+      },
+      {
+        "path": "ggml/src/ggml-cuda/mmvq.cu",
+        "added": 57,
+        "removed": 0
+      },
+      {
+        "path": "src/llama-context.cpp",
+        "added": 15,
+        "removed": 1
+      },
+      {
+        "path": "src/llama-moe-cache.cpp",
+        "added": 314,
+        "removed": 15
+      },
+      {
+        "path": "src/llama-moe-cache.h",
+        "added": 3,
+        "removed": 0
+      },
+      {
+        "path": "src/models/qwen4exp.cpp",
+        "added": 41,
+        "removed": 2
+      }
+    ]
+  },
+  {
+    "commit": "6b8ccf2c5278da67cf9b997dcc803ec31d442ed2",
+    "parent": "be9d29f51a2d26660b7b4240694f3f3972f21933",
+    "tree": "5dac2df9a0796b8dd4a46d535dd7a1897db7723b",
+    "time": "2026-12-24T22:47:42+08:00",
+    "subject": "Limit decode scratch borrowing separately from the expert offload threshold",
+    "files": [
+      {
+        "path": "ggml/src/ggml-cuda/CMakeLists.txt",
+        "added": 3,
+        "removed": 2
+      },
+      {
+        "path": "src/llama-moe-cache.cpp",
+        "added": 20,
+        "removed": 0
+      }
+    ]
+  },
+  {
+    "commit": "3d88c1cd2cafd7bac7e30418c3aec2f329419194",
+    "parent": "6b8ccf2c5278da67cf9b997dcc803ec31d442ed2",
+    "tree": "ef58094a45bd9593be71f902e1ab72b20c7bb46b",
+    "time": "2026-12-24T22:52:33+08:00",
+    "subject": "Guard TU116 MMVQ by output precision and add an expert tile layout control",
+    "files": [
+      {
+        "path": "ggml/src/ggml-cuda/mmid.cu",
+        "added": 12,
+        "removed": 4
+      },
+      {
+        "path": "ggml/src/ggml-cuda/mmq-config.cuh",
+        "added": 1,
+        "removed": 1
+      },
+      {
+        "path": "ggml/src/ggml-cuda/mmvq.cu",
+        "added": 4,
+        "removed": 4
+      }
+    ]
+  },
+  {
+    "commit": "ad8d5f4fa492efc20834885e952f09923990a637",
+    "parent": "3d88c1cd2cafd7bac7e30418c3aec2f329419194",
+    "tree": "de63b828d401e033c0f13d28b7a53e7a07f314ab",
+    "time": "2026-12-24T22:53:40+08:00",
+    "subject": "Pack contiguous host-only expert runs for asynchronous prefetch and tune borrowed layer count",
+    "files": [
+      {
+        "path": "src/llama-context.cpp",
+        "added": 5,
+        "removed": 2
+      },
+      {
+        "path": "src/llama-moe-cache.cpp",
+        "added": 89,
+        "removed": 3
+      },
+      {
+        "path": "src/llama-moe-cache.h",
+        "added": 1,
+        "removed": 1
+      },
+      {
+        "path": "src/models/qwen4exp.cpp",
+        "added": 6,
+        "removed": 1
+      }
+    ]
+  }
+]

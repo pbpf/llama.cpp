@@ -1,0 +1,8 @@
+2026-12-25 00:23:47 saved 4096 idle tokens, refreshing the model worker
+2026-12-25 00:23:52 new child ready 183253
+2026-12-25 00:23:58 copy 305.523 42.452 same output True
+2026-12-25 00:24:04 original 68.664 41.424 same output True
+2026-12-25 00:24:09 sampling 81.186 41.81 same output True
+2026-12-25 00:25:02 long16384 341.154 37.505 same output True
+2026-12-25 00:25:03 restored idle tokens 4096
+2026-12-25 00:25:03 GPU peak 5781

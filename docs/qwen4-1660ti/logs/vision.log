@@ -1,0 +1,40 @@
+2026-12-25 00:06:54 将暂时卸载空闲模型，收到 8081 加载请求或按 Ctrl+C 后退出。日志 /home/benchmark/llama-v120-lab/logs/vision-20261225-000654.server.log
+2026-12-25 00:06:57 saved prior idle slot 4096
+2026-12-25 00:06:57 idle model unloaded, router online [9, 5922, 62]
+2026-12-25 00:07:02 restoring model
+2026-12-25 00:07:05 restored prior idle slot 4096
+2026-12-25 00:07:05 8081 ready {'Qwen4-35B-A3B-text-think': 'loaded'} [5637, 294, 62]
+Traceback (most recent call last):
+  File "/home/benchmark/llama-v120-lab/bench/vision.py", line 161, in <module>
+    run(parser.parse_args().test)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/benchmark/llama-v120-lab/bench/vision.py", line 115, in run
+    with OPENER.open(f'http://127.0.0.1:{PORT}/', timeout=8) as http:
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/urllib/request.py", line 495, in open
+    response = meth(req, response)
+  File "/usr/lib/python3.13/urllib/request.py", line 604, in http_response
+    response = self.parent.error(
+        'http', request, response, code, msg, hdrs)
+  File "/usr/lib/python3.13/urllib/request.py", line 533, in error
+    return self._call_chain(*args)
+           ~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.13/urllib/request.py", line 466, in _call_chain
+    result = func(*args)
+  File "/usr/lib/python3.13/urllib/request.py", line 613, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 415: Unsupported Media Type
+2026-12-25 00:07:21 将暂时卸载空闲模型，收到 8081 加载请求或按 Ctrl+C 后退出。日志 /home/benchmark/llama-v120-lab/logs/vision-20261225-000721.server.log
+2026-12-25 00:07:24 saved prior idle slot 4096
+2026-12-25 00:07:24 idle model unloaded, router online [9, 5922, 59]
+2026-12-25 00:07:28 图文模型已就绪 http://127.0.0.1:18081/ [5629, 302, 60]
+2026-12-25 00:07:36 ocr 8.432 stop A Powdery Surface
+Is Closely Explored
+
+JOHN NOBLE WILFORD
+2026-12-25 00:07:43 scene 6.279 stop 照片的前景是嶙峋突出的岩石峭壁，远处则是蜿蜒于群山之间的碧绿峡湾与湛蓝天空。
+2026-12-25 00:07:44 text 1.138 stop 83
+2026-12-25 00:07:44 restoring model
+2026-12-25 00:07:48 restored prior idle slot 4096
+2026-12-25 00:07:48 8081 ready {'Qwen4-35B-A3B-text-think': 'loaded'} [5637, 294, 62]
+2026-12-25 00:07:48 显存峰值 MiB 5729 检查结果 [('ocr', True), ('scene', True), ('text', True)]

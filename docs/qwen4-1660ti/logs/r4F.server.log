@@ -1,0 +1,87 @@
+0.00.013.790 I   Device 0: NVIDIA GeForce GTX 1660 Ti, compute capability 7.5, VMM: yes, VRAM: 5929 MiB
+0.00.020.159 I   Device 0: NVIDIA GeForce GTX 1660 Ti
+0.00.022.080 I cmn  common_param: common_params_print_info: build 5 (ad8d5f4) with GNU 14.2.0 for Linux x86_64
+0.00.097.947 I cmn  common_param:   - CUDA0   : NVIDIA GeForce GTX 1660 Ti (5929 MiB, 5849 MiB free)
+0.00.418.342 I common_memory_breakdown_print: | memory breakdown [MiB]  | total   free     self   model   context   compute    unaccounted |
+0.00.418.346 I common_memory_breakdown_print: |   - CUDA0 (GTX 1660 Ti) |  5929 = 5849 + ( 5442 =  2015 +    3047 +     379) +       -5361 |
+0.00.529.891 I llama_prepare_model_devices: using device CUDA0 (NVIDIA GeForce GTX 1660 Ti) (0000:01:00.0) - 5849 MiB free
+0.01.552.763 I load_tensors: offloaded 42/42 layers to GPU
+0.01.552.766 I load_tensors:   CPU_Mapped model buffer size = 16640.00 MiB
+0.01.552.767 I load_tensors:   CPU_Mapped model buffer size =   333.44 MiB
+0.01.552.768 I load_tensors:        CUDA0 model buffer size =  2015.56 MiB
+0.01.552.768 I load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB
+0.01.821.681 I llama_context: n_ctx                 = 131072
+0.01.821.681 I llama_context: n_batch               = 2048
+0.01.821.681 I llama_context: n_ubatch              = 512
+0.01.829.221 I llama_kv_cache:      CUDA0 KV buffer size =  1360.00 MiB
+0.01.832.404 I llama_kv_cache:      CUDA0 KV buffer size =   340.00 MiB
+0.01.840.814 I impl:      CUDA0 MoE cache size =  1278.88 MiB for 16640.00 MiB of host experts, 90% of the misses on the CPU
+0.01.840.821 I impl: 40 layers, q4_K:   778 slots (7.6%, 2.4 tokens worth)
+0.02.638.633 I pin: pinned 16640.00 MiB of mmap'd weights in place, -lm mmap does not pin them
+0.02.690.768 I sched_reserve: CUDA0 compute buffer = 379.68 MiB, the small ubatches need 82.18 MiB + 20.54 MiB margin
+0.02.690.800 I borrow_create: CUDA0: moved 4 layers (q4_K) to the compute buffer, 161 slots, for ubatches of up to 1 tokens
+0.02.699.351 I sched_reserve:      CUDA0 compute buffer size =   379.68 MiB
+0.02.699.355 I sched_reserve:  CUDA_Host compute buffer size =    54.00 MiB
+0.02.898.162 W srv    load_model: cache_reuse is not supported by this context, it will be disabled
+0.02.992.288 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 131072, kv_unified = 'true'
+0.02.992.299 I slot   load_model: id  0 | task -1 | new slot, n_ctx = 131072
+0.03.098.301 I slot   operator(): id  0 | task 1 | new prompt, n_ctx_slot = 131072, n_keep = 0, task.n_tokens = 7
+0.03.137.310 I sched_reserve:      CUDA0 compute buffer size =   379.68 MiB
+0.03.137.313 I sched_reserve:  CUDA_Host compute buffer size =    54.00 MiB
+0.03.747.102 I slot print_timing: id  0 | task 1 | prompt eval time =     200.47 ms /     7 tokens (   28.64 ms per token,    34.92 tokens per second)
+0.03.747.105 I slot print_timing: id  0 | task 1 |        eval time =     448.32 ms /    16 tokens (   29.89 ms per token,    33.46 tokens per second)
+0.03.747.106 I slot print_timing: id  0 | task 1 |       total time =     648.79 ms /    23 tokens
+0.03.747.110 I slot print_timing: id  0 | task 1 |    graphs reused =         15
+0.03.747.110 I slot print_timing: id  0 | task 1 |   graph reallocs =          1    /     0        (same size) / (changed size)
+0.03.764.309 I slot   operator(): id  0 | task 19 | new prompt, n_ctx_slot = 131072, n_keep = 0, task.n_tokens = 440
+0.03.777.222 I sched_reserve:      CUDA0 compute buffer size =   379.68 MiB
+0.03.777.227 I sched_reserve:  CUDA_Host compute buffer size =    54.00 MiB
+0.08.212.159 I slot print_timing: id  0 | task 19 | n_gen =    124, tg =  40.95 t/s, tg_3s =  41.28 t/s
+0.09.709.337 I slot print_timing: id  0 | task 19 | prompt eval time =    1444.28 ms /   440 tokens (    3.28 ms per token,   304.65 tokens per second)
+0.09.709.341 I slot print_timing: id  0 | task 19 |        eval time =    4500.73 ms /   192 tokens (   23.56 ms per token,    42.44 tokens per second)
+0.09.709.342 I slot print_timing: id  0 | task 19 |       total time =    5945.01 ms /   632 tokens
+0.09.709.343 I slot print_timing: id  0 | task 19 |    graphs reused =        203
+0.09.709.343 I slot print_timing: id  0 | task 19 |   graph reallocs =          2    /     0        (same size) / (changed size)
+0.09.730.901 I slot   operator(): id  0 | task 214 | new prompt, n_ctx_slot = 131072, n_keep = 0, task.n_tokens = 69
+0.09.743.861 I sched_reserve:      CUDA0 compute buffer size =   379.68 MiB
+0.09.743.866 I sched_reserve:  CUDA_Host compute buffer size =    54.00 MiB
+0.13.610.025 I slot print_timing: id  0 | task 214 | n_gen =    118, tg =  38.76 t/s, tg_3s =  39.10 t/s
+0.15.328.283 I slot print_timing: id  0 | task 214 | prompt eval time =     860.92 ms /    69 tokens (   12.48 ms per token,    80.15 tokens per second)
+0.15.328.286 I slot print_timing: id  0 | task 214 |        eval time =    4736.45 ms /   192 tokens (   24.80 ms per token,    40.33 tokens per second)
+0.15.328.287 I slot print_timing: id  0 | task 214 |       total time =    5597.37 ms /   261 tokens
+0.15.328.288 I slot print_timing: id  0 | task 214 |    graphs reused =        391
+0.15.328.289 I slot print_timing: id  0 | task 214 |   graph reallocs =          3    /     0        (same size) / (changed size)
+0.15.346.383 I slot   operator(): id  0 | task 409 | new prompt, n_ctx_slot = 131072, n_keep = 0, task.n_tokens = 69
+0.15.386.743 I sched_reserve:      CUDA0 compute buffer size =   379.68 MiB
+0.15.386.747 I sched_reserve:  CUDA_Host compute buffer size =    54.00 MiB
+0.19.247.932 I slot print_timing: id  0 | task 409 | n_gen =    121, tg =  39.72 t/s, tg_3s =  40.06 t/s
+0.20.841.553 I slot print_timing: id  0 | task 409 | prompt eval time =     880.71 ms /    69 tokens (   12.76 ms per token,    78.35 tokens per second)
+0.20.841.556 I slot print_timing: id  0 | task 409 |        eval time =    4614.45 ms /   192 tokens (   24.16 ms per token,    41.39 tokens per second)
+0.20.841.557 I slot print_timing: id  0 | task 409 |       total time =    5495.16 ms /   261 tokens
+0.20.841.558 I slot print_timing: id  0 | task 409 |    graphs reused =        579
+0.20.841.558 I slot print_timing: id  0 | task 409 |   graph reallocs =          4    /     0        (same size) / (changed size)
+0.20.882.609 I slot   operator(): id  0 | task 604 | new prompt, n_ctx_slot = 131072, n_keep = 0, task.n_tokens = 16384
+0.20.899.347 I sched_reserve:      CUDA0 compute buffer size =   379.68 MiB
+0.20.899.351 I sched_reserve:  CUDA_Host compute buffer size =    54.00 MiB
+0.26.682.919 I slot print_timing: id  0 | task 604 | prompt processing, n_tokens =   2048, progress = 0.12, t =   5.80 s / 353.09 tokens per second
+0.32.731.391 I slot print_timing: id  0 | task 604 | prompt processing, n_tokens =   4096, progress = 0.25, t =  11.85 s / 345.69 tokens per second
+0.38.725.012 I slot print_timing: id  0 | task 604 | prompt processing, n_tokens =   6144, progress = 0.38, t =  17.84 s / 344.35 tokens per second
+0.44.819.478 I slot print_timing: id  0 | task 604 | prompt processing, n_tokens =   8192, progress = 0.50, t =  23.94 s / 342.23 tokens per second
+0.50.782.230 I slot print_timing: id  0 | task 604 | prompt processing, n_tokens =  10240, progress = 0.62, t =  29.90 s / 342.48 tokens per second
+0.56.845.717 I slot print_timing: id  0 | task 604 | prompt processing, n_tokens =  12288, progress = 0.75, t =  35.96 s / 341.68 tokens per second
+1.02.844.088 I slot print_timing: id  0 | task 604 | prompt processing, n_tokens =  14336, progress = 0.88, t =  41.96 s / 341.65 tokens per second
+1.07.440.797 I slot print_timing: id  0 | task 604 | prompt processing, n_tokens =  15868, progress = 0.97, t =  46.56 s / 340.82 tokens per second
+1.09.070.062 I slot print_timing: id  0 | task 604 | prompt processing, n_tokens =  16380, progress = 1.00, t =  48.19 s / 339.92 tokens per second
+1.12.176.941 I slot print_timing: id  0 | task 604 | n_gen =    107, tg =  35.26 t/s, tg_3s =  35.60 t/s
+1.14.403.436 I slot print_timing: id  0 | task 604 | prompt eval time =   48288.30 ms / 16384 tokens (    2.95 ms per token,   339.30 tokens per second)
+1.14.403.439 I slot print_timing: id  0 | task 604 |        eval time =    5232.51 ms /   192 tokens (   27.40 ms per token,    36.50 tokens per second)
+1.14.403.440 I slot print_timing: id  0 | task 604 |       total time =   53520.81 ms / 16576 tokens
+1.14.403.441 I slot print_timing: id  0 | task 604 |    graphs reused =        769
+1.14.403.442 I slot print_timing: id  0 | task 604 |   graph reallocs =          4    /     0        (same size) / (changed size)
+1.14.407.576 I common_memory_breakdown_print: | memory breakdown [MiB]  | total   free     self   model   context   compute    unaccounted |
+1.14.407.593 I common_memory_breakdown_print: |   - CUDA0 (GTX 1660 Ti) |  5929 =  149 + ( 5474 =  2015 +    3079 +     379) +         306 |
+1.14.407.837 I ~impl: prefetched 81329.69 MiB of expert weights
+1.14.407.842 I llama_moe_cache: ubatch <= 8: hits = 153815, misses = 100602 (86540 on the CPU), hit rate = 60.46%, uploaded = 22850.75 MiB
+1.14.407.843 I llama_moe_cache: ubatch  > 8: hits = 459, misses = 3899 (3379 on the CPU), hit rate = 10.53%, uploaded = 845.00 MiB
+1.14.407.844 I llama_moe_cache: large batches: 38316 experts copied from the cache, 20754.50 MiB
+1.14.407.845 I llama_moe_cache: CUDA0 compute buffer: 4 layers, 161 slots, filled 5 times

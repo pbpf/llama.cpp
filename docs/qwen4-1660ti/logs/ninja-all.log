@@ -1,0 +1,117 @@
+ninja: Entering directory `build-fusion'
+[1/119] Provisioning UI assets
+-- UI: HF stamp matches 'ggml-org/llama-ui|latest', skipping HF fetch
+-- UI: assets unchanged, skipping embedding
+[2/114] Building CXX object examples/diffusion/CMakeFiles/llama-diffusion.dir/diffusion.cpp.o
+[3/114] Building CXX object tools/fit-params/CMakeFiles/llama-fit-params-impl.dir/fit-params.cpp.o
+[4/114] Building CXX object tools/batched-bench/CMakeFiles/llama-batched-bench-impl.dir/batched-bench.cpp.o
+[5/114] Building CXX object tools/cli/CMakeFiles/llama-cli-impl.dir/cli.cpp.o
+[6/114] Building CXX object tools/quantize/CMakeFiles/llama-quantize-impl.dir/quantize.cpp.o
+[7/114] Building CXX object examples/batched/CMakeFiles/llama-batched.dir/batched.cpp.o
+[8/114] Building CXX object tools/completion/CMakeFiles/llama-completion-impl.dir/completion.cpp.o
+[9/114] Building CXX object tools/cli/CMakeFiles/llama-cli-impl.dir/cli-client.cpp.o
+[10/114] Building CXX object examples/embedding/CMakeFiles/llama-embedding.dir/embedding.cpp.o
+[11/114] Building CXX object examples/eval-callback/CMakeFiles/llama-eval-callback.dir/eval-callback.cpp.o
+[12/114] Building CXX object examples/gguf-hash/CMakeFiles/llama-gguf-hash.dir/gguf-hash.cpp.o
+[13/114] Building CXX object examples/gguf/CMakeFiles/llama-gguf.dir/gguf.cpp.o
+[14/114] Building CXX object tools/perplexity/CMakeFiles/llama-perplexity-impl.dir/perplexity.cpp.o
+[15/114] Building CXX object examples/lookup/CMakeFiles/llama-lookup-merge.dir/lookup-merge.cpp.o
+[16/114] Building CXX object examples/idle/CMakeFiles/llama-idle.dir/idle.cpp.o
+[17/114] Building CXX object examples/lookup/CMakeFiles/llama-lookup-create.dir/lookup-create.cpp.o
+[18/114] Building CXX object examples/debug/CMakeFiles/llama-debug.dir/debug.cpp.o
+[19/114] Building CXX object examples/lookup/CMakeFiles/llama-lookup.dir/lookup.cpp.o
+[20/114] Building CXX object tools/cli/CMakeFiles/llama-cli-impl.dir/cli-context.cpp.o
+[21/114] Building CXX object examples/lookahead/CMakeFiles/llama-lookahead.dir/lookahead.cpp.o
+[22/114] Building CXX object examples/simple/CMakeFiles/llama-simple.dir/simple.cpp.o
+[23/114] Building CXX object examples/simple-chat/CMakeFiles/llama-simple-chat.dir/simple-chat.cpp.o
+[24/114] Building CXX object examples/lookup/CMakeFiles/llama-lookup-stats.dir/lookup-stats.cpp.o
+[25/114] Building CXX object examples/passkey/CMakeFiles/llama-passkey.dir/passkey.cpp.o
+[26/114] Linking CXX static library examples/diffusion/libllama-diffusion.a
+[27/114] Building CXX object examples/parallel/CMakeFiles/llama-parallel.dir/parallel.cpp.o
+[28/114] Building CXX object examples/speculative-simple/CMakeFiles/llama-speculative-simple.dir/speculative-simple.cpp.o
+[29/114] Building CXX object examples/retrieval/CMakeFiles/llama-retrieval.dir/retrieval.cpp.o
+[30/114] Building CXX object examples/gen-docs/CMakeFiles/llama-gen-docs.dir/gen-docs.cpp.o
+[31/114] Linking CXX shared library bin/libllama-batched-bench-impl.so
+[32/114] Building CXX object tools/batched-bench/CMakeFiles/llama-batched-bench.dir/main.cpp.o
+[33/114] Building CXX object examples/training/CMakeFiles/llama-finetune.dir/finetune.cpp.o
+[34/114] Building CXX object pocs/vdot/CMakeFiles/llama-vdot.dir/vdot.cpp.o
+[35/114] Building CXX object pocs/vdot/CMakeFiles/llama-q8dot.dir/q8dot.cpp.o
+[36/114] Building CXX object tools/llama-bench/CMakeFiles/llama-bench.dir/main.cpp.o
+[37/114] Building CXX object tools/completion/CMakeFiles/llama-completion.dir/main.cpp.o
+[38/114] Linking CXX shared library bin/libllama-completion-impl.so
+[39/114] Building CXX object tools/llama-bench/CMakeFiles/llama-bench-impl.dir/llama-bench.cpp.o
+[40/114] Building CXX object tools/perplexity/CMakeFiles/llama-perplexity.dir/main.cpp.o
+[41/114] Linking CXX shared library bin/libllama-perplexity-impl.so
+[42/114] Building CXX object tools/quantize/CMakeFiles/llama-quantize.dir/main.cpp.o
+[43/114] Linking CXX shared library bin/libllama-quantize-impl.so
+[44/114] Building CXX object tools/cli/CMakeFiles/llama-cli.dir/main.cpp.o
+[45/114] Linking CXX shared library bin/libllama-bench-impl.so
+[46/114] Linking CXX shared library bin/libllama-cli-impl.so
+[47/114] Building CXX object examples/convert-llama2c-to-ggml/CMakeFiles/llama-convert-llama2c-to-ggml.dir/convert-llama2c-to-ggml.cpp.o
+[48/114] Building CXX object examples/speculative/CMakeFiles/llama-speculative.dir/speculative.cpp.o
+[49/114] Building CXX object tools/mtmd/CMakeFiles/llama-llava-cli.dir/deprecation-warning.cpp.o
+[50/114] Building CXX object tools/mtmd/CMakeFiles/llama-qwen2vl-cli.dir/deprecation-warning.cpp.o
+[51/114] Building CXX object tools/mtmd/CMakeFiles/llama-gemma3-cli.dir/deprecation-warning.cpp.o
+[52/114] Building CXX object tools/gguf-split/CMakeFiles/llama-gguf-split.dir/gguf-split.cpp.o
+[53/114] Building CXX object tools/mtmd/CMakeFiles/llama-minicpmv-cli.dir/deprecation-warning.cpp.o
+[54/114] Building CXX object examples/diffusion/CMakeFiles/llama-diffusion-cli.dir/diffusion-cli.cpp.o
+[55/114] Linking CXX shared library bin/libllama-fit-params-impl.so
+[56/114] Building CXX object tools/fit-params/CMakeFiles/llama-fit-params.dir/main.cpp.o
+[57/114] Building CXX object tools/tokenize/CMakeFiles/llama-tokenize.dir/tokenize.cpp.o
+[58/114] Building CXX object app/CMakeFiles/llama-app.dir/llama.cpp.o
+[59/114] Building CXX object tools/mtmd/CMakeFiles/llama-mtmd-debug.dir/debug/mtmd-debug.cpp.o
+[60/114] Building CXX object tools/tts/CMakeFiles/llama-tts.dir/tts.cpp.o
+[61/114] Building CXX object app/CMakeFiles/llama-app.dir/__/license.cpp.o
+[62/114] Building CXX object tools/export-lora/CMakeFiles/llama-export-lora.dir/export-lora.cpp.o
+[63/114] Linking CXX executable bin/llama-debug
+[64/114] Linking CXX executable bin/llama-batched
+[65/114] Linking CXX executable bin/llama-embedding
+[66/114] Linking CXX executable bin/llama-gguf-hash
+[67/114] Linking CXX executable bin/llama-gguf
+[68/114] Linking CXX executable bin/llama-eval-callback
+[69/114] Linking CXX executable bin/llama-idle
+[70/114] Building CXX object tools/results/CMakeFiles/llama-results.dir/results.cpp.o
+[71/114] Linking CXX executable bin/llama-lookahead
+[72/114] Linking CXX executable bin/llama-lookup
+[73/114] Linking CXX executable bin/llama-lookup-create
+[74/114] Linking CXX executable bin/llama-lookup-merge
+[75/114] Building CXX object tools/cvector-generator/CMakeFiles/llama-cvector-generator.dir/cvector-generator.cpp.o
+[76/114] Linking CXX executable bin/llama-lookup-stats
+[77/114] Linking CXX executable bin/llama-parallel
+[78/114] Linking CXX executable bin/llama-simple-chat
+[79/114] Linking CXX executable bin/llama-passkey
+[80/114] Linking CXX executable bin/llama-retrieval
+[81/114] Linking CXX executable bin/llama-simple
+[82/114] Linking CXX executable bin/llama-speculative
+[83/114] Linking CXX executable bin/llama-gen-docs
+[84/114] Linking CXX executable bin/llama-speculative-simple
+[85/114] Linking CXX executable bin/llama-vdot
+[86/114] Linking CXX executable bin/llama-finetune
+[87/114] Linking CXX executable bin/llama-q8dot
+[88/114] Linking CXX executable bin/llama-convert-llama2c-to-ggml
+[89/114] Linking CXX executable bin/llama-diffusion-cli
+[90/114] Linking CXX executable bin/llama-gguf-split
+[91/114] Linking CXX executable bin/llama-batched-bench
+[92/114] Building CXX object app/CMakeFiles/llama-app.dir/download.cpp.o
+[93/114] Linking CXX executable bin/llama-completion
+[94/114] Linking CXX executable bin/llama-bench
+[95/114] Linking CXX executable bin/llama-perplexity
+[96/114] Linking CXX executable bin/llama-quantize
+[97/114] Linking CXX executable bin/llama-tokenize
+[98/114] Linking CXX executable bin/llama-tts
+[99/114] Linking CXX executable bin/llama-llava-cli
+[100/114] Linking CXX executable bin/llama-cli
+[101/114] Linking CXX executable bin/llama-gemma3-cli
+[102/114] Linking CXX executable bin/llama-qwen2vl-cli
+[103/114] Linking CXX executable bin/llama-minicpmv-cli
+[104/114] Linking CXX executable bin/llama-export-lora
+[105/114] Linking CXX executable bin/llama-mtmd-debug
+[106/114] Linking CXX executable bin/llama-cvector-generator
+[107/114] Linking CXX executable bin/llama-fit-params
+[108/114] Linking CXX executable bin/llama-results
+[109/114] Building CXX object tools/mtmd/CMakeFiles/llama-mtmd-cli.dir/mtmd-cli.cpp.o
+[110/114] Linking CXX executable bin/llama-mtmd-cli
+[111/114] Building CXX object tools/imatrix/CMakeFiles/llama-imatrix.dir/imatrix.cpp.o
+[112/114] Linking CXX executable bin/llama-imatrix
+[113/114] Building CXX object app/CMakeFiles/llama-app.dir/service.cpp.o
+[114/114] Linking CXX executable bin/llama

@@ -1,0 +1,8 @@
+Original and installed manifests checked 102 102
+Verified installed executables 41
+Qwen4-35B-A3B-think Qwen4-35B-A3B-text-think [200, 'text/html'] {'vision': True, 'video': True, 'audio': False} [5781, 150, 63]
+Router PID 182388 worker PID 183253 slot processing False context 131072 tokens 4096
+Service active restarts 0
+production-speed 341.69 36.44 5777 matches 0
+production-fresh 341.15 37.51 5781 matches 4
+Installation verified

@@ -1,0 +1,16 @@
+2026-12-25 00:18:52 saved prior idle slot 4096
+2026-12-25 00:18:53 idle model unloaded, router online [9, 5922, 54]
+2026-12-25 00:18:53 independent router Qwen4-35B-A3B-think unloaded
+2026-12-25 00:19:05 ocr 7.741 stop A Powdery Surface
+Is Closely Explored
+
+JOHN NOBLE WILFORD
+2026-12-25 00:19:11 scene 5.9 stop 照片的前景是嶙峋突出的岩石峭壁，远处则是蜿蜒于群山之间的碧绿峡湾与湛蓝天空。
+2026-12-25 00:19:12 text 1.094 stop 83
+2026-12-25 00:19:35 diagram 23.191 stop Column-major
+Row-major
+2026-12-25 00:19:36 after-diagram 0.878 stop 58
+2026-12-25 00:19:36 preset validation passed
+2026-12-25 00:19:37 restoring model
+2026-12-25 00:19:40 restored prior idle slot 4096
+2026-12-25 00:19:40 8081 ready {'Qwen4-35B-A3B-text-think': 'loaded'} [5637, 294, 60]

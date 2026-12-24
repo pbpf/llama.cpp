@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+repo=$(cd "$(dirname "$0")/../.." && pwd -P)
+build=${1:-"$repo/build-1660ti"}
+cuda=${CUDA_ROOT:-/usr/local/cuda-13.0}
+test -x "$cuda/bin/nvcc"
+unset LD_LIBRARY_PATH LD_PRELOAD LD_AUDIT LIBRARY_PATH C_INCLUDE_PATH CPLUS_INCLUDE_PATH CPATH CMAKE_PREFIX_PATH CUDA_HOME CUDA_PATH CUDAToolkit_ROOT CUDACXX
+export PATH="$cuda/bin:/usr/bin:/bin"
+cmake -S "$repo" -B "$build" -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON \
+    -DCMAKE_CUDA_COMPILER="$cuda/bin/nvcc" -DCUDAToolkit_ROOT="$cuda" \
+    -DCMAKE_CUDA_ARCHITECTURES=75-real -DGGML_CUDA=ON -DGGML_CUDA_NCCL=OFF \
+    -DGGML_CUDA_TU116_DP4A=ON -DGGML_CUDA_TU116_MMVQ=ON \
+    -DGGML_NATIVE=ON -DGGML_OPENMP=OFF -DGGML_BLAS=ON -DGGML_BLAS_VENDOR=OpenBLAS \
+    -DLLAMA_BUILD_SERVER=ON -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=ON \
+    -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON -DCMAKE_BUILD_RPATH_USE_ORIGIN=ON \
+    -DCMAKE_INSTALL_RPATH="\$ORIGIN;\$ORIGIN/../lib;$cuda/lib64" \
+    -DCMAKE_EXE_LINKER_FLAGS=-Wl,--disable-new-dtags \
+    -DCMAKE_SHARED_LINKER_FLAGS=-Wl,--disable-new-dtags
